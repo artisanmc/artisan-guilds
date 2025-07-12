@@ -2,9 +2,9 @@ package fr.iban.guilds.zmenu.button;
 
 import fr.iban.guilds.GuildsPlugin;
 import fr.iban.guilds.zmenu.ZMenuManager;
-import fr.maxlego08.menu.button.ZButton;
+import fr.maxlego08.menu.api.button.Button;
 
-public abstract class AbstractGuildMenuButton extends ZButton {
+public abstract class AbstractGuildMenuButton extends Button {
 
     protected final ZMenuManager menuManager;
     protected final GuildsPlugin plugin;
