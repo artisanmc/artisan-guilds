@@ -9,7 +9,7 @@ A new guild holds 5 members and no chest; level 1 raises it to 10 with a 3-row c
 two full pages.
 
 ```yaml
-# plugins/Artisan/modules/guilds/data/settings.yml
+# plugins/Artisan/modules/guilds/settings/settings.yml
 levels:
   0: { xp: 0, max-members: 5,  chest-rows: 0, chest-pages: 0 }
   1: { xp: 1, max-members: 10, chest-rows: 3, chest-pages: 1 }

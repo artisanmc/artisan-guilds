@@ -5,6 +5,7 @@ import com.github.ibanetchep.artisanguilds.service.GuildLeveling;
 import net.artisanmc.modules.api.model.ModelDeclaration;
 import net.artisanmc.modules.api.model.ModelField;
 import net.artisanmc.modules.api.model.ModelFieldType;
+import net.artisanmc.modules.api.project.SettingsFiles;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -23,31 +24,40 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The guild settings shared by the network's content: {@code data/settings.yml} of the module's
- * folder, typed by the model {@code guilds:settings} and edited in the editor's Settings screen.
- * The language and the levels lived in config.yml before; what belongs to one server
- * ({@code chest.enabled}) stays there.
+ * The guild settings shared by the network's content: {@code settings/settings.yml} of the module's
+ * folder (Artisan's settings folder, API 1.20.0), typed by the model {@code guilds:settings} and
+ * edited in the editor's Settings screen. They were {@code data/settings.yml} before, moved once by
+ * {@link #ensure}; the language and the levels lived in config.yml before that. What belongs to one
+ * server ({@code chest.enabled}) stays there.
  */
 public final class GuildSettings {
 
-    public static final String PATH = "data/settings.yml";
+    /** The settings file's id in Artisan's settings folder. */
+    public static final String ID = "settings";
+    public static final String PATH = SettingsFiles.DIR + "/" + ID + ".yml";
+    /** Where the settings were before Artisan API 1.20.0, still read until {@link #ensure} moves them. */
+    public static final String FORMER_PATH = SettingsFiles.LEGACY_DIR + "/" + ID + ".yml";
     public static final String MODEL_PATH = "models/settings.yml";
     public static final String MODEL = "guilds:settings";
     public static final String SCREEN = "guilds:settings";
     /** The table the screen edits: {@link #PATH} without its extension. */
-    public static final String TABLE = "data/settings";
+    public static final String TABLE = SettingsFiles.DIR + "/" + ID;
 
     private GuildSettings() {}
 
     /**
-     * Writes {@link #PATH} and {@link #MODEL_PATH} when the folder lacks them. The settings come
-     * from {@code legacy} (the config.yml that still holds {@code levels}), else from the jar's
+     * Writes {@link #PATH} and {@link #MODEL_PATH} when the folder lacks them. A former
+     * {@link #FORMER_PATH} is moved there first, as it is; else the settings come from
+     * {@code legacy} (the config.yml that still holds {@code levels}), else from the jar's
      * defaults. Returns true when the settings were taken from {@code legacy}.
      */
     public static boolean ensure(File folder, @Nullable ConfigurationSection legacy,
                                  Function<String, @Nullable InputStream> resource, Logger logger) {
         try {
             if (!exists(folder, MODEL_PATH)) write(folder, MODEL_PATH, read(resource, "module/" + MODEL_PATH));
+            if (SettingsFiles.migrate(folder, ID)) {
+                logger.info("The guild settings moved from " + FORMER_PATH + " to " + PATH + " in " + folder.getPath() + ".");
+            }
             if (exists(folder, PATH)) return false;
             if (legacy != null && legacy.isConfigurationSection("levels")) {
                 write(folder, PATH, fromLegacy(legacy, logger));
@@ -61,12 +71,12 @@ public final class GuildSettings {
     }
 
     /**
-     * {@link #PATH} as read; the jar's defaults without the module's folder, or when the file is
-     * missing or broken (named in the log).
+     * {@link #PATH} as read (else {@link #FORMER_PATH}, not moved yet); the jar's defaults without
+     * the module's folder, or when the file is missing or broken (named in the log).
      */
     public static YamlConfiguration load(@Nullable File folder, Function<String, @Nullable InputStream> resource,
                                          Logger logger) {
-        File file = folder != null ? file(folder, PATH) : null;
+        File file = folder != null ? SettingsFiles.find(folder, ID) : null;
         if (file != null && file.isFile()) {
             try {
                 return parse(Files.readString(file.toPath(), StandardCharsets.UTF_8));

@@ -177,7 +177,7 @@ public final class GuildsModule implements ArtisanModule {
     private final GuildMenuData data;
     private final GuildMenuActions actions;
     private final GuildRegistry registry;
-    /** Reads data/settings.yml again: a Deploy may have changed the levels. */
+    /** Reads settings/settings.yml again: a Deploy may have changed the levels. */
     private final Runnable reloadSettings;
     private final Logger logger;
 
@@ -226,7 +226,7 @@ public final class GuildsModule implements ArtisanModule {
         }
     }
 
-    /** A Deploy, {@code /artisan reload [guilds]}, {@code /guild reload}: data/settings.yml read again (Artisan reads the lang files). */
+    /** A Deploy, {@code /artisan reload [guilds]}, {@code /guild reload}: settings/settings.yml read again (Artisan reads the lang files). */
     @Override
     public void onReload() {
         reloadSettings.run();
@@ -292,7 +292,7 @@ public final class GuildsModule implements ArtisanModule {
         }
     }
 
-    /** The form of data/settings.yml (language, levels): the Settings screen of the guilds folder. */
+    /** The form of settings/settings.yml (language, levels): the Settings screen of the guilds folder. */
     private void registerSettings(ArtisanAPI api) {
         try {
             api.getModels().declare(GuildSettings.declaration());
@@ -314,7 +314,7 @@ public final class GuildsModule implements ArtisanModule {
                 new DataSourceField("id", ModelFieldType.string(), null),
                 new DataSourceField("name", ModelFieldType.string(), null),
                 new DataSourceField("level", ModelFieldType.integer(), null),
-                new DataSourceField("max_level", ModelFieldType.integer(), "The highest level of data/settings.yml"),
+                new DataSourceField("max_level", ModelFieldType.integer(), "The highest level of settings/settings.yml"),
                 new DataSourceField("balance", ModelFieldType.integer(), "The bank, rounded"),
                 new DataSourceField("members", ModelFieldType.integer(), null),
                 new DataSourceField("max_members", ModelFieldType.integer(), "At this level"),

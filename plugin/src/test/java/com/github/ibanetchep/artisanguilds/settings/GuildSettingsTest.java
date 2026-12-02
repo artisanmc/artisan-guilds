@@ -65,9 +65,26 @@ class GuildSettingsTest {
         YamlConfiguration legacy = new YamlConfiguration();
         legacy.loadFromString("levels:\n  0: {xp: 0, max-members: 9}\n");
 
+        // Read where it was before it moves (Artisan below 1.20 never ran ensure).
+        assertEquals(3, GuildSettings.load(folder.toFile(), jar(), logger).getInt("levels.0.max-members"));
         assertFalse(GuildSettings.ensure(folder.toFile(), legacy, jar(), logger));
         assertFalse(Files.exists(folder.resolve(GuildSettings.PATH)), "the .yaml twin is the file");
+        assertTrue(Files.exists(folder.resolve("settings/settings.yaml")), "moved to settings/, its extension kept");
+        assertFalse(Files.exists(folder.resolve("data/settings.yaml")));
         assertEquals(3, GuildSettings.load(folder.toFile(), jar(), logger).getInt("levels.0.max-members"));
         assertEquals("en", GuildSettings.load(null, jar(), logger).getString("language"));
+    }
+
+    @Test
+    void theSettingsFolderWinsOverAFormerDataFileLeftBeside() throws Exception {
+        Files.createDirectories(folder.resolve("settings"));
+        Files.createDirectories(folder.resolve("data"));
+        Files.writeString(folder.resolve(GuildSettings.PATH), "language: fr\nlevels:\n  0: {xp: 0, max-members: 3}\n");
+        Files.writeString(folder.resolve(GuildSettings.FORMER_PATH), "language: en\nlevels:\n  0: {xp: 0, max-members: 9}\n");
+
+        assertFalse(GuildSettings.ensure(folder.toFile(), null, jar(), logger));
+        assertTrue(Files.exists(folder.resolve(GuildSettings.FORMER_PATH)), "left as it is");
+        assertEquals("fr", GuildSettings.load(folder.toFile(), jar(), logger).getString("language"));
+        assertEquals("settings/settings", GuildSettings.TABLE);
     }
 }
