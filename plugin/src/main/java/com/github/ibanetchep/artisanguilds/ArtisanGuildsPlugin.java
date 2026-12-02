@@ -63,12 +63,13 @@ import java.util.logging.Level;
 public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     /**
-     * Lowest Artisan API this plugin compiles against: 1.1.0 for {@code
-     * ProjectRootRegistry.pluginFolder} (the module's files in this plugin's own folder,
-     * {@code plugins/ArtisanGuilds/artisan_module/}). From 1.0.0: {@code getNetwork}, argument suggestions,
+     * Lowest Artisan API this plugin compiles against: 1.20.0 for {@code SettingsFiles} (the
+     * guild settings in the module's {@code settings/} folder, moved from {@code data/}). From
+     * 1.1.0: {@code ProjectRootRegistry.pluginFolder} (the module's files in this plugin's own
+     * folder, {@code plugins/ArtisanGuilds/artisan_module/}). From 1.0.0: {@code getNetwork}, argument suggestions,
      * messages in the module's folder, module Variables ({@code guilds.has_guild}).
      */
-    public static final String MIN_API_VERSION = "1.1.0";
+    public static final String MIN_API_VERSION = "1.20.0";
 
     /** The namespace of the tables: {@code artisan_guilds_*} by default. */
     public static final String TABLES = "guilds";
@@ -227,7 +228,7 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
     /**
      * {@code /guild reload}: this server's config.yml, then the module's folder as a Deploy reads it.
      * With Artisan API {@value #MODULE_RELOAD_API}+, Artisan reads the folder again (menus, commands,
-     * lang files) and calls {@link GuildsModule#onReload}, which reads data/settings.yml: the same as
+     * lang files) and calls {@link GuildsModule#onReload}, which reads settings/settings.yml: the same as
      * {@code /artisan reload guilds}. With an older Artisan, the lang files and the levels only.
      */
     private void reload(GuildMessages messages, GuildLeveling leveling) {
@@ -241,7 +242,7 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
         reloadSettings(messages, leveling);
     }
 
-    /** data/settings.yml read again: {@code /guild reload}, {@code /artisan reload} and each Deploy. */
+    /** settings/settings.yml read again: {@code /guild reload}, {@code /artisan reload} and each Deploy. */
     private void reloadSettings(GuildMessages messages, GuildLeveling leveling) {
         ConfigurationSection settings = settings();
         String language = settings.getString("language");
@@ -258,14 +259,14 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
         leveling.replace(levels);
     }
 
-    /** data/settings.yml of the module's folder, else the jar's. */
+    /** settings/settings.yml of the module's folder, else the jar's. */
     private ConfigurationSection settings() {
         return GuildSettings.load(moduleFolder, this::getResource, getLogger());
     }
 
     /**
      * The language and the levels of a config.yml from before, moved once to the module's
-     * data/settings.yml; config.yml is then written again with what stays on this server.
+     * settings/settings.yml; config.yml is then written again with what stays on this server.
      */
     private void moveSettings(File folder) {
         boolean legacy = getConfig().isConfigurationSection("levels");

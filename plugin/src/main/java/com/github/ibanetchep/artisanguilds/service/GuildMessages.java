@@ -80,7 +80,7 @@ public final class GuildMessages {
         return MiniMessage.miniMessage().deserialize(bundle.format(bundle.raw(viewer, msg.key()), map(placeholders)));
     }
 
-    /** The language of a player whose own is not offered: data/settings.yml's {@code language} at start. */
+    /** The language of a player whose own is not offered: settings/settings.yml's {@code language} at start. */
     public String defaultLang() {
         return bundle.getDefaultLang();
     }
