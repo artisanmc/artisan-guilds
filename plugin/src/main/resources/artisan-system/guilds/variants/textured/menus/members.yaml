@@ -1,10 +1,10 @@
 schema: menu/v1
 # The guild's members for Java players who loaded the resource pack (variants.yaml): the module's
-# menus/members.yaml drawn with images. Same inputs, same clicks. The window is the image
-# guilds_list_background (vanilla_texture: false); the members keep their heads in the 28 slots.
+# menus/members.yaml drawn with images. Same inputs, same clicks. The window is the base's
+# screen.6.list (vanilla_texture: false); the members keep their heads in the 28 slots.
 title:
   - kind: background
-    asset_id: guilds_list_background
+    asset_id: artisan:screen.6.list
   - kind: textarea
     value: { en: "Guild members", fr: "Membres de la guilde" }
     x: 88
@@ -57,9 +57,9 @@ elements:
     states:
       - if:
           - pagination_at_first: list
-        image: { asset: guilds_prev_off, fit: native }
+        image: { asset: artisan:arrows/arrow.prev.off.1x2, fit: native }
         title: " "
-    image: { asset: guilds_prev, fit: native }
+    image: { asset: artisan:arrows/arrow.prev.1x2, fit: native }
     title:
       en: "<yellow>Previous page"
       fr: "<yellow>Page précédente"
@@ -71,9 +71,9 @@ elements:
     states:
       - if:
           - pagination_at_last: list
-        image: { asset: guilds_next_off, fit: native }
+        image: { asset: artisan:arrows/arrow.next.off.1x2, fit: native }
         title: " "
-    image: { asset: guilds_next, fit: native }
+    image: { asset: artisan:arrows/arrow.next.1x2, fit: native }
     title:
       en: "<yellow>Next page"
       fr: "<yellow>Page suivante"
@@ -82,7 +82,7 @@ elements:
         - pagination_next: list
   - id: back
     positions: "45"
-    image: { asset: guilds_back, fit: native }
+    image: { asset: artisan:controls/back.1x1, fit: native }
     title:
       en: "<gray>Back"
       fr: "<gray>Retour"
@@ -91,7 +91,7 @@ elements:
         - open_previous_menu
   - id: close
     positions: "53"
-    image: { asset: guilds_close, fit: native }
+    image: { asset: artisan:controls/close.1x1, fit: native }
     title:
       en: "<red>Close"
       fr: "<red>Fermer"

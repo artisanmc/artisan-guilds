@@ -1,12 +1,12 @@
 schema: menu/v1
 # The guild's ranks for Java players who loaded the resource pack (variants.yaml): the module's
-# menus/ranks.yaml drawn with images. Same inputs, same clicks. The window is the image
-# guilds_list_background (vanilla_texture: false). A rank is a plate: a crown for the highest, one
+# menus/ranks.yaml drawn with images. Same inputs, same clicks. The window is the base's
+# screen.6.list (vanilla_texture: false). A rank is a plate: a crown for the highest, one
 # chevron for the lowest (new members), two in between. "Add" is the button at the bottom, greyed
 # with a lock for a viewer who may not manage the ranks (the list is then empty).
 title:
   - kind: background
-    asset_id: guilds_list_background
+    asset_id: artisan:screen.6.list
   - kind: textarea
     value: { en: "Guild ranks", fr: "Grades de la guilde" }
     x: 88
@@ -133,9 +133,9 @@ elements:
     states:
       - if:
           - pagination_at_first: ranks
-        image: { asset: guilds_prev_off, fit: native }
+        image: { asset: artisan:arrows/arrow.prev.off.1x2, fit: native }
         title: " "
-    image: { asset: guilds_prev, fit: native }
+    image: { asset: artisan:arrows/arrow.prev.1x2, fit: native }
     title:
       en: "<yellow>Previous"
       fr: "<yellow>Précédent"
@@ -147,9 +147,9 @@ elements:
     states:
       - if:
           - pagination_at_last: ranks
-        image: { asset: guilds_next_off, fit: native }
+        image: { asset: artisan:arrows/arrow.next.off.1x2, fit: native }
         title: " "
-    image: { asset: guilds_next, fit: native }
+    image: { asset: artisan:arrows/arrow.next.1x2, fit: native }
     title:
       en: "<yellow>Next"
       fr: "<yellow>Suivant"
@@ -158,7 +158,7 @@ elements:
         - pagination_next: ranks
   - id: back
     positions: "45"
-    image: { asset: guilds_back, fit: native }
+    image: { asset: artisan:controls/back.1x1, fit: native }
     title:
       en: "<gray>Back"
       fr: "<gray>Retour"
@@ -172,8 +172,7 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_ranks == "false"'
-        image: { asset: guilds_button_locked, fit: native }
-        label: { text: { en: "<gray>Add", fr: "<gray>Ajouter" }, offset_x: 4, offset_y: 1 }
+        component: { name: button.icon, image: buttons/button.off.3x1, text: { en: "<gray>Add", fr: "<gray>Ajouter" } }
         title:
           en: "<red>You cannot manage the ranks"
           fr: "<red>Vous ne pouvez pas gérer les grades"
@@ -182,8 +181,7 @@ elements:
             - "<gray>Ask your guild's owner for the permission."
           fr:
             - "<gray>Demandez la permission au chef de votre guilde."
-    image: { asset: guilds_button, fit: native }
-    label: { text: { en: "<white>Add", fr: "<white>Ajouter" }, offset_y: 1 }
+    component: { name: button, text: { en: "<white>Add", fr: "<white>Ajouter" } }
     title:
       en: "<dark_green><bold>Add a rank"
       fr: "<dark_green><bold>Ajouter un grade"
@@ -192,7 +190,7 @@ elements:
         - open_dialog: rank_create
   - id: close
     positions: "53"
-    image: { asset: guilds_close, fit: native }
+    image: { asset: artisan:controls/close.1x1, fit: native }
     title:
       en: "<red>Close"
       fr: "<red>Fermer"

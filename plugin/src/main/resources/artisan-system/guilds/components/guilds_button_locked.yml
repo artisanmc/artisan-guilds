@@ -1,0 +1,14 @@
+# A button the viewer may not use: the base's greyed button and its lock.
+# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
+# edited on a server that still names it keeps its look. Its images are written `artisan:<path>`
+# (the base's) or bare (this module's own).
+as: texture
+width: 54
+height: 18
+parts:
+  - image: artisan:buttons/button.off.3x1
+    x: 0
+    y: 0
+  - image: artisan:icons/small/lock
+    x: 4
+    y: 4

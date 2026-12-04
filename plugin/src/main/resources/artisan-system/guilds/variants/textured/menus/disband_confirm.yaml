@@ -1,11 +1,11 @@
 schema: menu/v1
 # Disbanding the guild, for Java players who loaded the resource pack (variants.yaml): the module's
-# menus/disband_confirm.yaml drawn with images. Same inputs, same clicks. The window is the image
-# guilds_confirm_background (vanilla_texture: false): the guild in the middle slot, then the two
+# menus/disband_confirm.yaml drawn with images. Same inputs, same clicks. The window is the base's
+# screen.3.confirm (vanilla_texture: false): the guild in the middle slot, then the two
 # buttons, red for what cannot be undone, a vanilla one to cancel.
 title:
   - kind: background
-    asset_id: guilds_confirm_background
+    asset_id: artisan:screen.3.confirm
   - kind: textarea
     value: { en: "<dark_red>Disband your guild?", fr: "<dark_red>Dissoudre votre guilde ?" }
     x: 88
@@ -34,8 +34,7 @@ elements:
         - "<red>C'est définitif."
   - id: confirm
     positions: "19-21"
-    image: { asset: guilds_button_danger, fit: native }
-    label: { text: { en: "<white>Disband", fr: "<white>Dissoudre" }, offset_y: 1 }
+    component: { name: button, image: buttons/button.danger.3x1, text: { en: "<white>Disband", fr: "<white>Dissoudre" } }
     title:
       en: "<green>Disband"
       fr: "<green>Dissoudre"
@@ -45,8 +44,7 @@ elements:
         - close_menu
   - id: cancel
     positions: "23-25"
-    image: { asset: guilds_button_plain, fit: native }
-    label: { text: { en: "<white>Cancel", fr: "<white>Annuler" }, offset_y: 1 }
+    component: { name: button, image: buttons/button.plain.3x1, text: { en: "<white>Cancel", fr: "<white>Annuler" } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"

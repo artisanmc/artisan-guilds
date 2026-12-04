@@ -63,13 +63,15 @@ import java.util.logging.Level;
 public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     /**
-     * Lowest Artisan API this plugin compiles against: 1.20.0 for {@code SettingsFiles} (the
+     * Lowest Artisan API this plugin compiles against: 1.22.0 for the base library's components
+     * and images (the textured menus draw with {@code card}, {@code panel}, {@code stat},
+     * {@code screen.6.list}, the base's tiles and icons). From 1.20.0: {@code SettingsFiles} (the
      * guild settings in the module's {@code settings/} folder, moved from {@code data/}). From
      * 1.1.0: {@code ProjectRootRegistry.pluginFolder} (the module's files in this plugin's own
      * folder, {@code plugins/ArtisanGuilds/artisan_module/}). From 1.0.0: {@code getNetwork}, argument suggestions,
      * messages in the module's folder, module Variables ({@code guilds.has_guild}).
      */
-    public static final String MIN_API_VERSION = "1.20.0";
+    public static final String MIN_API_VERSION = "1.22.0";
 
     /** The namespace of the tables: {@code artisan_guilds_*} by default. */
     public static final String TABLES = "guilds";
