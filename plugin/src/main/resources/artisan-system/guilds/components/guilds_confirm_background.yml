@@ -1,0 +1,27 @@
+# The window of the confirmations: the base's `screen.3.confirm`.
+# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
+# edited on a server that still names it keeps its look. Its images are written `artisan:<path>`
+# (the base's) or bare (this module's own).
+as: glyph
+codepoint: 59330
+ascent: 13
+width: 176
+height: 166
+usages: [background]
+parts:
+  - image: artisan:windows/window.3
+    x: 0
+    y: 0
+  - image: artisan:boxes/cell
+    x: 79
+    y: 35
+  - grid: artisan:boxes/cell
+    x: 7
+    y: 83
+    columns: 9
+    rows: 3
+  - grid: artisan:boxes/cell
+    x: 7
+    y: 141
+    columns: 9
+    rows: 1

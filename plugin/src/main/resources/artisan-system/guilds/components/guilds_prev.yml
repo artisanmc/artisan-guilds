@@ -1,0 +1,11 @@
+# The base's arrows/arrow.prev.1x2.
+# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
+# edited on a server that still names it keeps its look. Its images are written `artisan:<path>`
+# (the base's) or bare (this module's own).
+as: texture
+width: 18
+height: 36
+parts:
+  - image: artisan:arrows/arrow.prev.1x2
+    x: 0
+    y: 0
