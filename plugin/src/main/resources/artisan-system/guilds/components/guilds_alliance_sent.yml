@@ -1,0 +1,14 @@
+# An offer sent: a grey tile and an hourglass. A list names an image, never a component: this tile is one.
+# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
+# edited on a server that still names it keeps its look. Its images are written `artisan:<path>`
+# (the base's) or bare (this module's own).
+as: texture
+width: 16
+height: 16
+parts:
+  - image: artisan:tiles/tile.grey.1x1
+    x: 0
+    y: 0
+  - image: artisan:icons/hourglass
+    x: 0
+    y: 0

@@ -1,12 +1,12 @@
 schema: menu/v1
 # The guild's alliances for Java players who loaded the resource pack (variants.yaml): the module's
-# menus/alliances.yaml drawn with images. Same inputs, same clicks. The window is the image
-# guilds_list_background (vanilla_texture: false). An ally is a green plate with its shield, an
+# menus/alliances.yaml drawn with images. Same inputs, same clicks. The window is the base's
+# screen.6.list (vanilla_texture: false). An ally is a green plate with its shield, an
 # offer to answer a gold one with a letter, an offer sent a grey one with an hourglass. A state
 # replaces the whole display: each one repeats the guild's title.
 title:
   - kind: background
-    asset_id: guilds_list_background
+    asset_id: artisan:screen.6.list
   - kind: textarea
     value: { en: "Guild alliances", fr: "Alliances de la guilde" }
     x: 88
@@ -86,9 +86,9 @@ elements:
     states:
       - if:
           - pagination_at_first: alliances
-        image: { asset: guilds_prev_off, fit: native }
+        image: { asset: artisan:arrows/arrow.prev.off.1x2, fit: native }
         title: " "
-    image: { asset: guilds_prev, fit: native }
+    image: { asset: artisan:arrows/arrow.prev.1x2, fit: native }
     title:
       en: "<yellow>Previous"
       fr: "<yellow>Précédent"
@@ -100,9 +100,9 @@ elements:
     states:
       - if:
           - pagination_at_last: alliances
-        image: { asset: guilds_next_off, fit: native }
+        image: { asset: artisan:arrows/arrow.next.off.1x2, fit: native }
         title: " "
-    image: { asset: guilds_next, fit: native }
+    image: { asset: artisan:arrows/arrow.next.1x2, fit: native }
     title:
       en: "<yellow>Next"
       fr: "<yellow>Suivant"
@@ -111,7 +111,7 @@ elements:
         - pagination_next: alliances
   - id: back
     positions: "45"
-    image: { asset: guilds_back, fit: native }
+    image: { asset: artisan:controls/back.1x1, fit: native }
     title:
       en: "<gray>Back"
       fr: "<gray>Retour"
@@ -124,8 +124,7 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_alliances == "true"'
-        image: { asset: guilds_button, fit: native }
-        label: { text: { en: "<white>Offer", fr: "<white>Proposer" }, offset_y: 1 }
+        component: { name: button, text: { en: "<white>Offer", fr: "<white>Proposer" } }
         title:
           en: "<dark_green><bold>Offer an alliance"
           fr: "<dark_green><bold>Proposer une alliance"
@@ -137,8 +136,7 @@ elements:
         click:
           left:
             - open_dialog: alliance_offer
-    image: { asset: guilds_button_locked, fit: native }
-    label: { text: { en: "<gray>Offer", fr: "<gray>Proposer" }, offset_x: 4, offset_y: 1 }
+    component: { name: button.icon, image: buttons/button.off.3x1, text: { en: "<gray>Offer", fr: "<gray>Proposer" } }
     title:
       en: "<red>You cannot manage the alliances"
       fr: "<red>Vous ne pouvez pas gérer les alliances"
@@ -149,7 +147,7 @@ elements:
         - "<gray>Demandez la permission au chef de votre guilde."
   - id: close
     positions: "53"
-    image: { asset: guilds_close, fit: native }
+    image: { asset: artisan:controls/close.1x1, fit: native }
     title:
       en: "<red>Close"
       fr: "<red>Fermer"
