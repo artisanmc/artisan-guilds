@@ -1,6 +1,5 @@
 # An offer to answer: a gold tile and a letter. A list names an image, never a component: this tile is one.
-# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
-# edited on a server that still names it keeps its look. Its images are written `artisan:<path>`
+# Its images are written `artisan:<path>`
 # (the base's) or bare (this module's own).
 as: texture
 width: 16
