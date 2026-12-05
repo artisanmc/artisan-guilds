@@ -36,7 +36,7 @@ elements:
         - "<gray>Ses membres quittent ton chat d'alliance."
   - id: confirm
     positions: "19-21"
-    component: { name: button, image: buttons/button.danger.3x1, text: { en: "<white>End", fr: "<white>Rompre" } }
+    component: { name: button.danger, text: { en: End, fr: Rompre } }
     title:
       en: "<green>End the alliance"
       fr: "<green>Rompre l'alliance"
@@ -46,7 +46,7 @@ elements:
         - open_previous_menu
   - id: cancel
     positions: "23-25"
-    component: { name: button, image: buttons/button.plain.3x1, text: { en: "<white>Cancel", fr: "<white>Annuler" } }
+    component: { name: button.plain, text: { en: Cancel, fr: Annuler } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"
