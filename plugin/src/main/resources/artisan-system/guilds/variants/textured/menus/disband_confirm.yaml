@@ -34,7 +34,7 @@ elements:
         - "<red>C'est définitif."
   - id: confirm
     positions: "19-21"
-    component: { name: button, image: buttons/button.danger.3x1, text: { en: "<white>Disband", fr: "<white>Dissoudre" } }
+    component: { name: button.danger, text: { en: Disband, fr: Dissoudre } }
     title:
       en: "<green>Disband"
       fr: "<green>Dissoudre"
@@ -44,7 +44,7 @@ elements:
         - close_menu
   - id: cancel
     positions: "23-25"
-    component: { name: button, image: buttons/button.plain.3x1, text: { en: "<white>Cancel", fr: "<white>Annuler" } }
+    component: { name: button.plain, text: { en: Cancel, fr: Annuler } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"

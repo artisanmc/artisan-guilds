@@ -62,7 +62,7 @@ elements:
         - "<gray>Seul un grade sans membre peut être supprimé."
   - id: confirm
     positions: "19-21"
-    component: { name: button, image: buttons/button.danger.3x1, text: { en: "<white>Delete", fr: "<white>Supprimer" } }
+    component: { name: button.danger, text: { en: Delete, fr: Supprimer } }
     title:
       en: "<green>Delete"
       fr: "<green>Supprimer"
@@ -72,7 +72,7 @@ elements:
         - open_previous_menu
   - id: cancel
     positions: "23-25"
-    component: { name: button, image: buttons/button.plain.3x1, text: { en: "<white>Cancel", fr: "<white>Annuler" } }
+    component: { name: button.plain, text: { en: Cancel, fr: Annuler } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"
