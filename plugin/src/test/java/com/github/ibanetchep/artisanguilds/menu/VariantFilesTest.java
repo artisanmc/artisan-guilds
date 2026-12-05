@@ -122,6 +122,11 @@ class VariantFilesTest {
             assertNotNull(doc.get("width"), name);
             assertNotNull(doc.get("height"), name);
             assertTrue(((List<?>) doc.get("parts")).size() > 0, name);
+            // A part is stretched only with both sides: one alone leaves it at its own size.
+            for (Object part : (List<?>) doc.get("parts")) {
+                Map<?, ?> p = (Map<?, ?>) part;
+                assertEquals(p.containsKey("width"), p.containsKey("height"), name + ": width and height together");
+            }
         }
     }
 }

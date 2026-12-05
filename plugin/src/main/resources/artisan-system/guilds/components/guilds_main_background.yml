@@ -15,10 +15,12 @@ parts:
     x: 7
     y: 33
     width: 162
+    height: 2
   - image: artisan:boxes/divider.9x1
     x: 7
     y: 106
     width: 162
+    height: 2
   - grid: artisan:boxes/cell
     x: 7
     y: 139
