@@ -84,7 +84,7 @@ elements:
         - open_previous_menu
   - id: rename
     positions: "48-50"
-    component: { name: button, text: { en: "<white>Rename", fr: "<white>Renommer" } }
+    component: { name: button, text: { en: Rename, fr: Renommer } }
     title:
       en: "<dark_green><bold>Rename the rank"
       fr: "<dark_green><bold>Renommer le rang"
