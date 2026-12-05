@@ -24,7 +24,7 @@ sidebar:
 | `plugins/ArtisanGuilds/config.yml` | What belongs to this server only: the [chest](../configuration/config-yml/) |
 | `plugins/Artisan/modules/guilds/settings/settings.yml` | [Settings](../configuration/settings/): language, levels |
 | `plugins/Artisan/modules/guilds/menus/`, `dialogs/` | The guild, members, ranks and confirmation menus, rank dialogs |
-| `plugins/Artisan/modules/guilds/variants/`, `assets/`, `components/` | The same menus for Bedrock players, and drawn with images for Java players who loaded the resource pack (Artisan's `bedrock` and `textured` menu variants decide who sees which; `/artisan variant` lets a player pick). The images are Artisan's base library: a pack that redraws the base redraws these menus. `assets/` holds the module's two own icons, `components/` the names the menus wrote before (`guilds_card_home`…), kept for menus edited on a server |
+| `plugins/Artisan/modules/guilds/variants/`, `assets/`, `components/` | The same menus for Bedrock players, and drawn with images for Java players who loaded the resource pack (Artisan's `bedrock` and `textured` menu variants decide who sees which; `/artisan variant` lets a player pick). The images are Artisan's base library: a pack that redraws the base redraws these menus. `assets/` holds the module's two own icons, `components/` the main window and the tiles of the alliance and rank lists, built on the base |
 | Tables `artisan_guilds_*` | Guilds, ranks, members, logs, alliances, chest |
 
 ## Coming from MSGuilds

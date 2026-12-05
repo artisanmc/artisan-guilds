@@ -60,7 +60,7 @@ public final class GuildsModule implements ArtisanModule {
 
     /** The shipped menus and dialogs: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "guilds_menus";
-    static final int SYSTEM_VERSION = 10;
+    static final int SYSTEM_VERSION = 11;
     static final String SYSTEM_ROOT = "artisan-system/guilds";
     static final List<String> SYSTEM_FILES = List.of(
             "menus/main.yaml",
@@ -93,9 +93,10 @@ public final class GuildsModule implements ArtisanModule {
             "variants/textured/menus/disband_confirm.yaml",
             "variants/textured/menus/alliances.yaml",
             "variants/textured/menus/alliance_end_confirm.yaml",
-            // Version 10: drawn with Artisan's base library (API 1.22.0). The images of version 7 are
-            // gone (Artisan deletes the untouched ones); their names stay as components built on the
-            // base, so a menu edited on a server that names one keeps its look. Two icons are the module's own.
+            // Version 10: drawn with Artisan's base library (API 1.22.0). Two icons are the module's own.
+            // Version 11: only the components the textured menus name (the window, the alliance and
+            // rank tiles of the lists); the former image names nothing named are gone, Artisan deletes
+            // the untouched ones.
             "assets/textures/icons/banners.png",
             "assets/textures/icons/banners.yml",
             "assets/textures/icons/shield.png",
@@ -103,33 +104,7 @@ public final class GuildsModule implements ArtisanModule {
             "components/guilds_alliance.yml",
             "components/guilds_alliance_offer.yml",
             "components/guilds_alliance_sent.yml",
-            "components/guilds_back.yml",
-            "components/guilds_balance.yml",
-            "components/guilds_button.yml",
-            "components/guilds_button_danger.yml",
-            "components/guilds_button_locked.yml",
-            "components/guilds_button_plain.yml",
-            "components/guilds_card_alliances.yml",
-            "components/guilds_card_alliances_offer.yml",
-            "components/guilds_card_chest.yml",
-            "components/guilds_card_home.yml",
-            "components/guilds_card_logs.yml",
-            "components/guilds_card_members.yml",
-            "components/guilds_card_ranks.yml",
-            "components/guilds_chat_ally.yml",
-            "components/guilds_chat_guild.yml",
-            "components/guilds_chat_public.yml",
-            "components/guilds_close.yml",
-            "components/guilds_confirm_background.yml",
-            "components/guilds_list_background.yml",
             "components/guilds_main_background.yml",
-            "components/guilds_members_count.yml",
-            "components/guilds_next.yml",
-            "components/guilds_next_off.yml",
-            "components/guilds_permission_off.yml",
-            "components/guilds_permission_on.yml",
-            "components/guilds_prev.yml",
-            "components/guilds_prev_off.yml",
             "components/guilds_rank.yml",
             "components/guilds_rank_bottom.yml",
             "components/guilds_rank_top.yml");
