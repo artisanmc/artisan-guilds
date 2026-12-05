@@ -96,7 +96,7 @@ public final class GuildsModule implements ArtisanModule {
             // Version 10: drawn with Artisan's base library (API 1.22.0). Two icons are the module's own.
             // Version 11: only the components the textured menus name (the window, the alliance and
             // rank tiles of the lists); the former image names nothing named are gone, Artisan deletes
-            // the untouched ones.
+            // the untouched ones. Version 12: the base's buttons by colour (API 1.23.0).
             "assets/textures/icons/banners.png",
             "assets/textures/icons/banners.yml",
             "assets/textures/icons/shield.png",
