@@ -32,17 +32,6 @@ class VariantFilesTest {
     private static final Pattern ICON = Pattern.compile("\\b(?:icon|image):\\s*([a-z0-9_.:/]+)");
     /** The base's 16 x 16 icons the menus give the base's {@code card}. */
     private static final Set<String> BASE_ICONS = Set.of("icons/people", "icons/medal", "icons/chest", "icons/home");
-    /** Every image the module shipped up to version 9. */
-    private static final List<String> FORMER = List.of(
-            "guilds_main_background", "guilds_list_background", "guilds_confirm_background",
-            "guilds_alliance", "guilds_alliance_offer", "guilds_alliance_sent", "guilds_back", "guilds_balance",
-            "guilds_button", "guilds_button_danger", "guilds_button_locked", "guilds_button_plain",
-            "guilds_card_alliances", "guilds_card_alliances_offer", "guilds_card_chest", "guilds_card_home",
-            "guilds_card_logs", "guilds_card_members", "guilds_card_ranks", "guilds_chat_ally", "guilds_chat_guild",
-            "guilds_chat_public", "guilds_close", "guilds_members_count", "guilds_next", "guilds_next_off",
-            "guilds_permission_off", "guilds_permission_on", "guilds_prev", "guilds_prev_off", "guilds_rank",
-            "guilds_rank_bottom", "guilds_rank_top");
-
     private static TemplateDeclaration files() {
         return TemplateDeclaration.fromResources(VariantFilesTest.class.getClassLoader(), GuildsModule.SYSTEM_ROOT,
                 GuildsModule.SYSTEM, GuildsModule.SYSTEM_VERSION, GuildsModule.SYSTEM_FILES).build();
@@ -115,16 +104,20 @@ class VariantFilesTest {
     }
 
     /**
-     * The names the menus wrote up to version 9 stay, as components named as images built on the
-     * base: a menu edited on a server that names one keeps its look.
+     * Every component the module ships is named by one of its textured menus: the base draws the
+     * rest (version 11 dropped the former image names nothing named any more).
      */
     @Test
-    void formerImageNamesStayAsComponents() {
+    void everyShippedComponentIsUsed() {
         TemplateDeclaration files = files();
-        for (String name : FORMER) {
-            byte[] file = files.getFile("components/" + name + ".yml");
-            assertNotNull(file, name);
-            Map<String, Object> doc = new Yaml().load(new String(file, StandardCharsets.UTF_8));
+        StringBuilder menus = new StringBuilder();
+        for (String path : files.getPaths())
+            if (path.startsWith("variants/textured/")) menus.append(new String(files.getFile(path), StandardCharsets.UTF_8));
+        for (String path : files.getPaths()) {
+            if (!path.startsWith("components/")) continue;
+            String name = path.substring("components/".length(), path.length() - ".yml".length());
+            assertTrue(Pattern.compile("\\b" + name + "\\b").matcher(menus).find(), name + " is named by no menu");
+            Map<String, Object> doc = new Yaml().load(new String(files.getFile(path), StandardCharsets.UTF_8));
             assertTrue(doc.get("as").equals("texture") || doc.get("as").equals("glyph"), name);
             assertNotNull(doc.get("width"), name);
             assertNotNull(doc.get("height"), name);

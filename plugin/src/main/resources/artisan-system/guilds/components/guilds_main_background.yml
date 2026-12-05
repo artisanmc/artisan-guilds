@@ -1,6 +1,5 @@
 # The window of the main menu: the base's window of 6 rows, two grooves around the cards, the inventory's slots.
-# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
-# edited on a server that still names it keeps its look. Its images are written `artisan:<path>`
+# Its images are written `artisan:<path>`
 # (the base's) or bare (this module's own).
 as: glyph
 codepoint: 59328
