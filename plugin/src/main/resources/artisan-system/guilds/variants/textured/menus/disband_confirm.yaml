@@ -4,15 +4,10 @@ schema: menu/v1
 # screen.3.confirm (vanilla_texture: false): the guild in the middle slot, then the two
 # buttons, red for what cannot be undone, a vanilla one to cancel.
 title:
-  - kind: background
-    asset_id: artisan:screen.3.confirm
-  - kind: textarea
-    value: { en: "<dark_red>Disband your guild?", fr: "<dark_red>Dissoudre votre guilde ?" }
-    x: 88
-    y: 6
-    width: 168
-    line_height: 10
-    alignment: center
+  - kind: component
+    component:
+      name: artisan:screen.3.confirm
+      title: { en: "<dark_red>Disband your guild?", fr: "<dark_red>Dissoudre votre guilde ?" }
 size: 27
 vanilla_texture: false
 inputs:

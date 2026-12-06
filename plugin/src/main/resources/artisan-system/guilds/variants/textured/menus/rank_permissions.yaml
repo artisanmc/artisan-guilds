@@ -4,15 +4,10 @@ schema: menu/v1
 # screen.6.list (vanilla_texture: false); the rank's name is a title text, its hover the
 # area under it. A permission is a plate: the green check when granted, an empty round otherwise.
 title:
-  - kind: background
-    asset_id: artisan:screen.6.list
-  - kind: textarea
-    value: { en: "Rank permissions", fr: "Permissions du grade" }
-    x: 88
-    y: 6
-    width: 168
-    line_height: 10
-    alignment: center
+  - kind: component
+    component:
+      name: artisan:screen.6.list
+      title: { en: "Rank permissions", fr: "Permissions du grade" }
   - kind: textarea
     value: "{info[0].name}"
     x: 88

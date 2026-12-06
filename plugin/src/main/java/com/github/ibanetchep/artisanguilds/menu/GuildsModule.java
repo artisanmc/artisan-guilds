@@ -60,7 +60,7 @@ public final class GuildsModule implements ArtisanModule {
 
     /** The shipped menus and dialogs: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "guilds_menus";
-    static final int SYSTEM_VERSION = 13;
+    static final int SYSTEM_VERSION = 14;
     static final String SYSTEM_ROOT = "artisan-system/guilds";
     static final List<String> SYSTEM_FILES = List.of(
             "menus/main.yaml",
@@ -98,7 +98,8 @@ public final class GuildsModule implements ArtisanModule {
             // rank tiles of the lists); the former image names nothing named are gone, Artisan deletes
             // the untouched ones. Version 12: the base's buttons by colour (API 1.23.0).
             // Version 13: the main window's grooves stretched across (a sliced part takes width and
-            // height together).
+            // height together). Version 14: the windows named with their title (`kind: component`,
+            // `screen.6.list` and `screen.3.confirm`'s `title`, API 1.24.0).
             "assets/textures/icons/banners.png",
             "assets/textures/icons/banners.yml",
             "assets/textures/icons/shield.png",

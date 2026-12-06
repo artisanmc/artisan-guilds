@@ -4,15 +4,10 @@ schema: menu/v1
 # screen.3.confirm (vanilla_texture: false): the rank's plate in the middle slot, then the
 # two buttons, red for what cannot be undone, a vanilla one to cancel.
 title:
-  - kind: background
-    asset_id: artisan:screen.3.confirm
-  - kind: textarea
-    value: { en: "<dark_red>Delete this rank?", fr: "<dark_red>Supprimer ce grade ?" }
-    x: 88
-    y: 6
-    width: 168
-    line_height: 10
-    alignment: center
+  - kind: component
+    component:
+      name: artisan:screen.3.confirm
+      title: { en: "<dark_red>Delete this rank?", fr: "<dark_red>Supprimer ce grade ?" }
 size: 27
 vanilla_texture: false
 inputs:
