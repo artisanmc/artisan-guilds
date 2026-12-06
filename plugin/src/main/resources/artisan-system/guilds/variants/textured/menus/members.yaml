@@ -3,15 +3,10 @@ schema: menu/v1
 # menus/members.yaml drawn with images. Same inputs, same clicks. The window is the base's
 # screen.6.list (vanilla_texture: false); the members keep their heads in the 28 slots.
 title:
-  - kind: background
-    asset_id: artisan:screen.6.list
-  - kind: textarea
-    value: { en: "Guild members", fr: "Membres de la guilde" }
-    x: 88
-    y: 6
-    width: 168
-    line_height: 10
-    alignment: center
+  - kind: component
+    component:
+      name: artisan:screen.6.list
+      title: { en: "Guild members", fr: "Membres de la guilde" }
 size: 54
 vanilla_texture: false
 inputs:

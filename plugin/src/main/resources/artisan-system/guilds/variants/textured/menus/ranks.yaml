@@ -5,15 +5,10 @@ schema: menu/v1
 # chevron for the lowest (new members), two in between. "Add" is the button at the bottom, greyed
 # with a lock for a viewer who may not manage the ranks (the list is then empty).
 title:
-  - kind: background
-    asset_id: artisan:screen.6.list
-  - kind: textarea
-    value: { en: "Guild ranks", fr: "Grades de la guilde" }
-    x: 88
-    y: 6
-    width: 168
-    line_height: 10
-    alignment: center
+  - kind: component
+    component:
+      name: artisan:screen.6.list
+      title: { en: "Guild ranks", fr: "Grades de la guilde" }
 size: 54
 vanilla_texture: false
 inputs:
