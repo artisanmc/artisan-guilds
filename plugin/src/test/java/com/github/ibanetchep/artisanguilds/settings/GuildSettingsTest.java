@@ -33,13 +33,26 @@ class GuildSettingsTest {
     void aNewServerGetsTheJarsSettingsAndModel() throws Exception {
         assertFalse(GuildSettings.ensure(folder.toFile(), null, jar(), logger));
 
-        assertEquals("model: guilds:settings\n", Files.readString(folder.resolve(GuildSettings.MODEL_PATH)));
+        assertFalse(Files.exists(folder.resolve(GuildSettings.MODEL_PATH)), "the screen names the model");
         YamlConfiguration settings = GuildSettings.load(folder.toFile(), jar(), logger);
         assertEquals("en", settings.getString("language"));
         NavigableMap<Integer, GuildLevelInfo> levels = GuildLeveling.read(settings.getConfigurationSection("levels"), logger);
         assertEquals(11, levels.size());
         assertEquals(new GuildLevelInfo(2, 2, 7, 3, 1), levels.get(2));
         assertEquals(new GuildLevelInfo(10, 10, 30, 6, 5), levels.get(10));
+    }
+
+    @Test
+    void theFormerModelRefIsDeletedAndAHandWrittenSchemaKept() throws Exception {
+        Path model = folder.resolve(GuildSettings.MODEL_PATH);
+        Files.createDirectories(model.getParent());
+        Files.writeString(model, "model: guilds:settings\n");
+        GuildSettings.ensure(folder.toFile(), null, jar(), logger);
+        assertFalse(Files.exists(model));
+
+        Files.writeString(model, "schema: model/v1\nfields: []\n");
+        GuildSettings.ensure(folder.toFile(), null, jar(), logger);
+        assertTrue(Files.exists(model));
     }
 
     @Test

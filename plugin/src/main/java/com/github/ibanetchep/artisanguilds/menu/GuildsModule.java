@@ -248,7 +248,7 @@ public final class GuildsModule implements ArtisanModule {
     private void registerSettings(ArtisanAPI api) {
         try {
             api.getModels().declare(GuildSettings.declaration());
-            api.getScreens().declare(GuildSettings.SCREEN, "Settings", GuildSettings.TABLE, FOLDER);
+            api.getScreens().declare(GuildSettings.SCREEN, "Settings", GuildSettings.TABLE, FOLDER, null, GuildSettings.MODEL);
         } catch (RuntimeException e) {
             logger.log(Level.WARNING, "The guild settings screen is not available", e);
         }

@@ -63,7 +63,8 @@ import java.util.logging.Level;
 public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     /**
-     * Lowest Artisan API this plugin compiles against: 1.24.0 for the textured menus' windows
+     * Lowest Artisan API this plugin compiles against: 1.27.0 for the Settings screen naming its
+     * model ({@code declare(..., model)}: no {@code models/settings.yml} any more). 1.24.0 for the textured menus' windows
      * named with their title ({@code kind: component}, the {@code title} of {@code screen.6.list}
      * and {@code screen.3.confirm}; menu format, no Java member). 1.23.0 for the base's buttons by colour
      * ({@code button.danger}, {@code button.plain}, {@code button.off} with its optional icon and
@@ -75,7 +76,7 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
      * folder, {@code plugins/ArtisanGuilds/artisan_module/}). From 1.0.0: {@code getNetwork}, argument suggestions,
      * messages in the module's folder, module Variables ({@code guilds.has_guild}).
      */
-    public static final String MIN_API_VERSION = "1.24.0";
+    public static final String MIN_API_VERSION = "1.27.0";
 
     /** The namespace of the tables: {@code artisan_guilds_*} by default. */
     public static final String TABLES = "guilds";

@@ -3,7 +3,7 @@
 Guilds for Paper servers, built on Artisan: ranks with permissions, a bank (Vault), a home, a chest,
 alliances, a guild chat and levels. Formerly MSGuilds, on Core.
 
-Requires Paper 1.21+ and **Artisan with API 1.0.0 or later**. Artisan provides the database (H2,
+Requires Paper 1.21+ and **Artisan with API 1.27.0 or later**. Artisan provides the database (H2,
 MySQL or MariaDB, set in `plugins/Artisan/environment.yml`), the menus, the translations and the network
 sync.
 
@@ -22,7 +22,7 @@ each release. This README is the developer's view.
 Module `guilds` in Artisan: the command `/guild` (`/g`), data sources `guilds:viewer`, `guilds:guild`,
 `guilds:ranks`, `guilds:rank_permissions`, `guilds:members`, the `guilds:rank_*` actions, the menus and
 dialogs of `plugin/src/main/resources/artisan-system/guilds/`, and the settings model
-(`module/models/settings.yml`). Placeholders: `%msguilds_<name|level|members|online|balance|rank|owner>%`.
+`guilds:settings`, named by the Settings screen (`settings/settings.yml`). Placeholders: `%msguilds_<name|level|members|online|balance|rank|owner>%`.
 
 ## Build
 
