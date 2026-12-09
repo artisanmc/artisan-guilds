@@ -37,6 +37,10 @@ public final class GuildSettings {
     public static final String PATH = SettingsFiles.DIR + "/" + ID + ".yml";
     /** Where the settings were before Artisan API 1.20.0, still read until {@link #ensure} moves them. */
     public static final String FORMER_PATH = SettingsFiles.LEGACY_DIR + "/" + ID + ".yml";
+    /**
+     * The one-line {@code model: guilds:settings} that typed {@link #PATH} before Artisan API
+     * 1.27.0. The screen names the model now ({@link #SCREEN}); {@link #ensure} deletes this file.
+     */
     public static final String MODEL_PATH = "models/settings.yml";
     public static final String MODEL = "guilds:settings";
     public static final String SCREEN = "guilds:settings";
@@ -46,7 +50,8 @@ public final class GuildSettings {
     private GuildSettings() {}
 
     /**
-     * Writes {@link #PATH} and {@link #MODEL_PATH} when the folder lacks them. A former
+     * Writes {@link #PATH} when the folder lacks it, and deletes the former one-line
+     * {@link #MODEL_PATH} (a file someone wrote a schema into is kept). A former
      * {@link #FORMER_PATH} is moved there first, as it is; else the settings come from
      * {@code legacy} (the config.yml that still holds {@code levels}), else from the jar's
      * defaults. Returns true when the settings were taken from {@code legacy}.
@@ -54,7 +59,7 @@ public final class GuildSettings {
     public static boolean ensure(File folder, @Nullable ConfigurationSection legacy,
                                  Function<String, @Nullable InputStream> resource, Logger logger) {
         try {
-            if (!exists(folder, MODEL_PATH)) write(folder, MODEL_PATH, read(resource, "module/" + MODEL_PATH));
+            dropModelRef(folder, logger);
             if (SettingsFiles.migrate(folder, ID)) {
                 logger.info("The guild settings moved from " + FORMER_PATH + " to " + PATH + " in " + folder.getPath() + ".");
             }
@@ -68,6 +73,16 @@ public final class GuildSettings {
             logger.log(Level.WARNING, "Could not write the guild settings in " + folder.getPath(), e);
         }
         return false;
+    }
+
+    /** Deletes {@link #MODEL_PATH} when it holds only {@code model: guilds:settings}. */
+    static void dropModelRef(File folder, Logger logger) throws IOException {
+        File file = new File(folder, MODEL_PATH);
+        if (!file.isFile()) return;
+        String text = Files.readString(file.toPath(), StandardCharsets.UTF_8).strip();
+        if (!text.equals("model: " + MODEL)) return;
+        Files.delete(file.toPath());
+        logger.info("Removed " + MODEL_PATH + " from " + folder.getPath() + ": the Settings screen names its model.");
     }
 
     /**
