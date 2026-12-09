@@ -24,7 +24,6 @@ elements:
       - if:
           - expression: r.top
         image: { asset: guilds_rank_top, fit: native }
-        material: GOLDEN_HELMET
         title: "{r.name}"
         lore:
           en:
@@ -36,7 +35,6 @@ elements:
       - if:
           - expression: r.bottom
         image: { asset: guilds_rank_bottom, fit: native }
-        material: LEATHER_HELMET
         title: "{r.name}"
         lore:
           en:
@@ -46,7 +44,6 @@ elements:
             - "<gray>Membres : <white>{r.members}"
             - "<gray>Seul un grade sans membre peut être supprimé."
     image: { asset: guilds_rank, fit: native }
-    material: IRON_HELMET
     title: "{r.name}"
     lore:
       en:

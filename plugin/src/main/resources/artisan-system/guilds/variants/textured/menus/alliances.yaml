@@ -27,7 +27,6 @@ elements:
       - if:
           - expression: 'a.state == "ally"'
         image: { asset: guilds_alliance, fit: native }
-        material: LIME_BANNER
         title: "<white>{a.name}"
         lore:
           en:
@@ -47,7 +46,6 @@ elements:
       - if:
           - expression: 'a.state == "offer"'
         image: { asset: guilds_alliance_offer, fit: native }
-        material: YELLOW_BANNER
         title: "<white>{a.name}"
         lore:
           en:
@@ -67,7 +65,6 @@ elements:
                 - set_arg: { arg: refresh, value: "{a.id}" }
     # Without a state, an offer sent: no click.
     image: { asset: guilds_alliance_sent, fit: native }
-    material: LIGHT_GRAY_BANNER
     title: "<white>{a.name}"
     lore:
       en:
