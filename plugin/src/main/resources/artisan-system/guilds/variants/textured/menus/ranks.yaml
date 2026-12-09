@@ -28,7 +28,6 @@ elements:
       - if:
           - expression: r.top
         image: { asset: guilds_rank_top, fit: native }
-        material: GOLDEN_HELMET
         title: "{r.name}"
         lore:
           en:
@@ -61,7 +60,6 @@ elements:
       - if:
           - expression: r.bottom
         image: { asset: guilds_rank_bottom, fit: native }
-        material: LEATHER_HELMET
         title: "{r.name}"
         lore:
           en:
@@ -93,7 +91,6 @@ elements:
             - set_arg: { arg: refresh, value: "{r.id}" }
     # Each state also names a material: what a rank shows while its image is not in the pack yet.
     image: { asset: guilds_rank, fit: native }
-    material: IRON_HELMET
     title: "{r.name}"
     lore:
       en:

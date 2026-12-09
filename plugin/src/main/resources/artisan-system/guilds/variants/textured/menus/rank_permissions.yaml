@@ -42,7 +42,6 @@ elements:
     positions: "10-16,19-25,28-34,37-43"
     iterates: { source: permissions, alias: p }
     image: { asset: artisan:controls/toggle.off.1x1, fit: native }
-    material: GRAY_DYE
     title: "<red>✘ <gray>{p.name}"
     lore:
       en:
@@ -57,7 +56,6 @@ elements:
       - if:
           - expression: 'p.granted == "true"'
         image: { asset: artisan:controls/toggle.on.1x1, fit: native }
-        material: LIME_DYE
         title: "<green>✔ <white>{p.name}"
         lore:
           en:
