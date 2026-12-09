@@ -22,7 +22,6 @@ elements:
     positions: "13"
     iterates: { source: info, alias: a }
     image: { asset: guilds_alliance, fit: native }
-    material: LIME_BANNER
     title: "<white>{a.name}"
     lore:
       en:
