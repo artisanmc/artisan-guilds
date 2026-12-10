@@ -16,12 +16,12 @@ The menus are Artisan menus, edited in the editor. With ArtisanGuildQuests, guil
 | Server | Paper 1.21 or newer (not Folia) |
 | Java | 21 |
 | Artisan | API 1.0.0 or newer (Artisan 1.0.0) |
-| Optional | Vault and an economy plugin (the guild bank); Core, only for the one-time import from MSGuilds |
+| Optional | Vault and an economy plugin (the guild bank) |
 | ArtisanGuildQuests | Needs Artisan Quests and Artisan Guilds |
 
 ## Where to go next
 
-- [Install it](install/), or [move from MSGuilds](install/#coming-from-msguilds).
+- [Install it](install/).
 - [Settings](configuration/settings/) (language, levels) and [config.yml](configuration/config-yml/).
 - [Commands and permissions](commands/), [placeholders](placeholders/).
 - Worked cases: [levels that grow the guild](recipes/levels/), [a guild level ladder](recipes/guild-quests/),
