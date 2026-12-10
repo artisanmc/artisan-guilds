@@ -136,8 +136,8 @@ public final class GuildSettings {
                 field("chest-rows", "Chest rows", "1 to 6.", 0).withRange(0d, 6d),
                 field("chest-pages", "Chest pages", "0: no guild chest at this level.", 0)))))
                 .withLabel("Levels")
-                .withHelp("Keyed by level number, from 0. Earned through MSQuests rankup quests or "
-                        + "/guild admin setlevel.");
+                .withHelp("Keyed by level number, from 0. Set with /guild admin setlevel, or as the reward of "
+                        + "an ArtisanQuests quest (with ArtisanGuildQuests).");
         ModelField language = new ModelField("language", ModelFieldType.string())
                 .withLabel("Language")
                 .withHelp("The messages' language when a player's is not offered (en, fr). Applies at the next start.")
