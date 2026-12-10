@@ -6,7 +6,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.6.list
+      name: artisan:screens/screen.6.list
       title: { en: "Rank permissions", fr: "Permissions du grade" }
   - kind: textarea
     value: "{info[0].name}"
@@ -77,7 +77,7 @@ elements:
         - open_previous_menu
   - id: rename
     positions: "48-50"
-    component: { name: button, text: { en: Rename, fr: Renommer } }
+    component: { name: buttons/button, text: { en: Rename, fr: Renommer } }
     title:
       en: "<dark_green><bold>Rename the rank"
       fr: "<dark_green><bold>Renommer le rang"

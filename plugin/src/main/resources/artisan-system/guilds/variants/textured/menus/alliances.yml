@@ -7,7 +7,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.6.list
+      name: artisan:screens/screen.6.list
       title: { en: "Guild alliances", fr: "Alliances de la guilde" }
 size: 54
 vanilla_texture: false
@@ -116,7 +116,7 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_alliances == "true"'
-        component: { name: button, text: { en: Offer, fr: Proposer } }
+        component: { name: buttons/button, text: { en: Offer, fr: Proposer } }
         title:
           en: "<dark_green><bold>Offer an alliance"
           fr: "<dark_green><bold>Proposer une alliance"
@@ -128,7 +128,7 @@ elements:
         click:
           left:
             - open_dialog: alliance_offer
-    component: { name: button.off, icon: icons/small/lock, text_anchor: right, text: { en: Offer, fr: Proposer } }
+    component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Offer, fr: Proposer } }
     title:
       en: "<red>You cannot manage the alliances"
       fr: "<red>Vous ne pouvez pas gérer les alliances"
