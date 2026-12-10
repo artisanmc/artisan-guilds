@@ -17,7 +17,6 @@ each release. This README is the developer's view.
 |---|---|
 | `plugin/` | The Paper plugin `ArtisanGuilds` (`paper-plugin.yml`, `Artisan` required, `Vault` and `Core` optional) |
 | `guildquests/` | `ArtisanGuildQuests`: guilds as an ArtisanQuests actor type (see its README) |
-| `src/` | The former MSGuilds plugin, kept for reference; not part of the build |
 
 Module `guilds` in Artisan: the command `/guild` (`/g`), data sources `guilds:viewer`, `guilds:guild`,
 `guilds:ranks`, `guilds:rank_permissions`, `guilds:members`, the `guilds:rank_*` actions, the menus and
