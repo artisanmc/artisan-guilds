@@ -19,13 +19,11 @@ import com.github.ibanetchep.artisanguilds.service.GuildMessages;
 import com.github.ibanetchep.artisanguilds.service.GuildService;
 import com.github.ibanetchep.artisanguilds.service.RankService;
 import com.github.ibanetchep.artisanguilds.service.VaultEconomy;
-import com.github.ibanetchep.artisanguilds.storage.CoreDatabase;
 import com.github.ibanetchep.artisanguilds.storage.GuildChestRepository;
 import com.github.ibanetchep.artisanguilds.storage.GuildRepository;
 import com.github.ibanetchep.artisanguilds.storage.GuildSchema;
 import com.github.ibanetchep.artisanguilds.storage.GuildStore;
 import com.github.ibanetchep.artisanguilds.storage.GuildTables;
-import com.github.ibanetchep.artisanguilds.storage.LegacyImport;
 import com.github.ibanetchep.artisanguilds.sync.GuildSync;
 import net.artisanmc.modules.api.ArtisanAPI;
 import net.artisanmc.modules.api.network.NetworkApi;
@@ -46,9 +44,7 @@ import com.github.ibanetchep.artisanguilds.api.GuildLevelInfo;
 import com.github.ibanetchep.artisanguilds.settings.GuildSettings;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.sql.SQLException;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -62,20 +58,7 @@ import java.util.logging.Level;
  */
 public final class ArtisanGuildsPlugin extends JavaPlugin {
 
-    /**
-     * Lowest Artisan API this plugin compiles against: 1.27.0 for the Settings screen naming its
-     * model ({@code declare(..., model)}: no {@code models/settings.yml} any more). 1.24.0 for the textured menus' windows
-     * named with their title ({@code kind: component}, the {@code title} of {@code screen.6.list}
-     * and {@code screen.3.confirm}; menu format, no Java member). 1.23.0 for the base's buttons by colour
-     * ({@code button.danger}, {@code button.plain}, {@code button.off} with its optional icon and
-     * {@code text_anchor}). 1.22.0 for the base library's components
-     * and images (the textured menus draw with {@code card}, {@code panel}, {@code stat},
-     * {@code screen.6.list}, the base's tiles and icons). From 1.20.0: {@code SettingsFiles} (the
-     * guild settings in the module's {@code settings/} folder, moved from {@code data/}). From
-     * 1.1.0: {@code ProjectRootRegistry.pluginFolder} (the module's files in this plugin's own
-     * folder, {@code plugins/ArtisanGuilds/artisan_module/}). From 1.0.0: {@code getNetwork}, argument suggestions,
-     * messages in the module's folder, module Variables ({@code guilds.has_guild}).
-     */
+    /** The oldest Artisan API this plugin runs on. */
     public static final String MIN_API_VERSION = "1.27.0";
 
     /** The namespace of the tables: {@code artisan_guilds_*} by default. */
@@ -106,12 +89,7 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
             if (schema.created()) getLogger().info("Guild tables created (" + tables.prefix() + "*).");
             if (schema.upgraded()) getLogger().info("Guild tables upgraded from version " + schema.fromVersion()
                     + " to " + schema.toVersion() + ".");
-            importLegacy(dataSource, tables);
             guilds = start(api, dataSource, tables);
-        } catch (LegacyImport.LegacySchemaException e) {
-            getLogger().severe("ArtisanGuilds is disabled: " + e.getMessage());
-            disable();
-            return;
         } catch (SQLException | IllegalStateException | IllegalArgumentException e) {
             getLogger().log(Level.SEVERE, "The database is not available, ArtisanGuilds is disabled. "
                     + "Check plugins/Artisan/environment.yml.", e);
@@ -158,7 +136,6 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
     private Guilds start(ArtisanAPI api, DataSource dataSource, GuildTables tables) throws SQLException {
         File moduleFolder = moduleFolder(api);
         this.moduleFolder = moduleFolder;
-        copyLegacyFiles(moduleFolder);
         saveDefaultConfig();
         reloadConfig();
         if (moduleFolder != null) moveSettings(moduleFolder);
@@ -312,51 +289,6 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
             getLogger().log(Level.WARNING, "No folder " + moduleDir().getPath()
                     + ": the messages stay in plugins/" + getName() + "/lang/", e);
             return null;
-        }
-    }
-
-    /**
-     * MSGuilds' config.yml and edited lang files, copied once when this plugin has none: the
-     * levels and messages a server set keep applying. A lang file goes to the data folder, from
-     * where the bundle moves it to the module's folder; one the module's folder holds is not
-     * copied again.
-     */
-    private void copyLegacyFiles(@Nullable File moduleFolder) {
-        Path legacy = getDataFolder().toPath().resolveSibling("MSGuilds");
-        Map<String, String> files = Map.of("config.yml", "config.yml",
-                "lang/en_EN.yml", "lang/en.yml", "lang/fr_FR.yml", "lang/fr.yml");
-        files.forEach((from, to) -> {
-            Path source = legacy.resolve(from);
-            Path target = getDataFolder().toPath().resolve(to);
-            boolean moved = moduleFolder != null && to.startsWith("lang/") && (Files.exists(moduleFolder.toPath().resolve(to))
-                    || Files.exists(moduleFolder.toPath().resolve(to.replace(".yml", ".yaml"))));
-            if (!Files.isRegularFile(source) || Files.exists(target) || moved) return;
-            try {
-                Files.createDirectories(target.getParent());
-                Files.copy(source, target);
-                getLogger().info("Copied plugins/MSGuilds/" + from + " to plugins/" + getName() + "/" + to + ".");
-            } catch (IOException e) {
-                getLogger().log(Level.WARNING, "Could not copy plugins/MSGuilds/" + from, e);
-            }
-        });
-    }
-
-    /**
-     * The guilds of MSGuilds come from Core's database when Core is enabled, else from Artisan's
-     * own database when MSGuilds' tables are there. Once only; an error stops the start, so that
-     * players never play on an empty copy.
-     */
-    private void importLegacy(DataSource target, GuildTables tables) throws SQLException {
-        DataSource core = CoreDatabase.find(getServer().getPluginManager().getPlugin("Core"));
-        DataSource source = core != null ? core : target;
-        String label = core != null ? "the Core plugin's database" : "Artisan's database";
-        LegacyImport.Result result = new LegacyImport(tables).run(source, label, target);
-        switch (result.outcome()) {
-            case IMPORTED -> getLogger().info("MSGuilds data imported from " + label + ": " + result.counts()
-                    + ". MSGuilds' tables were left as they are.");
-            case TARGET_NOT_EMPTY -> getLogger().warning("MSGuilds tables found in " + label + ", but ArtisanGuilds "
-                    + "already holds guilds: nothing imported. Empty " + tables.prefix() + "* to import them.");
-            case NO_SOURCE, ALREADY_IMPORTED -> { }
         }
     }
 
