@@ -7,7 +7,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.6.list
+      name: artisan:screens/screen.6.list
       title: { en: "Guild ranks", fr: "Grades de la guilde" }
 size: 54
 vanilla_texture: false
@@ -164,7 +164,7 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_ranks == "false"'
-        component: { name: button.off, icon: icons/small/lock, text_anchor: right, text: { en: Add, fr: Ajouter } }
+        component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Add, fr: Ajouter } }
         title:
           en: "<red>You cannot manage the ranks"
           fr: "<red>Vous ne pouvez pas gérer les grades"
@@ -173,7 +173,7 @@ elements:
             - "<gray>Ask your guild's owner for the permission."
           fr:
             - "<gray>Demandez la permission au chef de votre guilde."
-    component: { name: button, text: { en: Add, fr: Ajouter } }
+    component: { name: buttons/button, text: { en: Add, fr: Ajouter } }
     title:
       en: "<dark_green><bold>Add a rank"
       fr: "<dark_green><bold>Ajouter un grade"
