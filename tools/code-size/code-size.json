@@ -1,0 +1,16 @@
+{
+  "maxFileLines": 400,
+  "maxFolderFiles": 25,
+  "exclude": [
+    "(^|/)src/test/",
+    "\\.test\\.(ts|tsx|mjs)$",
+    "(^|/)tests?/",
+    "(^|/)vendor/",
+    "\\.d\\.(ts|mts)$",
+    "^src/"
+  ],
+  "files": {
+    "plugin/src/main/java/com/github/ibanetchep/artisanguilds/command/GuildCommands.java": 441
+  },
+  "folders": {}
+}
