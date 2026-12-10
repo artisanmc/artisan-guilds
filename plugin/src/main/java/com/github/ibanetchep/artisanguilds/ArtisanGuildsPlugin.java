@@ -1,6 +1,7 @@
 package com.github.ibanetchep.artisanguilds;
 
 import com.github.ibanetchep.artisanguilds.api.ArtisanGuildsApi;
+import net.artisanmc.modules.api.Artisan;
 import net.artisanmc.modules.api.ArtisanAPI;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
@@ -12,7 +13,7 @@ import java.util.logging.Level;
 public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     /** The oldest Artisan API this plugin runs on. */
-    public static final String MIN_API_VERSION = "1.27.0";
+    public static final String MIN_API_VERSION = "1.28.0";
 
     /** The namespace of the tables: {@code artisan_guilds_*} by default. */
     public static final String TABLES = "guilds";
@@ -21,11 +22,8 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        ArtisanAPI api = resolveArtisan();
-        if (api == null) {
-            disable();
-            return;
-        }
+        ArtisanAPI api = Artisan.require(this, MIN_API_VERSION);
+        if (api == null) return;
         lifecycle = new GuildsLifecycle(this, api);
         try {
             Guilds guilds = lifecycle.start();
@@ -53,26 +51,5 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     private void disable() {
         getServer().getPluginManager().disablePlugin(this);
-    }
-
-    private @Nullable ArtisanAPI resolveArtisan() {
-        try {
-            ArtisanAPI found = getServer().getServicesManager().load(ArtisanAPI.class);
-            if (found == null) {
-                getLogger().severe("Artisan is required but its API is not available. "
-                        + "Install Artisan (API " + MIN_API_VERSION + "+) next to ArtisanGuilds.");
-                return null;
-            }
-            if (!found.isCompatibleWith(MIN_API_VERSION)) {
-                getLogger().severe("Artisan API " + found.getApiVersion() + " is too old: ArtisanGuilds needs "
-                        + MIN_API_VERSION + "+ (same major). Update Artisan.");
-                return null;
-            }
-            return found;
-        } catch (LinkageError e) {
-            getLogger().log(Level.SEVERE, "Installed Artisan is incompatible: ArtisanGuilds needs API "
-                    + MIN_API_VERSION + "+.", e);
-            return null;
-        }
     }
 }

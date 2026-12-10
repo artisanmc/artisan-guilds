@@ -3,7 +3,7 @@
 Guilds for Paper servers, built on Artisan: ranks with permissions, a bank (Vault), a home, a chest,
 alliances, a guild chat and levels. Formerly MSGuilds, on Core.
 
-Requires Paper 1.21+ and **Artisan with API 1.27.0 or later**. Artisan provides the database (H2,
+Requires Paper 1.21+ and **Artisan with API 1.28.0 or later**. Artisan provides the database (H2,
 MySQL or MariaDB, set in `plugins/Artisan/environment.yml`), the menus, the translations and the network
 sync.
 
