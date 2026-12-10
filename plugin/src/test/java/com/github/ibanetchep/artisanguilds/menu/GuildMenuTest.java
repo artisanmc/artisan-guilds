@@ -443,7 +443,7 @@ class GuildMenuTest {
                 GuildsModule.SYSTEM_ROOT, GuildsModule.SYSTEM, GuildsModule.SYSTEM_VERSION, GuildsModule.SYSTEM_FILES).build();
         for (String path : system.getPaths()) {
             // The display rules are not a Document.
-            if (path.equals("variants.yaml")) continue;
+            if (path.equals("variants.yml")) continue;
             // Images of the 'textured' version, their descriptors and components: VariantFilesTest.
             if (path.startsWith("assets/") || path.startsWith("components/")) continue;
             Map<String, Object> doc = new Yaml().load(new String(system.getFile(path), StandardCharsets.UTF_8));
@@ -454,9 +454,9 @@ class GuildMenuTest {
                 GuildCommands.DISBAND_MENU, GuildCommands.ALLIANCES_MENU)) {
             String[] parts = ref.split(":");
             assertEquals(GuildsModule.FOLDER, parts[0]);
-            assertTrue(system.getPaths().contains("menus/" + parts[1] + ".yaml"), ref);
+            assertTrue(system.getPaths().contains("menus/" + parts[1] + ".yml"), ref);
         }
-        String disband = new String(system.getFile("menus/disband_confirm.yaml"), StandardCharsets.UTF_8);
+        String disband = new String(system.getFile("menus/disband_confirm.yml"), StandardCharsets.UTF_8);
         assertTrue(disband.contains("module_command: { command: \"guilds:guild.disband.confirm\" }"));
     }
 

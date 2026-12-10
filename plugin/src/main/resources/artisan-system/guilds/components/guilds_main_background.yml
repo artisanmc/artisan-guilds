@@ -8,15 +8,15 @@ width: 176
 height: 222
 usages: [background]
 parts:
-  - image: artisan:windows/window.6
+  - image: artisan:screens/backgrounds/window.6
     x: 0
     y: 0
-  - image: artisan:boxes/divider.9x1
+  - image: artisan:boxes/divider
     x: 7
     y: 33
     width: 162
     height: 2
-  - image: artisan:boxes/divider.9x1
+  - image: artisan:boxes/divider
     x: 7
     y: 106
     width: 162

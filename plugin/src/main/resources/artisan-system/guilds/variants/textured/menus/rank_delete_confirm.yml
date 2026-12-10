@@ -6,7 +6,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.3.confirm
+      name: artisan:screens/screen.3.confirm
       title: { en: "<dark_red>Delete this rank?", fr: "<dark_red>Supprimer ce grade ?" }
 size: 27
 vanilla_texture: false
@@ -54,7 +54,7 @@ elements:
         - "<gray>Seul un grade sans membre peut être supprimé."
   - id: confirm
     positions: "19-21"
-    component: { name: button.danger, text: { en: Delete, fr: Supprimer } }
+    component: { name: buttons/button.danger, text: { en: Delete, fr: Supprimer } }
     title:
       en: "<green>Delete"
       fr: "<green>Supprimer"
@@ -64,7 +64,7 @@ elements:
         - open_previous_menu
   - id: cancel
     positions: "23-25"
-    component: { name: button.plain, text: { en: Cancel, fr: Annuler } }
+    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"

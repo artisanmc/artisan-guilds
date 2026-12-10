@@ -57,7 +57,7 @@ elements:
         - "<gray>Créée le : <white>{info[0].created}"
   - id: members
     positions: "9-11,18-20"
-    component: { name: card, icon: icons/people, text: { en: Members, fr: Membres } }
+    component: { name: boxes/card, icon: icons/people, text: { en: Members, fr: Membres } }
     title:
       en: "<yellow>Members"
       fr: "<yellow>Membres"
@@ -73,7 +73,7 @@ elements:
         - module_command: { command: "guilds:guild.members" }
   - id: ranks
     positions: "12-14,21-23"
-    component: { name: card, icon: icons/medal, text: { en: Ranks, fr: Grades } }
+    component: { name: boxes/card, icon: icons/medal, text: { en: Ranks, fr: Grades } }
     title:
       en: "<yellow>Ranks"
       fr: "<yellow>Grades"
@@ -91,7 +91,7 @@ elements:
       # Offers to answer: the card wears a red badge (a state replaces the whole display).
       - if:
           - expression: info[0].alliance_offers > 0
-        component: { name: card, icon: icons/banners, alert: true, text: { en: Alliances, fr: Alliances } }
+        component: { name: boxes/card, icon: icons/banners, alert: true, text: { en: Alliances, fr: Alliances } }
         title:
           en: "<yellow>Alliances"
           fr: "<yellow>Alliances"
@@ -105,7 +105,7 @@ elements:
         click:
           left:
             - module_command: { command: "guilds:guild.alliance" }
-    component: { name: card, icon: icons/banners, text: { en: Alliances, fr: Alliances } }
+    component: { name: boxes/card, icon: icons/banners, text: { en: Alliances, fr: Alliances } }
     title:
       en: "<yellow>Alliances"
       fr: "<yellow>Alliances"
@@ -121,7 +121,7 @@ elements:
         - module_command: { command: "guilds:guild.alliance" }
   - id: chest
     positions: "27-29,36-38"
-    component: { name: card, icon: icons/chest, text: { en: Chest, fr: Coffre } }
+    component: { name: boxes/card, icon: icons/chest, text: { en: Chest, fr: Coffre } }
     title:
       en: "<yellow>Guild chest"
       fr: "<yellow>Coffre de guilde"
@@ -136,7 +136,7 @@ elements:
   - id: home
     positions: "30-32,39-41"
     # "Home", in French too: "Résidence" is wider than the card.
-    component: { name: card, icon: icons/home, text: { en: Home, fr: Home } }
+    component: { name: boxes/card, icon: icons/home, text: { en: Home, fr: Home } }
     title:
       en: "<yellow>Home"
       fr: "<yellow>Résidence"
@@ -152,7 +152,7 @@ elements:
   # The log and the chat mode share the last card's place, one row each.
   - id: logs
     positions: "33-35"
-    component: { name: panel, icon: icons/small/book, text: { en: Log, fr: Journal } }
+    component: { name: boxes/panel, icon: icons/small/book, text: { en: Log, fr: Journal } }
     title:
       en: "<yellow>Log"
       fr: "<yellow>Journal"
@@ -168,7 +168,7 @@ elements:
   # The bottom row: the bank and the members in boxes (their value is the label).
   - id: bank
     positions: "45-47"
-    component: { name: stat, icon: icons/small/coin, text: "<gold>{info[0].balance.compact()}" }
+    component: { name: boxes/stat, icon: icons/small/coin, text: "<gold>{info[0].balance.compact()}" }
     title:
       en: "<yellow>Bank: <white>{info[0].balance}"
       fr: "<yellow>Banque : <white>{info[0].balance}"
@@ -181,7 +181,7 @@ elements:
         - "<gray>/g bank withdraw <montant>"
   - id: member_count
     positions: "48-50"
-    component: { name: stat, icon: icons/small/people, text: "<white>{info[0].members}<gray>/{info[0].max_members}" }
+    component: { name: boxes/stat, icon: icons/small/people, text: "<white>{info[0].members}<gray>/{info[0].max_members}" }
     title:
       en: "<yellow>Members: <white>{info[0].members}<gray>/{info[0].max_members}"
       fr: "<yellow>Membres : <white>{info[0].members}<gray>/{info[0].max_members}"
@@ -197,7 +197,7 @@ elements:
     states:
       - if:
           - expression: 'info[0].chat == "guild"'
-        component: { name: panel, icon: icons/small/chat.green, text: { en: Guild, fr: Guilde } }
+        component: { name: boxes/panel, icon: icons/small/chat.green, text: { en: Guild, fr: Guilde } }
         title:
           en: "<yellow>Chat: <green>guild"
           fr: "<yellow>Chat : <green>guilde"
@@ -216,7 +216,7 @@ elements:
             - set_arg: { arg: refresh, value: "{info[0].chat}" }
       - if:
           - expression: 'info[0].chat == "ally"'
-        component: { name: panel, icon: icons/small/chat.blue, text: { en: Allies, fr: Alliés } }
+        component: { name: boxes/panel, icon: icons/small/chat.blue, text: { en: Allies, fr: Alliés } }
         title:
           en: "<yellow>Chat: <aqua>alliance"
           fr: "<yellow>Chat : <aqua>alliance"
@@ -233,7 +233,7 @@ elements:
           left:
             - module_command: { command: "guilds:guild.chat" }
             - set_arg: { arg: refresh, value: "{info[0].chat}" }
-    component: { name: panel, icon: icons/small/chat, text: { en: Public, fr: Public } }
+    component: { name: boxes/panel, icon: icons/small/chat, text: { en: Public, fr: Public } }
     title:
       en: "<yellow>Chat: <white>public"
       fr: "<yellow>Chat : <white>public"

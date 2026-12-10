@@ -6,7 +6,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.3.confirm
+      name: artisan:screens/screen.3.confirm
       title: { en: "<dark_red>End this alliance?", fr: "<dark_red>Rompre cette alliance ?" }
 size: 27
 vanilla_texture: false
@@ -30,7 +30,7 @@ elements:
         - "<gray>Ses membres quittent ton chat d'alliance."
   - id: confirm
     positions: "19-21"
-    component: { name: button.danger, text: { en: End, fr: Rompre } }
+    component: { name: buttons/button.danger, text: { en: End, fr: Rompre } }
     title:
       en: "<green>End the alliance"
       fr: "<green>Rompre l'alliance"
@@ -40,7 +40,7 @@ elements:
         - open_previous_menu
   - id: cancel
     positions: "23-25"
-    component: { name: button.plain, text: { en: Cancel, fr: Annuler } }
+    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"

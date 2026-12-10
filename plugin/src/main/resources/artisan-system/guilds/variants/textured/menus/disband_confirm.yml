@@ -6,7 +6,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.3.confirm
+      name: artisan:screens/screen.3.confirm
       title: { en: "<dark_red>Disband your guild?", fr: "<dark_red>Dissoudre votre guilde ?" }
 size: 27
 vanilla_texture: false
@@ -29,7 +29,7 @@ elements:
         - "<red>C'est définitif."
   - id: confirm
     positions: "19-21"
-    component: { name: button.danger, text: { en: Disband, fr: Dissoudre } }
+    component: { name: buttons/button.danger, text: { en: Disband, fr: Dissoudre } }
     title:
       en: "<green>Disband"
       fr: "<green>Dissoudre"
@@ -39,7 +39,7 @@ elements:
         - close_menu
   - id: cancel
     positions: "23-25"
-    component: { name: button.plain, text: { en: Cancel, fr: Annuler } }
+    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler } }
     title:
       en: "<red>Cancel"
       fr: "<red>Annuler"

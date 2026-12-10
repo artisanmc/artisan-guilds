@@ -60,39 +60,39 @@ public final class GuildsModule implements ArtisanModule {
 
     /** The shipped menus and dialogs: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "guilds_menus";
-    static final int SYSTEM_VERSION = 14;
+    static final int SYSTEM_VERSION = 15;
     static final String SYSTEM_ROOT = "artisan-system/guilds";
     static final List<String> SYSTEM_FILES = List.of(
-            "menus/main.yaml",
-            "menus/members.yaml",
-            "menus/ranks.yaml",
-            "menus/rank_permissions.yaml",
-            "menus/rank_delete_confirm.yaml",
-            "menus/disband_confirm.yaml",
+            "menus/main.yml",
+            "menus/members.yml",
+            "menus/ranks.yml",
+            "menus/rank_permissions.yml",
+            "menus/rank_delete_confirm.yml",
+            "menus/disband_confirm.yml",
             // Version 7: the alliances.
-            "menus/alliances.yaml",
-            "menus/alliance_end_confirm.yaml",
-            "dialogs/rank_create.yaml",
-            "dialogs/rank_rename.yaml",
-            "dialogs/kick.yaml",
-            "dialogs/alliance_offer.yaml",
+            "menus/alliances.yml",
+            "menus/alliance_end_confirm.yml",
+            "dialogs/rank_create.yml",
+            "dialogs/rank_rename.yml",
+            "dialogs/kick.yml",
+            "dialogs/alliance_offer.yml",
             // Version 4: the Bedrock versions of the menus that use other clicks than the left one
-            // (variants.yaml: who sees which).
-            "variants.yaml",
-            "variants/bedrock/menus/members.yaml",
-            "variants/bedrock/menus/rank_delete_confirm.yaml",
-            "variants/bedrock/menus/rank_permissions.yaml",
-            "variants/bedrock/menus/ranks.yaml",
+            // (variants.yml: who sees which).
+            "variants.yml",
+            "variants/bedrock/menus/members.yml",
+            "variants/bedrock/menus/rank_delete_confirm.yml",
+            "variants/bedrock/menus/rank_permissions.yml",
+            "variants/bedrock/menus/ranks.yml",
             // Version 7: the 'textured' versions of every menu, for Java players who loaded the resource
             // pack.
-            "variants/textured/menus/main.yaml",
-            "variants/textured/menus/members.yaml",
-            "variants/textured/menus/ranks.yaml",
-            "variants/textured/menus/rank_permissions.yaml",
-            "variants/textured/menus/rank_delete_confirm.yaml",
-            "variants/textured/menus/disband_confirm.yaml",
-            "variants/textured/menus/alliances.yaml",
-            "variants/textured/menus/alliance_end_confirm.yaml",
+            "variants/textured/menus/main.yml",
+            "variants/textured/menus/members.yml",
+            "variants/textured/menus/ranks.yml",
+            "variants/textured/menus/rank_permissions.yml",
+            "variants/textured/menus/rank_delete_confirm.yml",
+            "variants/textured/menus/disband_confirm.yml",
+            "variants/textured/menus/alliances.yml",
+            "variants/textured/menus/alliance_end_confirm.yml",
             // Version 10: drawn with Artisan's base library (API 1.22.0). Two icons are the module's own.
             // Version 11: only the components the textured menus name (the window, the alliance and
             // rank tiles of the lists); the former image names nothing named are gone, Artisan deletes
@@ -100,6 +100,8 @@ public final class GuildsModule implements ArtisanModule {
             // Version 13: the main window's grooves stretched across (a sliced part takes width and
             // height together). Version 14: the windows named with their title (`kind: component`,
             // `screen.6.list` and `screen.3.confirm`'s `title`, API 1.24.0).
+            // Version 15: the base's images and components under their folder names
+            // (`buttons/button`, `boxes/card`, `screens/screen.6.list`, `boxes/divider`), not the former ones.
             "assets/textures/icons/banners.png",
             "assets/textures/icons/banners.yml",
             "assets/textures/icons/shield.png",

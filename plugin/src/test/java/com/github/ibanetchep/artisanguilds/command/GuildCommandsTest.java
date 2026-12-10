@@ -335,7 +335,7 @@ class GuildCommandsTest {
     void shippedMenusCallCommandsThatExist() {
         var system = net.artisanmc.modules.api.template.TemplateDeclaration.fromResources(getClass().getClassLoader(),
                 "artisan-system/guilds", "guilds_menus", 1, List.of(
-                        "menus/main.yaml", "menus/members.yaml", "menus/disband_confirm.yaml", "dialogs/kick.yaml")).build();
+                        "menus/main.yml", "menus/members.yml", "menus/disband_confirm.yml", "dialogs/kick.yml")).build();
         java.util.regex.Pattern call = java.util.regex.Pattern.compile("module_command: \\{ command: \"([^\"]+)\"");
         int calls = 0;
         for (String path : system.getPaths()) {

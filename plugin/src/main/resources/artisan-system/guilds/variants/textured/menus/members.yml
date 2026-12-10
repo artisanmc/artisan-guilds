@@ -5,7 +5,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.6.list
+      name: artisan:screens/screen.6.list
       title: { en: "Guild members", fr: "Membres de la guilde" }
 size: 54
 vanilla_texture: false
