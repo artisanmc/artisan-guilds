@@ -85,11 +85,6 @@ public final class GuildMessages {
         return bundle.getDefaultLang();
     }
 
-    /** {@code lang/*.yml} read again (edits of the server's files). */
-    public void reload() {
-        bundle.reload();
-    }
-
     private static String insert(String template, Map<String, String> values) {
         for (Map.Entry<String, String> e : values.entrySet()) {
             String k = e.getKey();

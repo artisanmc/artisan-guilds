@@ -15,7 +15,7 @@ guildquests/  ArtisanGuildQuests: guilds as an ArtisanQuests actor type
 | Pattern | What it means here | Enforced by |
 |---|---|---|
 | Add-on of Artisan | From Artisan, the plugin imports `net.artisanmc.modules.api.*` only. Artisan provides the database, the menus, the translations and the editor. | The `compileOnly` dependency on `artisan-core-api` |
-| Composition root | `ArtisanGuildsPlugin` builds every object at start and hands each its dependencies. No global state elsewhere. | Review |
+| Composition root | `ArtisanGuildsPlugin` only finds a compatible Artisan. `GuildsLifecycle` builds every object at start, hands each its dependencies, and stops them. No global state elsewhere. | Review |
 | Public API | Other plugins use `api/` (`ArtisanGuildsApi`, `Guild`, events) and nothing else. | Review |
 | Services over a store | Rules live in `service/`, SQL in `storage/`. A service never writes SQL. | Review |
 
@@ -25,7 +25,7 @@ Packages of `plugin/` (`com.github.ibanetchep.artisanguilds`):
 
 | Package | Holds |
 |---|---|
-| (root) | `ArtisanGuildsPlugin` (start, wiring), `GuildsApiImpl`, the platform port (`GuildPlatform`, `PaperPlatform`) |
+| (root) | `ArtisanGuildsPlugin` (entry point), `GuildsLifecycle` (wiring, start and stop), `GuildsApiImpl`, the platform port (`GuildPlatform`, `PaperPlatform`) |
 | `api`, `api.event` | What other plugins may call: `ArtisanGuildsApi`, `Guild`, `GuildMember`, `GuildRank`, the Bukkit events |
 | `model` | The guilds in memory: `GuildRegistry`, `GuildData`, `MemberData`, `RankData` |
 | `service` | The rules: `GuildService`, `RankService`, `BankService`, `AllianceService`, levels, messages |
