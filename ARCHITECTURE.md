@@ -8,7 +8,6 @@ The developer's detail is in `README.md`; size rules are in `CLAUDE.md`.
 ```
 plugin/       the Paper plugin ArtisanGuilds
 guildquests/  ArtisanGuildQuests: guilds as an ArtisanQuests actor type
-src/          the former MSGuilds, not built, kept for reference
 ```
 
 ## Patterns, and what enforces them

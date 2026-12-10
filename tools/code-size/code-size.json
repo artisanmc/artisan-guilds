@@ -6,8 +6,7 @@
     "\\.test\\.(ts|tsx|mjs)$",
     "(^|/)tests?/",
     "(^|/)vendor/",
-    "\\.d\\.(ts|mts)$",
-    "^src/"
+    "\\.d\\.(ts|mts)$"
   ],
   "files": {
     "plugin/src/main/java/com/github/ibanetchep/artisanguilds/command/GuildCommands.java": 441
