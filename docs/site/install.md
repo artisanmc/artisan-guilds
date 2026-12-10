@@ -29,10 +29,8 @@ sidebar:
 
 ## Coming from MSGuilds
 
-Remove the MSGuilds jar and keep Core running for the first start. ArtisanGuilds copies MSGuilds'
-`config.yml` and edited lang files once, then imports the guilds from Core's database (or from Artisan's
-database when MSGuilds' tables are there). The import runs once; an error stops the start so that
-nothing is half imported. The language and the levels of the old `config.yml` move to the settings.
+ArtisanGuilds no longer imports MSGuilds' guilds, `config.yml` or lang files: the servers that ran
+MSGuilds were moved by an earlier build.
 
 `/guild`, `/g`, `guilds.chat` and `guilds.reload` keep their names. The PlaceholderAPI placeholders keep
 the `msguilds` prefix.

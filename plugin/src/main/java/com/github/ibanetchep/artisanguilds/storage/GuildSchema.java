@@ -14,8 +14,7 @@ import java.util.Locale;
 
 /**
  * Creates and upgrades ArtisanGuilds' tables in the database Artisan lends. Forward only, with
- * statements H2, MySQL and MariaDB run the same. The data of MSGuilds is brought in afterwards by
- * {@link LegacyImport}, never in place: MSGuilds' own tables are never touched.
+ * statements H2, MySQL and MariaDB run the same.
  *
  * <p>Plain JDBC, run once from {@code onEnable}, blocking.
  */
@@ -80,7 +79,7 @@ public final class GuildSchema {
                                 + "PRIMARY KEY (guild_a_id, guild_b_id), "
                                 + "FOREIGN KEY (guild_a_id) REFERENCES " + t.guilds() + "(id) ON DELETE CASCADE, "
                                 + "FOREIGN KEY (guild_b_id) REFERENCES " + t.guilds() + "(id) ON DELETE CASCADE)",
-                        // One row per import of MSGuilds' data (LegacyImport): it never runs twice.
+                        // Written by the former import of MSGuilds' data; kept so that no schema upgrade is needed.
                         "CREATE TABLE " + t.imports() + " ("
                                 + "source VARCHAR(255) NOT NULL, "
                                 + "imported_at " + timestamp + " NOT NULL, "

@@ -15,7 +15,7 @@ each release. This README is the developer's view.
 
 | Path | What |
 |---|---|
-| `plugin/` | The Paper plugin `ArtisanGuilds` (`paper-plugin.yml`, `Artisan` required, `Vault` and `Core` optional) |
+| `plugin/` | The Paper plugin `ArtisanGuilds` (`paper-plugin.yml`, `Artisan` required, `Vault` optional) |
 | `guildquests/` | `ArtisanGuildQuests`: guilds as an ArtisanQuests actor type (see its README) |
 
 Module `guilds` in Artisan: the command `/guild` (`/g`), data sources `guilds:viewer`, `guilds:guild`,

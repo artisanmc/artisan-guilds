@@ -29,7 +29,7 @@ Packages of `plugin/` (`com.github.ibanetchep.artisanguilds`):
 | `api`, `api.event` | What other plugins may call: `ArtisanGuildsApi`, `Guild`, `GuildMember`, `GuildRank`, the Bukkit events |
 | `model` | The guilds in memory: `GuildRegistry`, `GuildData`, `MemberData`, `RankData` |
 | `service` | The rules: `GuildService`, `RankService`, `BankService`, `AllianceService`, levels, messages |
-| `storage` | SQL: schema, repositories, the import from MSGuilds (`LegacyImport`) |
+| `storage` | SQL: schema, repositories |
 | `sync` | Changes sent to the other servers of the network |
 | `command` | `/guild` and its suggestions |
 | `menu` | The Artisan module (`GuildsModule`): data sources and actions the menus use |
