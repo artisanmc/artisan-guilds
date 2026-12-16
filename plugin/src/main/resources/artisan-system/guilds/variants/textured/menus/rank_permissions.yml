@@ -7,7 +7,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.6.list
-      title: { en: "Rank permissions", fr: "Permissions du grade" }
+      title: { en: "Rank permissions", fr: "Permissions du grade", es: "Permisos del rango", pt: "Permissões do cargo", de: "Rangberechtigungen", ru: "Права ранга", pl: "Uprawnienia rangi" }
   - kind: textarea
     value: "{info[0].name}"
     x: 88
@@ -38,6 +38,11 @@ elements:
         - "<gray>Members: <white>{info[0].members}"
       fr:
         - "<gray>Membres : <white>{info[0].members}"
+      es: ["<gray>Miembros: <white>{info[0].members}"]
+      pt: ["<gray>Membros: <white>{info[0].members}"]
+      de: ["<gray>Mitglieder: <white>{info[0].members}"]
+      ru: ["<gray>Участники: <white>{info[0].members}"]
+      pl: ["<gray>Członkowie: <white>{info[0].members}"]
   - id: permissions
     positions: "10-16,19-25,28-34,37-43"
     iterates: { source: permissions, alias: p }
@@ -48,6 +53,11 @@ elements:
         - "<aqua>[Click] <white>grant"
       fr:
         - "<aqua>[Clic] <white>accorder"
+      es: ["<aqua>[Clic] <white>conceder"]
+      pt: ["<aqua>[Clique] <white>conceder"]
+      de: ["<aqua>[Klick] <white>gewähren"]
+      ru: ["<aqua>[Клик] <white>выдать"]
+      pl: ["<aqua>[Klik] <white>nadaj"]
     click:
       left:
         - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "true" }
@@ -62,6 +72,11 @@ elements:
             - "<aqua>[Click] <white>revoke"
           fr:
             - "<aqua>[Clic] <white>retirer"
+          es: ["<aqua>[Clic] <white>retirar"]
+          pt: ["<aqua>[Clique] <white>revogar"]
+          de: ["<aqua>[Klick] <white>entziehen"]
+          ru: ["<aqua>[Клик] <white>отозвать"]
+          pl: ["<aqua>[Klik] <white>odbierz"]
         click:
           left:
             - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "false" }
@@ -72,15 +87,25 @@ elements:
     title:
       en: "<gray>Back"
       fr: "<gray>Retour"
+      es: "<gray>Volver"
+      pt: "<gray>Voltar"
+      de: "<gray>Zurück"
+      ru: "<gray>Назад"
+      pl: "<gray>Wróć"
     click:
       left:
         - open_previous_menu
   - id: rename
     positions: "48-50"
-    component: { name: buttons/button, text: { en: Rename, fr: Renommer } }
+    component: { name: buttons/button, text: { en: Rename, fr: Renommer, es: "Renombrar", pt: "Renomear", de: "Umbenennen", ru: "Переименовать", pl: "Zmień nazwę" } }
     title:
       en: "<dark_green><bold>Rename the rank"
       fr: "<dark_green><bold>Renommer le rang"
+      es: "<dark_green><bold>Renombrar el rango"
+      pt: "<dark_green><bold>Renomear o cargo"
+      de: "<dark_green><bold>Rang umbenennen"
+      ru: "<dark_green><bold>Переименовать ранг"
+      pl: "<dark_green><bold>Zmień nazwę rangi"
     click:
       left:
         - open_dialog: { dialog_id: rank_rename, context: { rank: "{info[0].id}" } }
@@ -90,6 +115,11 @@ elements:
     title:
       en: "<red>Close"
       fr: "<red>Fermer"
+      es: "<red>Cerrar"
+      pt: "<red>Fechar"
+      de: "<red>Schließen"
+      ru: "<red>Закрыть"
+      pl: "<red>Zamknij"
     click:
       left:
         - close_menu

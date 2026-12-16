@@ -1,0 +1,203 @@
+messages:
+  help:
+    header: "<dark_gray><bold>Gilden-Hilfe"
+    no_guild: |
+      <gold>/guild create <gray>→ Eine Gilde gründen
+      <gold>/guild join <name> <gray>→ Eine Gildeneinladung annehmen
+      <gray>Weitere Befehle erscheinen, sobald du einer Gilde beitrittst
+    member: |
+      <gold>/guild info <gray>→ Gildeninformationen
+      <gold>/guild chat <gray>→ Gildenchat ein- oder ausschalten
+      <gold>/guild logs <gray>→ Gildenprotokoll ansehen
+      
+      <gold>/guild bank <gray>→ Gildenguthaben anzeigen
+      <gold>/guild bank deposit <amount> <gray>→ Geld einzahlen
+      <gold>/guild bank withdraw <amount> <gray>→ Geld abheben
+      
+      <gold>/guild chest [page] <gray>→ Die Gildentruhe öffnen
+      <gold>/guild lands <gray>→ Gildengebiete verwalten
+      <gold>/guild kick <gray>→ Ein rangniedrigeres Mitglied entfernen
+      <gold>/guild promote <gray>→ Ein Mitglied befördern
+      <gold>/guild demote <gray>→ Ein Mitglied degradieren
+      
+      <gold>/guild home <gray>→ Zum Gildenzuhause teleportieren
+      <gold>/guild sethome <gray>→ Gildenzuhause setzen
+      <gold>/guild delhome <gray>→ Gildenzuhause entfernen
+      
+      <gold>/guild alliance invite <name> <gray>→ Ein Bündnis vorschlagen
+      <gold>/guild alliance accept <name> <gray>→ Ein Bündnis annehmen
+      <gold>/guild alliance remove <name> <gray>→ Ein Bündnis auflösen
+      
+      <gold>/guild leave <gray>→ Deine Gilde verlassen
+      <gold>/guild transfer <player> <gray>→ Die Gildenleitung übertragen
+      <gold>/guild disband <gray>→ Deine Gilde auflösen
+
+  reload: "<green>Gilden-Plugin erfolgreich neu geladen"
+  level:
+    set: "<green>Die Gilde %guild% ist jetzt Stufe %level%."
+    unknown: "<red>Stufe %level% existiert nicht."
+
+  chest:
+    title: "Gildentruhe (%page%/%pages%)"
+    locked: "<red>Die Gildentruhe wird auf Stufe %level% freigeschaltet."
+    disabled: "<red>Die Gildentruhe ist auf diesem Server nicht verfügbar."
+    page_unavailable: "<red>Truhenseite %page% ist nicht verfügbar (Seiten: %pages%)."
+    not_empty_disband: "<red>Leere die Gildentruhe, bevor du die Gilde auflöst."
+
+  guild:
+    created: "<green>Gilde erfolgreich gegründet!"
+    deleted: "<red>Die Gilde wurde gelöscht!"
+    disbanded: "<red>Die Gilde wurde aufgelöst!"
+    disband:
+      confirm: "<red>Willst du die Gilde wirklich auflösen?"
+    already_exists: "<red>Eine Gilde mit diesem Namen existiert bereits!"
+    name:
+      no_space: "<red>Der Gildenname darf keine Leerzeichen enthalten"
+      invalid_length: "<red>Der Gildenname muss zwischen 2 und 30 Zeichen lang sein"
+    rank:
+      renamed: "<green>Der Rang <gold>%oldName%</gold> heißt jetzt <gold>%newName%"
+      deleted: "<green>Der Rang <gold>%rank%</gold> wurde gelöscht"
+      created: "<green>Der Rang <gold>%rank%</gold> wurde erstellt"
+      moved_up: "<green>Der Rang <gold>%rank%</gold> wurde nach oben verschoben"
+      moved_down: "<green>Der Rang <gold>%rank%</gold> wurde nach unten verschoben"
+      error:
+        already_last: "<red>Dieser Rang ist bereits der niedrigste"
+        already_first: "<red>Dieser Rang ist bereits der höchste"
+      change: "<gray>%player% wurde von %by% zu %rank% %action%"
+    promote:
+      success: "<gray>%player% wurde von %by% zu %rank% befördert"
+    demote:
+      success: "<gray>%player% wurde von %by% zu %rank% degradiert"
+    transfer:
+      error:
+        owner: "<red>Nur der Gildenbesitzer kann die Leitung übertragen"
+        self: "<red>Du kannst die Leitung nicht an dich selbst übertragen"
+      success: "<gray><bold>%player% hat die Gildenleitung an %target% übertragen"
+    kick:
+      error:
+        self: "<red>Du kannst dich nicht selbst entfernen!"
+        rank: "<red>Dein Rang muss höher sein als der der Person, die du entfernen willst"
+      success: "<red>%player% wurde aus der Gilde entfernt"
+      target: "<red>Du wurdest aus der Gilde entfernt"
+    leave:
+      error:
+        owner: "<red>Als Besitzer kannst du die Gilde nicht verlassen. Ernenne einen anderen Besitzer oder löse die Gilde auf"
+      success: "<red>Du hast deine Gilde verlassen"
+    join:
+      success: "<green>Du bist der Gilde <dark_green>%guild%</dark_green> beigetreten"
+
+  chat:
+    enabled: "<green>Gildenchat aktiviert"
+    disabled: "<green>Gildenchat deaktiviert"
+    mode_changed: "<green>Chatmodus: <gold>%mode%"
+    guild_format: "<gray>[Gilde] %rank% <reset><gray>%player% <white>➤</white> %message%"
+    ally_format: "<gray>[Bündnis] %rank% <reset><gray>%player% <white>➤</white> %message%"
+
+  members:
+    invite:
+      sent: "<gold>%player%</gold><green> wurde in die Gilde eingeladen"
+      revoked: "<yellow>Einladung für <gold>%player%</gold> zurückgezogen"
+      received: "<green>Du wurdest in die Gilde <dark_green>%guild%<green> eingeladen. Gib <white><bold><click:run_command:'/guild join %guild%'>/guild join %guild%</click></bold><hover:show_text:'<green>Klicken zum Annehmen'></hover><green> ein oder klicke zum Annehmen."
+    join: "<green>%player% ist der Gilde beigetreten"
+    leave: "<yellow>%player% hat die Gilde verlassen"
+
+  bank:
+    balance: "<green>Gildenguthaben: <white><bold>%amount%"
+    deposit:
+      success: "<gold>%amount%</gold><green> eingezahlt. Neues Guthaben: <gold>%balance%"
+    withdraw:
+      success: "<gold>%amount%</gold><green> abgehoben. Neues Guthaben: <gold>%balance%"
+    insufficient_funds: "<red>Nicht genug Guthaben!"
+    economy_disabled: "<red>Die Wirtschaft ist derzeit deaktiviert!"
+    player_insufficient_funds: "<red>Du hast nicht genug Geld! Benötigt: <gold>%amount%</gold>, Guthaben: <gold>%balance%"
+
+  home:
+    teleport: "<green>Zum Gildenzuhause teleportiert"
+    set: "<green>Gildenzuhause gesetzt"
+    delete: "<green>Gildenzuhause entfernt"
+    not_set: "<red>Die Gilde hat kein Zuhause gesetzt"
+
+  info:
+    header: "<dark_gray><bold>Informationen über <gold><bold>%guild%"
+    created: "<dark_gray>Gegründet am %date%"
+    rank_format: "%rank%: <white>%players%"
+    alliances: "<gold><bold>Bündnisse: <white>%alliances%"
+
+  list:
+    header: "<gold><bold>Gilden online (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    format: "<white><bold>%guild% <yellow>- <white>%online%/%total% online"
+    footer: "<gold><strikethrough>                                        "
+    invalid_page: "<red>Ungültige Seite. Maximum: %maxpage%"
+
+  logs:
+    header: "<gold><bold>Gildenprotokoll (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    entry: "<yellow>- <white>%log%"
+    footer: "<gold><strikethrough>                                        "
+    empty: "<yellow>Keine Einträge für diese Gilde."
+    guild_created: "Gilde gegründet von %player%"
+    bank_deposit: "%player% hat %amount% eingezahlt. Neues Guthaben: %balance%"
+    bank_withdraw: "%player% hat %amount% abgehoben. Neues Guthaben: %balance%"
+    guild_disbanded: "Gilde aufgelöst von %player%"
+    chest: "Truhe S.%page% (%players%) - eingelegt: %added%; entnommen: %removed%"
+    rank:
+      change: "%player% wurde von %by% zu %rank% %action%"
+    home:
+      set: "%player% hat das Gildenzuhause gesetzt"
+      delete: "%player% hat das Gildenzuhause entfernt"
+
+  alliance:
+    accept: "<green>Bündnis mit <gold>%guild%</gold> geschlossen"
+    remove: "<yellow>Das Bündnis mit <gold>%guild%</gold> wurde aufgelöst"
+    request:
+      sent: "<green>Bündnisanfrage an <gold>%guild%</gold> gesendet"
+    formed: "<green>Ihr seid jetzt mit der Gilde <gold>%guild%</gold> verbündet"
+    request_received: "<green>Die Gilde <dark_green>%guild%<green> möchte ein Bündnis schließen. Gib <white><bold><click:run_command:'/guild alliance accept %guild%'>/guild alliance accept %guild%</click></bold><hover:show_text:'<green>Klicken zum Annehmen'></hover><green> ein oder klicke zum Annehmen."
+    ended: "<yellow>Das Bündnis mit <gold>%guild%</gold> ist beendet"
+
+  errors:
+    no_permission: "<red>Dazu hast du keine Berechtigung!"
+    not_guild_member: "<red>Du bist in keiner Gilde!"
+    player_not_found: "<red>Spieler nicht gefunden!"
+    guild_not_found: "<red>Gilde nicht gefunden!"
+    self_already_in_guild: "<red>Du bist bereits in einer Gilde!"
+    already_in_guild: "<red>Dieser Spieler ist bereits in einer Gilde!"
+    not_invited: "<red>Du wurdest nicht in diese Gilde eingeladen!"
+    insufficient_rank: "<red>Dein Rang ist dafür zu niedrig!"
+    specify_guild: "<red>Bitte gib einen Gildennamen an"
+    player_not_in_guild: "<red>Dieser Spieler ist nicht in deiner Gilde!"
+    economy_disabled: "<red>Die Wirtschaft ist derzeit deaktiviert!"
+    already_guild_owner: "<red>Du bist bereits der Gildenbesitzer!"
+    already_allied: "<red>Ihr seid bereits mit dieser Gilde verbündet!"
+    rank_name_length: "<red>Der Rangname muss zwischen 2 und 64 Zeichen lang sein"
+    rank_already_exists: "<red>Ein Rang mit diesem Namen existiert bereits"
+    rank_not_empty: "<red>Ein Rang mit Mitgliedern kann nicht gelöscht werden"
+    rank_too_high: "<red>Dein Rang ist zu niedrig, um diesen Rang zu verwalten"
+    target_rank_too_high: "<red>Dein Rang ist zu niedrig, um den Rang dieses Spielers zu verwalten"
+    need_positive_amount: "<red>Der Betrag muss positiv sein"
+    cannot_self_ally: "<red>Du kannst dich nicht mit deiner eigenen Gilde verbünden"
+    alliance_invite_already_sent: "<red>An diese Gilde wurde bereits eine Bündnisanfrage gesendet"
+    not_guild_owner: "<red>Nur der Gildenbesitzer kann das tun"
+    not_allied: "<red>Ihr seid mit dieser Gilde nicht verbündet"
+    player_not_invited: "<red>Dieser Spieler wurde nicht eingeladen"
+    already_lowest_rank: "<red>Der Spieler hat bereits den niedrigsten Rang"
+    already_highest_rank: "<red>Der Spieler hat bereits den höchsten Rang"
+    cannot_demote_owner: "<red>Der Gründer kann nicht degradiert werden. Nutze /guild transfer, um den Gründer zu wechseln."
+    rank_not_found: "<red>Dieser Rang existiert nicht mehr"
+
+  # Names of the rank permissions, in the ranks menu
+  permissions:
+    kick_member: "Ein Mitglied entfernen"
+    invite_member: "Ein Mitglied einladen"
+    manage_lands: "Grundstücke verwalten"
+    promote_member: "Ein Mitglied befördern"
+    demote_member: "Ein Mitglied degradieren"
+    manage_home: "Das Zuhause verwalten"
+    bank_withdraw: "Von der Bank abheben"
+    manage_alliances: "Bündnisse verwalten"
+    manage_ranks: "Ränge verwalten"
+    chest_deposit: "In die Gildentruhe legen"
+    chest_withdraw: "Aus der Gildentruhe nehmen"
+
+  # %msguilds_name% for a player in no guild
+  placeholders:
+    no_guild: "keine"

@@ -1,0 +1,203 @@
+messages:
+  help:
+    header: "<dark_gray><bold>Pomoc gildii"
+    no_guild: |
+      <gold>/guild create <gray>→ Załóż gildię
+      <gold>/guild join <name> <gray>→ Przyjmij zaproszenie do gildii
+      <gray>Więcej komend pojawi się, gdy dołączysz do gildii
+    member: |
+      <gold>/guild info <gray>→ Informacje o gildii
+      <gold>/guild chat <gray>→ Włącz lub wyłącz czat gildii
+      <gold>/guild logs <gray>→ Dziennik gildii
+      
+      <gold>/guild bank <gray>→ Saldo gildii
+      <gold>/guild bank deposit <amount> <gray>→ Wpłać pieniądze
+      <gold>/guild bank withdraw <amount> <gray>→ Wypłać pieniądze
+      
+      <gold>/guild chest [page] <gray>→ Otwórz skrzynię gildii
+      <gold>/guild lands <gray>→ Zarządzaj terenami gildii
+      <gold>/guild kick <gray>→ Wyrzuć członka o niższej randze
+      <gold>/guild promote <gray>→ Awansuj członka
+      <gold>/guild demote <gray>→ Zdegraduj członka
+      
+      <gold>/guild home <gray>→ Teleportuj się do bazy gildii
+      <gold>/guild sethome <gray>→ Ustaw bazę gildii
+      <gold>/guild delhome <gray>→ Usuń bazę gildii
+      
+      <gold>/guild alliance invite <name> <gray>→ Zaproponuj sojusz
+      <gold>/guild alliance accept <name> <gray>→ Przyjmij sojusz
+      <gold>/guild alliance remove <name> <gray>→ Zerwij sojusz
+      
+      <gold>/guild leave <gray>→ Opuść gildię
+      <gold>/guild transfer <player> <gray>→ Przekaż własność gildii
+      <gold>/guild disband <gray>→ Rozwiąż gildię
+
+  reload: "<green>Plugin gildii został przeładowany"
+  level:
+    set: "<green>Gildia %guild% ma teraz poziom %level%."
+    unknown: "<red>Poziom %level% nie istnieje."
+
+  chest:
+    title: "Skrzynia gildii (%page%/%pages%)"
+    locked: "<red>Skrzynia gildii odblokowuje się na poziomie %level%."
+    disabled: "<red>Skrzynia gildii nie jest dostępna na tym serwerze."
+    page_unavailable: "<red>Strona skrzyni %page% jest niedostępna (strony: %pages%)."
+    not_empty_disband: "<red>Opróżnij skrzynię gildii przed jej rozwiązaniem."
+
+  guild:
+    created: "<green>Gildia została założona!"
+    deleted: "<red>Gildia została usunięta!"
+    disbanded: "<red>Gildia została rozwiązana!"
+    disband:
+      confirm: "<red>Na pewno chcesz rozwiązać gildię?"
+    already_exists: "<red>Gildia o tej nazwie już istnieje!"
+    name:
+      no_space: "<red>Nazwa gildii nie może zawierać spacji"
+      invalid_length: "<red>Nazwa gildii musi mieć od 2 do 30 znaków"
+    rank:
+      renamed: "<green>Ranga <gold>%oldName%</gold> nazywa się teraz <gold>%newName%"
+      deleted: "<green>Ranga <gold>%rank%</gold> została usunięta"
+      created: "<green>Ranga <gold>%rank%</gold> została utworzona"
+      moved_up: "<green>Ranga <gold>%rank%</gold> została przesunięta wyżej"
+      moved_down: "<green>Ranga <gold>%rank%</gold> została przesunięta niżej"
+      error:
+        already_last: "<red>Ta ranga jest już najniższa"
+        already_first: "<red>Ta ranga jest już najwyższa"
+      change: "<gray>%player%: %action% do rangi %rank% (%by%)"
+    promote:
+      success: "<gray>%by% awansował gracza %player% do rangi %rank%"
+    demote:
+      success: "<gray>%by% zdegradował gracza %player% do rangi %rank%"
+    transfer:
+      error:
+        owner: "<red>Tylko właściciel gildii może przekazać własność"
+        self: "<red>Nie możesz przekazać własności samemu sobie"
+      success: "<gray><bold>%player% przekazał własność gildii graczowi %target%"
+    kick:
+      error:
+        self: "<red>Nie możesz wyrzucić samego siebie!"
+        rank: "<red>Twoja ranga musi być wyższa niż ranga osoby, którą chcesz wyrzucić"
+      success: "<red>%player% został wyrzucony z gildii"
+      target: "<red>Zostałeś wyrzucony z gildii"
+    leave:
+      error:
+        owner: "<red>Jako właściciel nie możesz opuścić gildii. Przekaż własność komuś innemu lub rozwiąż gildię"
+      success: "<red>Opuściłeś swoją gildię"
+    join:
+      success: "<green>Dołączyłeś do gildii <dark_green>%guild%"
+
+  chat:
+    enabled: "<green>Czat gildii włączony"
+    disabled: "<green>Czat gildii wyłączony"
+    mode_changed: "<green>Tryb czatu: <gold>%mode%"
+    guild_format: "<gray>[Gildia] %rank% <reset><gray>%player% <white>➤</white> %message%"
+    ally_format: "<gray>[Sojusz] %rank% <reset><gray>%player% <white>➤</white> %message%"
+
+  members:
+    invite:
+      sent: "<green>Zaproszono <gold>%player%</gold> do gildii"
+      revoked: "<yellow>Cofnięto zaproszenie dla <gold>%player%"
+      received: "<green>Zaproszono cię do gildii <dark_green>%guild%<green>. Wpisz <white><bold><click:run_command:'/guild join %guild%'>/guild join %guild%</click></bold><hover:show_text:'<green>Kliknij, aby przyjąć'></hover><green> lub kliknij, aby przyjąć."
+    join: "<green>%player% dołączył do gildii"
+    leave: "<yellow>%player% opuścił gildię"
+
+  bank:
+    balance: "<green>Saldo gildii: <white><bold>%amount%"
+    deposit:
+      success: "<green>Wpłacono <gold>%amount%</gold>. Nowe saldo: <gold>%balance%"
+    withdraw:
+      success: "<green>Wypłacono <gold>%amount%</gold>. Nowe saldo: <gold>%balance%"
+    insufficient_funds: "<red>Brak wystarczających środków!"
+    economy_disabled: "<red>Ekonomia jest obecnie wyłączona!"
+    player_insufficient_funds: "<red>Nie masz wystarczająco pieniędzy! Wymagane: <gold>%amount%</gold>, saldo: <gold>%balance%"
+
+  home:
+    teleport: "<green>Przeteleportowano do bazy gildii"
+    set: "<green>Baza gildii ustawiona"
+    delete: "<green>Baza gildii usunięta"
+    not_set: "<red>Gildia nie ma ustawionej bazy"
+
+  info:
+    header: "<dark_gray><bold>Informacje o gildii <gold><bold>%guild%"
+    created: "<dark_gray>Założona %date%"
+    rank_format: "%rank%: <white>%players%"
+    alliances: "<gold><bold>Sojusze: <white>%alliances%"
+
+  list:
+    header: "<gold><bold>Gildie online (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    format: "<white><bold>%guild% <yellow>- <white>%online%/%total% online"
+    footer: "<gold><strikethrough>                                        "
+    invalid_page: "<red>Nieprawidłowa strona. Maksimum: %maxpage%"
+
+  logs:
+    header: "<gold><bold>Dziennik gildii (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    entry: "<yellow>- <white>%log%"
+    footer: "<gold><strikethrough>                                        "
+    empty: "<yellow>Brak wpisów dla tej gildii."
+    guild_created: "Gildię założył %player%"
+    bank_deposit: "%player% wpłacił %amount%. Nowe saldo: %balance%"
+    bank_withdraw: "%player% wypłacił %amount%. Nowe saldo: %balance%"
+    guild_disbanded: "Gildię rozwiązał %player%"
+    chest: "Skrzynia s.%page% (%players%) - włożono: %added%; wyjęto: %removed%"
+    rank:
+      change: "%player%: %action% do rangi %rank% (%by%)"
+    home:
+      set: "%player% ustawił bazę gildii"
+      delete: "%player% usunął bazę gildii"
+
+  alliance:
+    accept: "<green>Zawarto sojusz z <gold>%guild%"
+    remove: "<yellow>Sojusz z <gold>%guild%</gold> został zerwany"
+    request:
+      sent: "<green>Wysłano propozycję sojuszu do <gold>%guild%"
+    formed: "<green>Jesteście teraz w sojuszu z gildią <gold>%guild%"
+    request_received: "<green>Gildia <dark_green>%guild%<green> proponuje sojusz. Wpisz <white><bold><click:run_command:'/guild alliance accept %guild%'>/guild alliance accept %guild%</click></bold><hover:show_text:'<green>Kliknij, aby przyjąć'></hover><green> lub kliknij, aby przyjąć."
+    ended: "<yellow>Sojusz z <gold>%guild%</gold> dobiegł końca"
+
+  errors:
+    no_permission: "<red>Nie masz do tego uprawnień!"
+    not_guild_member: "<red>Nie należysz do żadnej gildii!"
+    player_not_found: "<red>Nie znaleziono gracza!"
+    guild_not_found: "<red>Nie znaleziono gildii!"
+    self_already_in_guild: "<red>Należysz już do gildii!"
+    already_in_guild: "<red>Ten gracz należy już do gildii!"
+    not_invited: "<red>Nie zaproszono cię do tej gildii!"
+    insufficient_rank: "<red>Twoja ranga jest za niska, aby to zrobić!"
+    specify_guild: "<red>Podaj nazwę gildii"
+    player_not_in_guild: "<red>Ten gracz nie należy do twojej gildii!"
+    economy_disabled: "<red>Ekonomia jest obecnie wyłączona!"
+    already_guild_owner: "<red>Jesteś już właścicielem gildii!"
+    already_allied: "<red>Jesteście już w sojuszu z tą gildią!"
+    rank_name_length: "<red>Nazwa rangi musi mieć od 2 do 64 znaków"
+    rank_already_exists: "<red>Ranga o tej nazwie już istnieje"
+    rank_not_empty: "<red>Nie można usunąć rangi, która ma członków"
+    rank_too_high: "<red>Twoja ranga jest za niska, aby zarządzać tą rangą"
+    target_rank_too_high: "<red>Twoja ranga jest za niska, aby zarządzać rangą tego gracza"
+    need_positive_amount: "<red>Kwota musi być dodatnia"
+    cannot_self_ally: "<red>Nie możesz zawrzeć sojuszu z własną gildią"
+    alliance_invite_already_sent: "<red>Propozycja sojuszu została już wysłana do tej gildii"
+    not_guild_owner: "<red>Tylko właściciel gildii może to zrobić"
+    not_allied: "<red>Nie jesteście w sojuszu z tą gildią"
+    player_not_invited: "<red>Ten gracz nie został zaproszony"
+    already_lowest_rank: "<red>Gracz ma już najniższą rangę"
+    already_highest_rank: "<red>Gracz ma już najwyższą rangę"
+    cannot_demote_owner: "<red>Założyciela nie można zdegradować. Użyj /guild transfer, aby zmienić założyciela."
+    rank_not_found: "<red>Ta ranga już nie istnieje"
+
+  # Names of the rank permissions, in the ranks menu
+  permissions:
+    kick_member: "Wyrzucanie członków"
+    invite_member: "Zapraszanie członków"
+    manage_lands: "Zarządzanie terenami"
+    promote_member: "Awansowanie członków"
+    demote_member: "Degradowanie członków"
+    manage_home: "Zarządzanie bazą"
+    bank_withdraw: "Wypłaty z banku"
+    manage_alliances: "Zarządzanie sojuszami"
+    manage_ranks: "Zarządzanie rangami"
+    chest_deposit: "Wkładanie do skrzyni gildii"
+    chest_withdraw: "Wyjmowanie ze skrzyni gildii"
+
+  # %msguilds_name% for a player in no guild
+  placeholders:
+    no_guild: "brak"

@@ -1,0 +1,203 @@
+messages:
+  help:
+    header: "<dark_gray><bold>Ajuda das guildas"
+    no_guild: |
+      <gold>/guild create <gray>→ Criar uma guilda
+      <gold>/guild join <name> <gray>→ Aceitar um convite de guilda
+      <gray>Mais comandos aparecerão quando você entrar em uma guilda
+    member: |
+      <gold>/guild info <gray>→ Informações da guilda
+      <gold>/guild chat <gray>→ Ativar ou desativar o chat da guilda
+      <gold>/guild logs <gray>→ Ver o histórico da guilda
+      
+      <gold>/guild bank <gray>→ Ver o saldo da guilda
+      <gold>/guild bank deposit <amount> <gray>→ Depositar dinheiro
+      <gold>/guild bank withdraw <amount> <gray>→ Sacar dinheiro
+      
+      <gold>/guild chest [page] <gray>→ Abrir o baú da guilda
+      <gold>/guild lands <gray>→ Gerenciar os territórios da guilda
+      <gold>/guild kick <gray>→ Expulsar um membro de cargo inferior
+      <gold>/guild promote <gray>→ Promover um membro
+      <gold>/guild demote <gray>→ Rebaixar um membro
+      
+      <gold>/guild home <gray>→ Teleportar para a base da guilda
+      <gold>/guild sethome <gray>→ Definir a base da guilda
+      <gold>/guild delhome <gray>→ Remover a base da guilda
+      
+      <gold>/guild alliance invite <name> <gray>→ Propor uma aliança
+      <gold>/guild alliance accept <name> <gray>→ Aceitar uma aliança
+      <gold>/guild alliance remove <name> <gray>→ Romper uma aliança
+      
+      <gold>/guild leave <gray>→ Sair da sua guilda
+      <gold>/guild transfer <player> <gray>→ Transferir a liderança da guilda
+      <gold>/guild disband <gray>→ Dissolver sua guilda
+
+  reload: "<green>Plugin de guildas recarregado com sucesso"
+  level:
+    set: "<green>A guilda %guild% agora é nível %level%."
+    unknown: "<red>O nível %level% não existe."
+
+  chest:
+    title: "Baú da guilda (%page%/%pages%)"
+    locked: "<red>O baú da guilda é liberado no nível %level%."
+    disabled: "<red>O baú da guilda não está disponível neste servidor."
+    page_unavailable: "<red>A página %page% do baú não está disponível (páginas: %pages%)."
+    not_empty_disband: "<red>Esvazie o baú da guilda antes de dissolvê-la."
+
+  guild:
+    created: "<green>Guilda criada com sucesso!"
+    deleted: "<red>A guilda foi excluída!"
+    disbanded: "<red>A guilda foi dissolvida!"
+    disband:
+      confirm: "<red>Tem certeza de que quer dissolver a guilda?"
+    already_exists: "<red>Já existe uma guilda com esse nome!"
+    name:
+      no_space: "<red>O nome da guilda não pode ter espaços"
+      invalid_length: "<red>O nome da guilda deve ter entre 2 e 30 caracteres"
+    rank:
+      renamed: "<green>O cargo <gold>%oldName%</gold> foi renomeado para <gold>%newName%"
+      deleted: "<green>O cargo <gold>%rank%</gold> foi excluído"
+      created: "<green>O cargo <gold>%rank%</gold> foi criado"
+      moved_up: "<green>O cargo <gold>%rank%</gold> subiu"
+      moved_down: "<green>O cargo <gold>%rank%</gold> desceu"
+      error:
+        already_last: "<red>Este cargo já é o mais baixo"
+        already_first: "<red>Este cargo já é o mais alto"
+      change: "<gray>%player% foi %action% para %rank% por %by%"
+    promote:
+      success: "<gray>%player% foi promovido a %rank% por %by%"
+    demote:
+      success: "<gray>%player% foi rebaixado a %rank% por %by%"
+    transfer:
+      error:
+        owner: "<red>Você precisa ser o dono da guilda para transferir a liderança"
+        self: "<red>Você não pode transferir a liderança para si mesmo"
+      success: "<gray><bold>%player% transferiu a liderança da guilda para %target%"
+    kick:
+      error:
+        self: "<red>Você não pode expulsar a si mesmo!"
+        rank: "<red>Você precisa ter um cargo maior que o da pessoa que quer expulsar"
+      success: "<red>%player% foi expulso da guilda"
+      target: "<red>Você foi expulso da guilda"
+    leave:
+      error:
+        owner: "<red>Você não pode sair da guilda sendo o dono. Passe a liderança para outra pessoa ou dissolva a guilda"
+      success: "<red>Você saiu da sua guilda"
+    join:
+      success: "<green>Você entrou na guilda <dark_green>%guild%"
+
+  chat:
+    enabled: "<green>Chat da guilda ativado"
+    disabled: "<green>Chat da guilda desativado"
+    mode_changed: "<green>Modo de chat: <gold>%mode%"
+    guild_format: "<gray>[Guilda] %rank% <reset><gray>%player% <white>➤</white> %message%"
+    ally_format: "<gray>[Aliança] %rank% <reset><gray>%player% <white>➤</white> %message%"
+
+  members:
+    invite:
+      sent: "<green>Você convidou <gold>%player%</gold> para a guilda"
+      revoked: "<yellow>Convite de <gold>%player%</gold> cancelado"
+      received: "<green>Você foi convidado para a guilda <dark_green>%guild%<green>. Digite <white><bold><click:run_command:'/guild join %guild%'>/guild join %guild%</click></bold><hover:show_text:'<green>Clique para aceitar'></hover><green> ou clique para aceitar."
+    join: "<green>%player% entrou na guilda"
+    leave: "<yellow>%player% saiu da guilda"
+
+  bank:
+    balance: "<green>Saldo da guilda: <white><bold>%amount%"
+    deposit:
+      success: "<green>Você depositou <gold>%amount%</gold>. Novo saldo: <gold>%balance%"
+    withdraw:
+      success: "<green>Você sacou <gold>%amount%</gold>. Novo saldo: <gold>%balance%"
+    insufficient_funds: "<red>Saldo insuficiente!"
+    economy_disabled: "<red>A economia está desativada!"
+    player_insufficient_funds: "<red>Você não tem dinheiro suficiente! Necessário: <gold>%amount%</gold>, saldo: <gold>%balance%"
+
+  home:
+    teleport: "<green>Teleportado para a base da guilda"
+    set: "<green>Base da guilda definida"
+    delete: "<green>Base da guilda removida"
+    not_set: "<red>A guilda não tem base definida"
+
+  info:
+    header: "<dark_gray><bold>Informações sobre <gold><bold>%guild%"
+    created: "<dark_gray>Criada em %date%"
+    rank_format: "%rank%: <white>%players%"
+    alliances: "<gold><bold>Alianças: <white>%alliances%"
+
+  list:
+    header: "<gold><bold>Guildas online (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    format: "<white><bold>%guild% <yellow>- <white>%online%/%total% online"
+    footer: "<gold><strikethrough>                                        "
+    invalid_page: "<red>Página inválida. Máximo: %maxpage%"
+
+  logs:
+    header: "<gold><bold>Histórico da guilda (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    entry: "<yellow>- <white>%log%"
+    footer: "<gold><strikethrough>                                        "
+    empty: "<yellow>Nenhum registro para esta guilda."
+    guild_created: "Guilda criada por %player%"
+    bank_deposit: "%player% depositou %amount%. Novo saldo: %balance%"
+    bank_withdraw: "%player% sacou %amount%. Novo saldo: %balance%"
+    guild_disbanded: "Guilda dissolvida por %player%"
+    chest: "Baú p.%page% (%players%) - depositado: %added%; retirado: %removed%"
+    rank:
+      change: "%player% foi %action% para %rank% por %by%"
+    home:
+      set: "%player% definiu a base da guilda"
+      delete: "%player% removeu a base da guilda"
+
+  alliance:
+    accept: "<green>Aliança formada com <gold>%guild%"
+    remove: "<yellow>A aliança com <gold>%guild%</gold> foi rompida"
+    request:
+      sent: "<green>Pedido de aliança enviado para <gold>%guild%"
+    formed: "<green>Agora vocês são aliados da guilda <gold>%guild%"
+    request_received: "<green>A guilda <dark_green>%guild%<green> quer formar uma aliança. Digite <white><bold><click:run_command:'/guild alliance accept %guild%'>/guild alliance accept %guild%</click></bold><hover:show_text:'<green>Clique para aceitar'></hover><green> ou clique para aceitar."
+    ended: "<yellow>A aliança com <gold>%guild%</gold> terminou"
+
+  errors:
+    no_permission: "<red>Você não tem permissão para fazer isso!"
+    not_guild_member: "<red>Você não é membro de nenhuma guilda!"
+    player_not_found: "<red>Jogador não encontrado!"
+    guild_not_found: "<red>Guilda não encontrada!"
+    self_already_in_guild: "<red>Você já está em uma guilda!"
+    already_in_guild: "<red>Este jogador já está em uma guilda!"
+    not_invited: "<red>Você não foi convidado para esta guilda!"
+    insufficient_rank: "<red>Seu cargo é baixo demais para fazer isso!"
+    specify_guild: "<red>Informe o nome de uma guilda"
+    player_not_in_guild: "<red>Este jogador não está na sua guilda!"
+    economy_disabled: "<red>A economia está desativada!"
+    already_guild_owner: "<red>Você já é o dono da guilda!"
+    already_allied: "<red>Vocês já são aliados desta guilda!"
+    rank_name_length: "<red>O nome do cargo deve ter entre 2 e 64 caracteres"
+    rank_already_exists: "<red>Já existe um cargo com esse nome"
+    rank_not_empty: "<red>Não é possível excluir um cargo que tem membros"
+    rank_too_high: "<red>Seu cargo é baixo demais para gerenciar este cargo"
+    target_rank_too_high: "<red>Seu cargo é baixo demais para gerenciar o cargo deste jogador"
+    need_positive_amount: "<red>O valor deve ser positivo"
+    cannot_self_ally: "<red>Você não pode se aliar à sua própria guilda"
+    alliance_invite_already_sent: "<red>Um pedido de aliança já foi enviado para esta guilda"
+    not_guild_owner: "<red>Você precisa ser o dono da guilda para fazer isso"
+    not_allied: "<red>Vocês não são aliados desta guilda"
+    player_not_invited: "<red>Este jogador não foi convidado"
+    already_lowest_rank: "<red>O jogador já está no cargo mais baixo"
+    already_highest_rank: "<red>O jogador já está no cargo mais alto"
+    cannot_demote_owner: "<red>O fundador não pode ser rebaixado. Use /guild transfer para trocar de fundador."
+    rank_not_found: "<red>Este cargo não existe mais"
+
+  # Names of the rank permissions, in the ranks menu
+  permissions:
+    kick_member: "Expulsar um membro"
+    invite_member: "Convidar um membro"
+    manage_lands: "Gerenciar os terrenos"
+    promote_member: "Promover um membro"
+    demote_member: "Rebaixar um membro"
+    manage_home: "Gerenciar a base"
+    bank_withdraw: "Sacar do banco"
+    manage_alliances: "Gerenciar as alianças"
+    manage_ranks: "Gerenciar os cargos"
+    chest_deposit: "Depositar no baú da guilda"
+    chest_withdraw: "Retirar do baú da guilda"
+
+  # %msguilds_name% for a player in no guild
+  placeholders:
+    no_guild: "nenhuma"
