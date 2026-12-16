@@ -37,4 +37,4 @@ Levels are earned through `/guild admin setlevel`, run by hand or by a quest rew
 ([guild level ladder](../../recipes/guild-quests/)); it sets the XP to the level's threshold: one XP point
 per level.
 
-Messages are in `plugins/Artisan/modules/guilds/lang/<code>.yml`, overriding the jar's `en.yml` and `fr.yml`.
+Messages are in `plugins/Artisan/modules/guilds/lang/<code>.yml`, overriding the jar's `en.yml`, `fr.yml`, `es.yml`, `pt.yml` (Brazilian Portuguese), `de.yml`, `ru.yml` and `pl.yml`.

@@ -2,18 +2,33 @@ schema: dialog/v1
 title:
   en: "Offer an alliance"
   fr: "Proposer une alliance"
+  es: "Ofrecer una alianza"
+  pt: "Propor uma aliança"
+  de: "Ein Bündnis anbieten"
+  ru: "Предложить союз"
+  pl: "Zaproponuj sojusz"
 inputs:
   - id: guild
     type: text
     label:
       en: "Name of the guild"
       fr: "Nom de la guilde"
+      es: "Nombre del gremio"
+      pt: "Nome da guilda"
+      de: "Name der Gilde"
+      ru: "Название гильдии"
+      pl: "Nazwa gildii"
     max_length: 64
 buttons:
   - id: offer
     label:
       en: "Offer"
       fr: "Proposer"
+      es: "Ofrecer"
+      pt: "Propor"
+      de: "Anbieten"
+      ru: "Предложить"
+      pl: "Zaproponuj"
     actions:
       - module_command: { command: "guilds:guild.alliance.invite", args: { guild: "{guild}" } }
       - open_previous_menu
@@ -21,5 +36,10 @@ buttons:
     label:
       en: "Cancel"
       fr: "Annuler"
+      es: "Cancelar"
+      pt: "Cancelar"
+      de: "Abbrechen"
+      ru: "Отмена"
+      pl: "Anuluj"
     actions:
       - open_previous_menu

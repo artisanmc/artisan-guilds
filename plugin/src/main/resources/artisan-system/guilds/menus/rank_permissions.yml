@@ -4,6 +4,11 @@ title:
     value:
       en: "<dark_purple>Rank permissions"
       fr: "<dark_purple>Permissions du grade"
+      es: "<dark_purple>Permisos del rango"
+      pt: "<dark_purple>Permissões do cargo"
+      de: "<dark_purple>Rangberechtigungen"
+      ru: "<dark_purple>Права ранга"
+      pl: "<dark_purple>Uprawnienia rangi"
 size: 54
 inputs:
   # The rank's id, given by the ranks menu.
@@ -31,6 +36,11 @@ elements:
         - "<gray>Members: <white>{r.members}"
       fr:
         - "<gray>Membres : <white>{r.members}"
+      es: ["<gray>Miembros: <white>{r.members}"]
+      pt: ["<gray>Membros: <white>{r.members}"]
+      de: ["<gray>Mitglieder: <white>{r.members}"]
+      ru: ["<gray>Участники: <white>{r.members}"]
+      pl: ["<gray>Członkowie: <white>{r.members}"]
   - id: permissions
     positions: "10-16,19-25,28-34,37-43"
     iterates: { source: permissions, alias: p }
@@ -41,6 +51,11 @@ elements:
         - "<aqua>[Click] <white>grant"
       fr:
         - "<aqua>[Clic] <white>accorder"
+      es: ["<aqua>[Clic] <white>conceder"]
+      pt: ["<aqua>[Clique] <white>conceder"]
+      de: ["<aqua>[Klick] <white>gewähren"]
+      ru: ["<aqua>[Клик] <white>выдать"]
+      pl: ["<aqua>[Klik] <white>nadaj"]
     click:
       left:
         - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "true" }
@@ -55,6 +70,11 @@ elements:
             - "<aqua>[Click] <white>revoke"
           fr:
             - "<aqua>[Clic] <white>retirer"
+          es: ["<aqua>[Clic] <white>retirar"]
+          pt: ["<aqua>[Clique] <white>revogar"]
+          de: ["<aqua>[Klick] <white>entziehen"]
+          ru: ["<aqua>[Клик] <white>отозвать"]
+          pl: ["<aqua>[Klik] <white>odbierz"]
         click:
           left:
             - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "false" }
@@ -65,6 +85,11 @@ elements:
     title:
       en: "<red>Back"
       fr: "<red>Retour"
+      es: "<red>Volver"
+      pt: "<red>Voltar"
+      de: "<red>Zurück"
+      ru: "<red>Назад"
+      pl: "<red>Wróć"
     click:
       left:
         - open_previous_menu
@@ -75,6 +100,11 @@ elements:
     title:
       en: "<dark_green><bold>Rename the rank"
       fr: "<dark_green><bold>Renommer le rang"
+      es: "<dark_green><bold>Renombrar el rango"
+      pt: "<dark_green><bold>Renomear o cargo"
+      de: "<dark_green><bold>Rang umbenennen"
+      ru: "<dark_green><bold>Переименовать ранг"
+      pl: "<dark_green><bold>Zmień nazwę rangi"
     click:
       left:
         - open_dialog: { dialog_id: rank_rename, context: { rank: "{r.id}" } }
