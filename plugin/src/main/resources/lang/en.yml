@@ -84,7 +84,7 @@ messages:
         owner: "<red>You cannot leave the guild as owner. Please promote someone else to owner or disband the guild"
       success: "<red>You have left your guild"
     join:
-      success: "<green>Vous avez rejoint la guilde <dark_green>%guild%"
+      success: "<green>You have joined the guild <dark_green>%guild%"
 
   chat:
     enabled: "<green>Guild chat enabled"

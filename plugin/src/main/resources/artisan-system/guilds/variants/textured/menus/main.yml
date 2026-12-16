@@ -11,7 +11,7 @@ title:
   - kind: background
     asset_id: guilds_main_background
   - kind: textarea
-    value: { en: "Guild", fr: "Guilde" }
+    value: { en: "Guild", fr: "Guilde", es: "Gremio", pt: "Guilda", de: "Gilde", ru: "Гильдия", pl: "Gildia" }
     x: 88
     y: 6
     width: 168
@@ -55,12 +55,22 @@ elements:
         - "<gray>Fondateur : <white>{info[0].owner}"
         - "<gray>Ton grade : {info[0].rank}"
         - "<gray>Créée le : <white>{info[0].created}"
+      es: ["{info[0].max_level > 1 ? \"<gray>Nivel: <white>\" + info[0].level + \"<gray>/\" + info[0].max_level : \"\"}", "<gray>Miembros: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} conectados)", "<gray>Banco: <white>{info[0].balance}", "<gray>Fundador: <white>{info[0].owner}", "<gray>Tu rango: {info[0].rank}", "<gray>Creado: <white>{info[0].created}"]
+      pt: ["{info[0].max_level > 1 ? \"<gray>Nível: <white>\" + info[0].level + \"<gray>/\" + info[0].max_level : \"\"}", "<gray>Membros: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} online)", "<gray>Banco: <white>{info[0].balance}", "<gray>Fundador: <white>{info[0].owner}", "<gray>Seu cargo: {info[0].rank}", "<gray>Criada em: <white>{info[0].created}"]
+      de: ["{info[0].max_level > 1 ? \"<gray>Stufe: <white>\" + info[0].level + \"<gray>/\" + info[0].max_level : \"\"}", "<gray>Mitglieder: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} online)", "<gray>Bank: <white>{info[0].balance}", "<gray>Gründer: <white>{info[0].owner}", "<gray>Dein Rang: {info[0].rank}", "<gray>Gegründet: <white>{info[0].created}"]
+      ru: ["{info[0].max_level > 1 ? \"<gray>Уровень: <white>\" + info[0].level + \"<gray>/\" + info[0].max_level : \"\"}", "<gray>Участники: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>(в сети: {info[0].online})", "<gray>Банк: <white>{info[0].balance}", "<gray>Основатель: <white>{info[0].owner}", "<gray>Ваш ранг: {info[0].rank}", "<gray>Создана: <white>{info[0].created}"]
+      pl: ["{info[0].max_level > 1 ? \"<gray>Poziom: <white>\" + info[0].level + \"<gray>/\" + info[0].max_level : \"\"}", "<gray>Członkowie: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>(online: {info[0].online})", "<gray>Bank: <white>{info[0].balance}", "<gray>Założyciel: <white>{info[0].owner}", "<gray>Twoja ranga: {info[0].rank}", "<gray>Utworzona: <white>{info[0].created}"]
   - id: members
     positions: "9-11,18-20"
-    component: { name: boxes/card, icon: icons/people, text: { en: Members, fr: Membres } }
+    component: { name: boxes/card, icon: icons/people, text: { en: Members, fr: Membres, es: "Miembros", pt: "Membros", de: "Mitglieder", ru: "Участники", pl: "Członkowie" } }
     title:
       en: "<yellow>Members"
       fr: "<yellow>Membres"
+      es: "<yellow>Miembros"
+      pt: "<yellow>Membros"
+      de: "<yellow>Mitglieder"
+      ru: "<yellow>Участники"
+      pl: "<yellow>Członkowie"
     lore:
       en:
         - "<gray>See the members, promote,"
@@ -68,20 +78,35 @@ elements:
       fr:
         - "<gray>Voir les membres, les promouvoir,"
         - "<gray>les rétrograder ou les exclure."
+      es: ["<gray>Ver a los miembros, ascenderlos,", "<gray>degradarlos o expulsarlos."]
+      pt: ["<gray>Ver os membros, promover,", "<gray>rebaixar ou expulsar."]
+      de: ["<gray>Mitglieder ansehen, befördern,", "<gray>degradieren oder rauswerfen."]
+      ru: ["<gray>Смотреть участников, повышать,", "<gray>понижать или исключать."]
+      pl: ["<gray>Zobacz członków, awansuj,", "<gray>degraduj lub wyrzucaj ich."]
     click:
       left:
         - module_command: { command: "guilds:guild.members" }
   - id: ranks
     positions: "12-14,21-23"
-    component: { name: boxes/card, icon: icons/medal, text: { en: Ranks, fr: Grades } }
+    component: { name: boxes/card, icon: icons/medal, text: { en: Ranks, fr: Grades, es: "Rangos", pt: "Cargos", de: "Ränge", ru: "Ранги", pl: "Rangi" } }
     title:
       en: "<yellow>Ranks"
       fr: "<yellow>Grades"
+      es: "<yellow>Rangos"
+      pt: "<yellow>Cargos"
+      de: "<yellow>Ränge"
+      ru: "<yellow>Ранги"
+      pl: "<yellow>Rangi"
     lore:
       en:
         - "<gray>The guild's ranks and permissions."
       fr:
         - "<gray>Grades et permissions de la guilde."
+      es: ["<gray>Los rangos y permisos del gremio."]
+      pt: ["<gray>Os cargos e permissões da guilda."]
+      de: ["<gray>Die Ränge und Berechtigungen der Gilde."]
+      ru: ["<gray>Ранги и права гильдии."]
+      pl: ["<gray>Rangi i uprawnienia gildii."]
     click:
       left:
         - module_command: { command: "guilds:guild.ranks" }
@@ -91,10 +116,15 @@ elements:
       # Offers to answer: the card wears a red badge (a state replaces the whole display).
       - if:
           - expression: info[0].alliance_offers > 0
-        component: { name: boxes/card, icon: icons/banners, alert: true, text: { en: Alliances, fr: Alliances } }
+        component: { name: boxes/card, icon: icons/banners, alert: true, text: { en: Alliances, fr: Alliances, es: "Alianzas", pt: "Alianças", de: "Bündnisse", ru: "Союзы", pl: "Sojusze" } }
         title:
           en: "<yellow>Alliances"
           fr: "<yellow>Alliances"
+          es: "<yellow>Alianzas"
+          pt: "<yellow>Alianças"
+          de: "<yellow>Bündnisse"
+          ru: "<yellow>Союзы"
+          pl: "<yellow>Sojusze"
         lore:
           en:
             - "<gray>Allies: <white>{info[0].allies}"
@@ -102,13 +132,23 @@ elements:
           fr:
             - "<gray>Alliés : <white>{info[0].allies}"
             - '{info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " alliance(s) proposée(s), à étudier" : ""}'
+          es: ["<gray>Aliados: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>\" + info[0].alliance_offers + \" oferta(s) de alianza por responder\" : \"\"}"]
+          pt: ["<gray>Aliados: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>\" + info[0].alliance_offers + \" proposta(s) de aliança a responder\" : \"\"}"]
+          de: ["<gray>Verbündete: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>\" + info[0].alliance_offers + \" Bündnisangebot(e) zu beantworten\" : \"\"}"]
+          ru: ["<gray>Союзники: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>Предложений союза без ответа: \" + info[0].alliance_offers : \"\"}"]
+          pl: ["<gray>Sojusznicy: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>Propozycje sojuszu do odpowiedzi: \" + info[0].alliance_offers : \"\"}"]
         click:
           left:
             - module_command: { command: "guilds:guild.alliance" }
-    component: { name: boxes/card, icon: icons/banners, text: { en: Alliances, fr: Alliances } }
+    component: { name: boxes/card, icon: icons/banners, text: { en: Alliances, fr: Alliances, es: "Alianzas", pt: "Alianças", de: "Bündnisse", ru: "Союзы", pl: "Sojusze" } }
     title:
       en: "<yellow>Alliances"
       fr: "<yellow>Alliances"
+      es: "<yellow>Alianzas"
+      pt: "<yellow>Alianças"
+      de: "<yellow>Bündnisse"
+      ru: "<yellow>Союзы"
+      pl: "<yellow>Sojusze"
     lore:
       en:
         - "<gray>Allies: <white>{info[0].allies}"
@@ -116,35 +156,60 @@ elements:
       fr:
         - "<gray>Alliés : <white>{info[0].allies}"
         - '{info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " alliance(s) proposée(s), à étudier" : ""}'
+      es: ["<gray>Aliados: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>\" + info[0].alliance_offers + \" oferta(s) de alianza por responder\" : \"\"}"]
+      pt: ["<gray>Aliados: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>\" + info[0].alliance_offers + \" proposta(s) de aliança a responder\" : \"\"}"]
+      de: ["<gray>Verbündete: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>\" + info[0].alliance_offers + \" Bündnisangebot(e) zu beantworten\" : \"\"}"]
+      ru: ["<gray>Союзники: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>Предложений союза без ответа: \" + info[0].alliance_offers : \"\"}"]
+      pl: ["<gray>Sojusznicy: <white>{info[0].allies}", "{info[0].alliance_offers > 0 ? \"<gold>Propozycje sojuszu do odpowiedzi: \" + info[0].alliance_offers : \"\"}"]
     click:
       left:
         - module_command: { command: "guilds:guild.alliance" }
   - id: chest
     positions: "27-29,36-38"
-    component: { name: boxes/card, icon: icons/chest, text: { en: Chest, fr: Coffre } }
+    component: { name: boxes/card, icon: icons/chest, text: { en: Chest, fr: Coffre, es: "Cofre", pt: "Baú", de: "Truhe", ru: "Сундук", pl: "Skrzynia" } }
     title:
       en: "<yellow>Guild chest"
       fr: "<yellow>Coffre de guilde"
+      es: "<yellow>Cofre del gremio"
+      pt: "<yellow>Baú da guilda"
+      de: "<yellow>Gildentruhe"
+      ru: "<yellow>Сундук гильдии"
+      pl: "<yellow>Skrzynia gildii"
     lore:
       en:
         - "<gray>Pages: <white>{info[0].chest_pages}"
       fr:
         - "<gray>Pages : <white>{info[0].chest_pages}"
+      es: ["<gray>Páginas: <white>{info[0].chest_pages}"]
+      pt: ["<gray>Páginas: <white>{info[0].chest_pages}"]
+      de: ["<gray>Seiten: <white>{info[0].chest_pages}"]
+      ru: ["<gray>Страниц: <white>{info[0].chest_pages}"]
+      pl: ["<gray>Strony: <white>{info[0].chest_pages}"]
     click:
       left:
         - module_command: { command: "guilds:guild.chest" }
   - id: home
     positions: "30-32,39-41"
     # "Home", in French too: "Résidence" is wider than the card.
-    component: { name: boxes/card, icon: icons/home, text: { en: Home, fr: Home } }
+    component: { name: boxes/card, icon: icons/home, text: { en: Home, fr: Home, es: "Hogar", pt: "Base", de: "Zuhause", ru: "Дом", pl: "Dom" } }
     title:
       en: "<yellow>Home"
       fr: "<yellow>Résidence"
+      es: "<yellow>Hogar"
+      pt: "<yellow>Base"
+      de: "<yellow>Zuhause"
+      ru: "<yellow>Дом"
+      pl: "<yellow>Dom"
     lore:
       en:
         - "<gray>Click: teleport there"
       fr:
         - "<gray>Clic : s'y téléporter"
+      es: ["<gray>Clic: teletransportarse allí"]
+      pt: ["<gray>Clique: teleportar para lá"]
+      de: ["<gray>Klick: dorthin teleportieren"]
+      ru: ["<gray>Клик: телепортироваться туда"]
+      pl: ["<gray>Klik: teleportuj tam"]
     click:
       left:
         - close_menu
@@ -152,15 +217,25 @@ elements:
   # The log and the chat mode share the last card's place, one row each.
   - id: logs
     positions: "33-35"
-    component: { name: boxes/panel, icon: icons/small/book, text: { en: Log, fr: Journal } }
+    component: { name: boxes/panel, icon: icons/small/book, text: { en: Log, fr: Journal, es: "Registro", pt: "Registro", de: "Protokoll", ru: "Журнал", pl: "Dziennik" } }
     title:
       en: "<yellow>Log"
       fr: "<yellow>Journal"
+      es: "<yellow>Registro"
+      pt: "<yellow>Registro"
+      de: "<yellow>Protokoll"
+      ru: "<yellow>Журнал"
+      pl: "<yellow>Dziennik"
     lore:
       en:
         - "<gray>The guild's latest actions."
       fr:
         - "<gray>Dernières actions de la guilde."
+      es: ["<gray>Las últimas acciones del gremio."]
+      pt: ["<gray>As últimas ações da guilda."]
+      de: ["<gray>Die letzten Aktionen der Gilde."]
+      ru: ["<gray>Последние действия гильдии."]
+      pl: ["<gray>Ostatnie działania gildii."]
     click:
       left:
         - close_menu
@@ -172,6 +247,11 @@ elements:
     title:
       en: "<yellow>Bank: <white>{info[0].balance}"
       fr: "<yellow>Banque : <white>{info[0].balance}"
+      es: "<yellow>Banco: <white>{info[0].balance}"
+      pt: "<yellow>Banco: <white>{info[0].balance}"
+      de: "<yellow>Bank: <white>{info[0].balance}"
+      ru: "<yellow>Банк: <white>{info[0].balance}"
+      pl: "<yellow>Bank: <white>{info[0].balance}"
     lore:
       en:
         - "<gray>/g bank deposit <amount>"
@@ -179,17 +259,32 @@ elements:
       fr:
         - "<gray>/g bank deposit <montant>"
         - "<gray>/g bank withdraw <montant>"
+      es: ["<gray>/g bank deposit <amount>", "<gray>/g bank withdraw <amount>"]
+      pt: ["<gray>/g bank deposit <amount>", "<gray>/g bank withdraw <amount>"]
+      de: ["<gray>/g bank deposit <amount>", "<gray>/g bank withdraw <amount>"]
+      ru: ["<gray>/g bank deposit <amount>", "<gray>/g bank withdraw <amount>"]
+      pl: ["<gray>/g bank deposit <amount>", "<gray>/g bank withdraw <amount>"]
   - id: member_count
     positions: "48-50"
     component: { name: boxes/stat, icon: icons/small/people, text: "<white>{info[0].members}<gray>/{info[0].max_members}" }
     title:
       en: "<yellow>Members: <white>{info[0].members}<gray>/{info[0].max_members}"
       fr: "<yellow>Membres : <white>{info[0].members}<gray>/{info[0].max_members}"
+      es: "<yellow>Miembros: <white>{info[0].members}<gray>/{info[0].max_members}"
+      pt: "<yellow>Membros: <white>{info[0].members}<gray>/{info[0].max_members}"
+      de: "<yellow>Mitglieder: <white>{info[0].members}<gray>/{info[0].max_members}"
+      ru: "<yellow>Участники: <white>{info[0].members}<gray>/{info[0].max_members}"
+      pl: "<yellow>Członkowie: <white>{info[0].members}<gray>/{info[0].max_members}"
     lore:
       en:
         - "<gray>{info[0].online} online"
       fr:
         - "<gray>{info[0].online} en ligne"
+      es: ["<gray>{info[0].online} conectados"]
+      pt: ["<gray>{info[0].online} online"]
+      de: ["<gray>{info[0].online} online"]
+      ru: ["<gray>В сети: {info[0].online}"]
+      pl: ["<gray>Online: {info[0].online}"]
   # Where the viewer's chat lines go: the bubble's colour (white, green, blue) and the label; a click
   # moves to the next mode (/guild chat).
   - id: chat
@@ -197,10 +292,15 @@ elements:
     states:
       - if:
           - expression: 'info[0].chat == "guild"'
-        component: { name: boxes/panel, icon: icons/small/chat.green, text: { en: Guild, fr: Guilde } }
+        component: { name: boxes/panel, icon: icons/small/chat.green, text: { en: Guild, fr: Guilde, es: "Gremio", pt: "Guilda", de: "Gilde", ru: "Гильдия", pl: "Gildia" } }
         title:
           en: "<yellow>Chat: <green>guild"
           fr: "<yellow>Chat : <green>guilde"
+          es: "<yellow>Chat: <green>gremio"
+          pt: "<yellow>Chat: <green>guilda"
+          de: "<yellow>Chat: <green>Gilde"
+          ru: "<yellow>Чат: <green>гильдия"
+          pl: "<yellow>Czat: <green>gildia"
         lore:
           en:
             - "<gray>Your messages go to your guild only."
@@ -210,16 +310,26 @@ elements:
             - "<gray>Tes messages ne vont qu'à ta guilde."
             - ""
             - "<green>Clic : chat d'alliance"
+          es: ["<gray>Tus mensajes van solo a tu gremio.", "", "<green>Clic: chat de alianza"]
+          pt: ["<gray>Suas mensagens vão só para sua guilda.", "", "<green>Clique: chat da aliança"]
+          de: ["<gray>Deine Nachrichten gehen nur an deine Gilde.", "", "<green>Klick: Bündnis-Chat"]
+          ru: ["<gray>Ваши сообщения видит только ваша гильдия.", "", "<green>Клик: союзный чат"]
+          pl: ["<gray>Twoje wiadomości trafiają tylko do twojej gildii.", "", "<green>Klik: czat sojuszu"]
         click:
           left:
             - module_command: { command: "guilds:guild.chat" }
             - set_arg: { arg: refresh, value: "{info[0].chat}" }
       - if:
           - expression: 'info[0].chat == "ally"'
-        component: { name: boxes/panel, icon: icons/small/chat.blue, text: { en: Allies, fr: Alliés } }
+        component: { name: boxes/panel, icon: icons/small/chat.blue, text: { en: Allies, fr: Alliés, es: "Aliados", pt: "Aliados", de: "Verbündete", ru: "Союзники", pl: "Sojusznicy" } }
         title:
           en: "<yellow>Chat: <aqua>alliance"
           fr: "<yellow>Chat : <aqua>alliance"
+          es: "<yellow>Chat: <aqua>alianza"
+          pt: "<yellow>Chat: <aqua>aliança"
+          de: "<yellow>Chat: <aqua>Bündnis"
+          ru: "<yellow>Чат: <aqua>союз"
+          pl: "<yellow>Czat: <aqua>sojusz"
         lore:
           en:
             - "<gray>Your messages go to your guild and its allies."
@@ -229,14 +339,24 @@ elements:
             - "<gray>Tes messages vont à ta guilde et à ses alliés."
             - ""
             - "<green>Clic : chat public"
+          es: ["<gray>Tus mensajes van a tu gremio y a sus aliados.", "", "<green>Clic: chat público"]
+          pt: ["<gray>Suas mensagens vão para sua guilda e os aliados dela.", "", "<green>Clique: chat público"]
+          de: ["<gray>Deine Nachrichten gehen an deine Gilde und ihre Verbündeten.", "", "<green>Klick: öffentlicher Chat"]
+          ru: ["<gray>Ваши сообщения видят ваша гильдия и её союзники.", "", "<green>Клик: общий чат"]
+          pl: ["<gray>Twoje wiadomości trafiają do twojej gildii i jej sojuszników.", "", "<green>Klik: czat publiczny"]
         click:
           left:
             - module_command: { command: "guilds:guild.chat" }
             - set_arg: { arg: refresh, value: "{info[0].chat}" }
-    component: { name: boxes/panel, icon: icons/small/chat, text: { en: Public, fr: Public } }
+    component: { name: boxes/panel, icon: icons/small/chat, text: { en: Public, fr: Public, es: "Público", pt: "Público", de: "Öffentlich", ru: "Общий", pl: "Publiczny" } }
     title:
       en: "<yellow>Chat: <white>public"
       fr: "<yellow>Chat : <white>public"
+      es: "<yellow>Chat: <white>público"
+      pt: "<yellow>Chat: <white>público"
+      de: "<yellow>Chat: <white>öffentlich"
+      ru: "<yellow>Чат: <white>общий"
+      pl: "<yellow>Czat: <white>publiczny"
     lore:
       en:
         - "<gray>Your messages go to everyone."
@@ -246,6 +366,11 @@ elements:
         - "<gray>Tes messages vont à tout le monde."
         - ""
         - "<green>Clic : chat de guilde"
+      es: ["<gray>Tus mensajes van a todo el mundo.", "", "<green>Clic: chat del gremio"]
+      pt: ["<gray>Suas mensagens vão para todo mundo.", "", "<green>Clique: chat da guilda"]
+      de: ["<gray>Deine Nachrichten gehen an alle.", "", "<green>Klick: Gilden-Chat"]
+      ru: ["<gray>Ваши сообщения видят все.", "", "<green>Клик: чат гильдии"]
+      pl: ["<gray>Twoje wiadomości trafiają do wszystkich.", "", "<green>Klik: czat gildii"]
     click:
       left:
         - module_command: { command: "guilds:guild.chat" }
@@ -256,6 +381,11 @@ elements:
     title:
       en: "<red>Close"
       fr: "<red>Fermer"
+      es: "<red>Cerrar"
+      pt: "<red>Fechar"
+      de: "<red>Schließen"
+      ru: "<red>Закрыть"
+      pl: "<red>Zamknij"
     click:
       left:
         - close_menu

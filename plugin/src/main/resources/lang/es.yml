@@ -1,0 +1,203 @@
+messages:
+  help:
+    header: "<dark_gray><bold>Ayuda de gremios"
+    no_guild: |
+      <gold>/guild create <gray>→ Crear un gremio
+      <gold>/guild join <name> <gray>→ Aceptar una invitación a un gremio
+      <gray>Verás más comandos cuando te unas a un gremio
+    member: |
+      <gold>/guild info <gray>→ Información del gremio
+      <gold>/guild chat <gray>→ Activar o desactivar el chat del gremio
+      <gold>/guild logs <gray>→ Ver el registro del gremio
+      
+      <gold>/guild bank <gray>→ Consultar el saldo del gremio
+      <gold>/guild bank deposit <amount> <gray>→ Depositar dinero
+      <gold>/guild bank withdraw <amount> <gray>→ Retirar dinero
+      
+      <gold>/guild chest [page] <gray>→ Abrir el cofre del gremio
+      <gold>/guild lands <gray>→ Gestionar los territorios del gremio
+      <gold>/guild kick <gray>→ Expulsar a un miembro de rango inferior
+      <gold>/guild promote <gray>→ Ascender a un miembro
+      <gold>/guild demote <gray>→ Degradar a un miembro
+      
+      <gold>/guild home <gray>→ Teletransportarse al hogar del gremio
+      <gold>/guild sethome <gray>→ Fijar el hogar del gremio
+      <gold>/guild delhome <gray>→ Quitar el hogar del gremio
+      
+      <gold>/guild alliance invite <name> <gray>→ Proponer una alianza
+      <gold>/guild alliance accept <name> <gray>→ Aceptar una alianza
+      <gold>/guild alliance remove <name> <gray>→ Romper una alianza
+      
+      <gold>/guild leave <gray>→ Abandonar tu gremio
+      <gold>/guild transfer <player> <gray>→ Transferir la propiedad del gremio
+      <gold>/guild disband <gray>→ Disolver tu gremio
+
+  reload: "<green>Plugin de gremios recargado correctamente"
+  level:
+    set: "<green>El gremio %guild% es ahora de nivel %level%."
+    unknown: "<red>El nivel %level% no existe."
+
+  chest:
+    title: "Cofre del gremio (%page%/%pages%)"
+    locked: "<red>El cofre del gremio se desbloquea en el nivel %level%."
+    disabled: "<red>El cofre del gremio no está disponible en este servidor."
+    page_unavailable: "<red>La página %page% del cofre no está disponible (páginas: %pages%)."
+    not_empty_disband: "<red>Vacía el cofre del gremio antes de disolverlo."
+
+  guild:
+    created: "<green>¡Gremio creado correctamente!"
+    deleted: "<red>¡El gremio ha sido eliminado!"
+    disbanded: "<red>¡El gremio ha sido disuelto!"
+    disband:
+      confirm: "<red>¿Seguro que quieres disolver el gremio?"
+    already_exists: "<red>¡Ya existe un gremio con ese nombre!"
+    name:
+      no_space: "<red>El nombre del gremio no puede contener espacios"
+      invalid_length: "<red>El nombre del gremio debe tener entre 2 y 30 caracteres"
+    rank:
+      renamed: "<green>El rango <gold>%oldName%</gold> ahora se llama <gold>%newName%"
+      deleted: "<green>El rango <gold>%rank%</gold> ha sido eliminado"
+      created: "<green>El rango <gold>%rank%</gold> ha sido creado"
+      moved_up: "<green>El rango <gold>%rank%</gold> ha subido"
+      moved_down: "<green>El rango <gold>%rank%</gold> ha bajado"
+      error:
+        already_last: "<red>Este rango ya es el más bajo"
+        already_first: "<red>Este rango ya es el más alto"
+      change: "<gray>%player% ha sido %action% a %rank% por %by%"
+    promote:
+      success: "<gray>%player% ha sido ascendido a %rank% por %by%"
+    demote:
+      success: "<gray>%player% ha sido degradado a %rank% por %by%"
+    transfer:
+      error:
+        owner: "<red>Debes ser el dueño del gremio para transferir la propiedad"
+        self: "<red>No puedes transferirte la propiedad a ti mismo"
+      success: "<gray><bold>%player% ha transferido la propiedad del gremio a %target%"
+    kick:
+      error:
+        self: "<red>¡No puedes expulsarte a ti mismo!"
+        rank: "<red>Debes tener un rango superior al de la persona que quieres expulsar"
+      success: "<red>%player% ha sido expulsado del gremio"
+      target: "<red>Has sido expulsado del gremio"
+    leave:
+      error:
+        owner: "<red>No puedes abandonar el gremio siendo el dueño. Nombra a otro dueño o disuelve el gremio"
+      success: "<red>Has abandonado tu gremio"
+    join:
+      success: "<green>Te has unido al gremio <dark_green>%guild%"
+
+  chat:
+    enabled: "<green>Chat del gremio activado"
+    disabled: "<green>Chat del gremio desactivado"
+    mode_changed: "<green>Modo de chat: <gold>%mode%"
+    guild_format: "<gray>[Gremio] %rank% <reset><gray>%player% <white>➤</white> %message%"
+    ally_format: "<gray>[Alianza] %rank% <reset><gray>%player% <white>➤</white> %message%"
+
+  members:
+    invite:
+      sent: "<green>Has invitado a <gold>%player%</gold> al gremio"
+      revoked: "<yellow>Invitación de <gold>%player%</gold> retirada"
+      received: "<green>Te han invitado a unirte al gremio <dark_green>%guild%<green>. Escribe <white><bold><click:run_command:'/guild join %guild%'>/guild join %guild%</click></bold><hover:show_text:'<green>Haz clic para aceptar'></hover><green> o haz clic para aceptar."
+    join: "<green>%player% se ha unido al gremio"
+    leave: "<yellow>%player% ha abandonado el gremio"
+
+  bank:
+    balance: "<green>Saldo del gremio: <white><bold>%amount%"
+    deposit:
+      success: "<green>Has depositado <gold>%amount%</gold>. Nuevo saldo: <gold>%balance%"
+    withdraw:
+      success: "<green>Has retirado <gold>%amount%</gold>. Nuevo saldo: <gold>%balance%"
+    insufficient_funds: "<red>¡Fondos insuficientes!"
+    economy_disabled: "<red>¡La economía está desactivada!"
+    player_insufficient_funds: "<red>¡No tienes suficiente dinero! Necesario: <gold>%amount%</gold>, saldo: <gold>%balance%"
+
+  home:
+    teleport: "<green>Teletransportado al hogar del gremio"
+    set: "<green>Hogar del gremio fijado"
+    delete: "<green>Hogar del gremio eliminado"
+    not_set: "<red>El gremio no tiene hogar"
+
+  info:
+    header: "<dark_gray><bold>Información sobre <gold><bold>%guild%"
+    created: "<dark_gray>Creado el %date%"
+    rank_format: "%rank%: <white>%players%"
+    alliances: "<gold><bold>Alianzas: <white>%alliances%"
+
+  list:
+    header: "<gold><bold>Gremios conectados (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    format: "<white><bold>%guild% <yellow>- <white>%online%/%total% conectados"
+    footer: "<gold><strikethrough>                                        "
+    invalid_page: "<red>Página no válida. Máximo: %maxpage%"
+
+  logs:
+    header: "<gold><bold>Registro del gremio (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    entry: "<yellow>- <white>%log%"
+    footer: "<gold><strikethrough>                                        "
+    empty: "<yellow>No hay registros para este gremio."
+    guild_created: "Gremio creado por %player%"
+    bank_deposit: "%player% depositó %amount%. Nuevo saldo: %balance%"
+    bank_withdraw: "%player% retiró %amount%. Nuevo saldo: %balance%"
+    guild_disbanded: "Gremio disuelto por %player%"
+    chest: "Cofre p.%page% (%players%) - depositado: %added%; retirado: %removed%"
+    rank:
+      change: "%player% ha sido %action% a %rank% por %by%"
+    home:
+      set: "%player% ha fijado el hogar del gremio"
+      delete: "%player% ha eliminado el hogar del gremio"
+
+  alliance:
+    accept: "<green>Alianza formada con <gold>%guild%"
+    remove: "<yellow>La alianza con <gold>%guild%</gold> se ha roto"
+    request:
+      sent: "<green>Solicitud de alianza enviada a <gold>%guild%"
+    formed: "<green>Ahora sois aliados del gremio <gold>%guild%"
+    request_received: "<green>El gremio <dark_green>%guild%<green> quiere formar una alianza. Escribe <white><bold><click:run_command:'/guild alliance accept %guild%'>/guild alliance accept %guild%</click></bold><hover:show_text:'<green>Haz clic para aceptar'></hover><green> o haz clic para aceptar."
+    ended: "<yellow>La alianza con <gold>%guild%</gold> ha terminado"
+
+  errors:
+    no_permission: "<red>¡No tienes permiso para hacer esto!"
+    not_guild_member: "<red>¡No eres miembro de ningún gremio!"
+    player_not_found: "<red>¡Jugador no encontrado!"
+    guild_not_found: "<red>¡Gremio no encontrado!"
+    self_already_in_guild: "<red>¡Ya estás en un gremio!"
+    already_in_guild: "<red>¡Este jugador ya está en un gremio!"
+    not_invited: "<red>¡No te han invitado a este gremio!"
+    insufficient_rank: "<red>¡Tu rango es demasiado bajo para hacer esto!"
+    specify_guild: "<red>Indica el nombre de un gremio"
+    player_not_in_guild: "<red>¡Este jugador no está en tu gremio!"
+    economy_disabled: "<red>¡La economía está desactivada!"
+    already_guild_owner: "<red>¡Ya eres el dueño del gremio!"
+    already_allied: "<red>¡Ya sois aliados de este gremio!"
+    rank_name_length: "<red>El nombre del rango debe tener entre 2 y 64 caracteres"
+    rank_already_exists: "<red>Ya existe un rango con ese nombre"
+    rank_not_empty: "<red>No se puede eliminar un rango que tiene miembros"
+    rank_too_high: "<red>Tu rango es demasiado bajo para gestionar este rango"
+    target_rank_too_high: "<red>Tu rango es demasiado bajo para gestionar el rango de este jugador"
+    need_positive_amount: "<red>La cantidad debe ser positiva"
+    cannot_self_ally: "<red>No puedes aliarte con tu propio gremio"
+    alliance_invite_already_sent: "<red>Ya se ha enviado una solicitud de alianza a este gremio"
+    not_guild_owner: "<red>Debes ser el dueño del gremio para hacer esto"
+    not_allied: "<red>No sois aliados de este gremio"
+    player_not_invited: "<red>Este jugador no ha sido invitado"
+    already_lowest_rank: "<red>El jugador ya tiene el rango más bajo"
+    already_highest_rank: "<red>El jugador ya tiene el rango más alto"
+    cannot_demote_owner: "<red>El fundador no puede ser degradado. Usa /guild transfer para cambiar de fundador."
+    rank_not_found: "<red>Este rango ya no existe"
+
+  # Names of the rank permissions, in the ranks menu
+  permissions:
+    kick_member: "Expulsar a un miembro"
+    invite_member: "Invitar a un miembro"
+    manage_lands: "Gestionar los terrenos"
+    promote_member: "Ascender a un miembro"
+    demote_member: "Degradar a un miembro"
+    manage_home: "Gestionar el hogar"
+    bank_withdraw: "Retirar del banco"
+    manage_alliances: "Gestionar las alianzas"
+    manage_ranks: "Gestionar los rangos"
+    chest_deposit: "Depositar en el cofre del gremio"
+    chest_withdraw: "Sacar del cofre del gremio"
+
+  # %msguilds_name% for a player in no guild
+  placeholders:
+    no_guild: "ninguno"

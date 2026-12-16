@@ -1,0 +1,203 @@
+messages:
+  help:
+    header: "<dark_gray><bold>Справка по гильдиям"
+    no_guild: |
+      <gold>/guild create <gray>→ Создать гильдию
+      <gold>/guild join <name> <gray>→ Принять приглашение в гильдию
+      <gray>Другие команды появятся, когда вы вступите в гильдию
+    member: |
+      <gold>/guild info <gray>→ Информация о гильдии
+      <gold>/guild chat <gray>→ Включить или выключить чат гильдии
+      <gold>/guild logs <gray>→ Журнал гильдии
+      
+      <gold>/guild bank <gray>→ Баланс гильдии
+      <gold>/guild bank deposit <amount> <gray>→ Внести деньги
+      <gold>/guild bank withdraw <amount> <gray>→ Снять деньги
+      
+      <gold>/guild chest [page] <gray>→ Открыть сундук гильдии
+      <gold>/guild lands <gray>→ Управлять территориями гильдии
+      <gold>/guild kick <gray>→ Исключить участника ниже рангом
+      <gold>/guild promote <gray>→ Повысить участника
+      <gold>/guild demote <gray>→ Понизить участника
+      
+      <gold>/guild home <gray>→ Телепорт на базу гильдии
+      <gold>/guild sethome <gray>→ Установить базу гильдии
+      <gold>/guild delhome <gray>→ Удалить базу гильдии
+      
+      <gold>/guild alliance invite <name> <gray>→ Предложить союз
+      <gold>/guild alliance accept <name> <gray>→ Принять союз
+      <gold>/guild alliance remove <name> <gray>→ Разорвать союз
+      
+      <gold>/guild leave <gray>→ Покинуть гильдию
+      <gold>/guild transfer <player> <gray>→ Передать владение гильдией
+      <gold>/guild disband <gray>→ Распустить гильдию
+
+  reload: "<green>Плагин гильдий успешно перезагружен"
+  level:
+    set: "<green>Гильдия %guild% теперь уровня %level%."
+    unknown: "<red>Уровня %level% не существует."
+
+  chest:
+    title: "Сундук гильдии (%page%/%pages%)"
+    locked: "<red>Сундук гильдии открывается на уровне %level%."
+    disabled: "<red>Сундук гильдии недоступен на этом сервере."
+    page_unavailable: "<red>Страница сундука %page% недоступна (страниц: %pages%)."
+    not_empty_disband: "<red>Опустошите сундук гильдии, прежде чем распускать её."
+
+  guild:
+    created: "<green>Гильдия успешно создана!"
+    deleted: "<red>Гильдия удалена!"
+    disbanded: "<red>Гильдия распущена!"
+    disband:
+      confirm: "<red>Вы уверены, что хотите распустить гильдию?"
+    already_exists: "<red>Гильдия с таким названием уже существует!"
+    name:
+      no_space: "<red>Название гильдии не может содержать пробелы"
+      invalid_length: "<red>Название гильдии должно быть от 2 до 30 символов"
+    rank:
+      renamed: "<green>Ранг <gold>%oldName%</gold> переименован в <gold>%newName%"
+      deleted: "<green>Ранг <gold>%rank%</gold> удалён"
+      created: "<green>Ранг <gold>%rank%</gold> создан"
+      moved_up: "<green>Ранг <gold>%rank%</gold> перемещён выше"
+      moved_down: "<green>Ранг <gold>%rank%</gold> перемещён ниже"
+      error:
+        already_last: "<red>Этот ранг уже самый низкий"
+        already_first: "<red>Этот ранг уже самый высокий"
+      change: "<gray>%player%: %action% до ранга %rank% (%by%)"
+    promote:
+      success: "<gray>%by% повысил %player% до ранга %rank%"
+    demote:
+      success: "<gray>%by% понизил %player% до ранга %rank%"
+    transfer:
+      error:
+        owner: "<red>Передать владение может только владелец гильдии"
+        self: "<red>Нельзя передать владение самому себе"
+      success: "<gray><bold>%player% передал владение гильдией игроку %target%"
+    kick:
+      error:
+        self: "<red>Нельзя исключить самого себя!"
+        rank: "<red>Ваш ранг должен быть выше ранга того, кого вы хотите исключить"
+      success: "<red>%player% исключён из гильдии"
+      target: "<red>Вас исключили из гильдии"
+    leave:
+      error:
+        owner: "<red>Владелец не может покинуть гильдию. Назначьте другого владельца или распустите гильдию"
+      success: "<red>Вы покинули гильдию"
+    join:
+      success: "<green>Вы вступили в гильдию <dark_green>%guild%"
+
+  chat:
+    enabled: "<green>Чат гильдии включён"
+    disabled: "<green>Чат гильдии выключен"
+    mode_changed: "<green>Режим чата: <gold>%mode%"
+    guild_format: "<gray>[Гильдия] %rank% <reset><gray>%player% <white>➤</white> %message%"
+    ally_format: "<gray>[Союз] %rank% <reset><gray>%player% <white>➤</white> %message%"
+
+  members:
+    invite:
+      sent: "<green>Игрок <gold>%player%</gold> приглашён в гильдию"
+      revoked: "<yellow>Приглашение для <gold>%player%</gold> отозвано"
+      received: "<green>Вас пригласили в гильдию <dark_green>%guild%<green>. Введите <white><bold><click:run_command:'/guild join %guild%'>/guild join %guild%</click></bold><hover:show_text:'<green>Нажмите, чтобы принять'></hover><green> или нажмите, чтобы принять."
+    join: "<green>%player% вступил в гильдию"
+    leave: "<yellow>%player% покинул гильдию"
+
+  bank:
+    balance: "<green>Баланс гильдии: <white><bold>%amount%"
+    deposit:
+      success: "<green>Внесено <gold>%amount%</gold>. Новый баланс: <gold>%balance%"
+    withdraw:
+      success: "<green>Снято <gold>%amount%</gold>. Новый баланс: <gold>%balance%"
+    insufficient_funds: "<red>Недостаточно средств!"
+    economy_disabled: "<red>Экономика сейчас отключена!"
+    player_insufficient_funds: "<red>У вас недостаточно денег! Нужно: <gold>%amount%</gold>, баланс: <gold>%balance%"
+
+  home:
+    teleport: "<green>Вы телепортированы на базу гильдии"
+    set: "<green>База гильдии установлена"
+    delete: "<green>База гильдии удалена"
+    not_set: "<red>База гильдии не установлена"
+
+  info:
+    header: "<dark_gray><bold>Информация о гильдии <gold><bold>%guild%"
+    created: "<dark_gray>Создана %date%"
+    rank_format: "%rank%: <white>%players%"
+    alliances: "<gold><bold>Союзы: <white>%alliances%"
+
+  list:
+    header: "<gold><bold>Гильдии онлайн (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    format: "<white><bold>%guild% <yellow>- <white>%online%/%total% онлайн"
+    footer: "<gold><strikethrough>                                        "
+    invalid_page: "<red>Неверная страница. Максимум: %maxpage%"
+
+  logs:
+    header: "<gold><bold>Журнал гильдии (<white>%page%<gold>/<white>%maxpage%<gold>)"
+    entry: "<yellow>- <white>%log%"
+    footer: "<gold><strikethrough>                                        "
+    empty: "<yellow>В журнале этой гильдии нет записей."
+    guild_created: "Гильдию создал %player%"
+    bank_deposit: "%player% внёс %amount%. Новый баланс: %balance%"
+    bank_withdraw: "%player% снял %amount%. Новый баланс: %balance%"
+    guild_disbanded: "Гильдию распустил %player%"
+    chest: "Сундук стр.%page% (%players%) - положено: %added%; взято: %removed%"
+    rank:
+      change: "%player%: %action% до ранга %rank% (%by%)"
+    home:
+      set: "%player% установил базу гильдии"
+      delete: "%player% удалил базу гильдии"
+
+  alliance:
+    accept: "<green>Заключён союз с <gold>%guild%"
+    remove: "<yellow>Союз с <gold>%guild%</gold> разорван"
+    request:
+      sent: "<green>Предложение союза отправлено гильдии <gold>%guild%"
+    formed: "<green>Теперь вы в союзе с гильдией <gold>%guild%"
+    request_received: "<green>Гильдия <dark_green>%guild%<green> предлагает союз. Введите <white><bold><click:run_command:'/guild alliance accept %guild%'>/guild alliance accept %guild%</click></bold><hover:show_text:'<green>Нажмите, чтобы принять'></hover><green> или нажмите, чтобы принять."
+    ended: "<yellow>Союз с <gold>%guild%</gold> завершён"
+
+  errors:
+    no_permission: "<red>У вас нет на это прав!"
+    not_guild_member: "<red>Вы не состоите в гильдии!"
+    player_not_found: "<red>Игрок не найден!"
+    guild_not_found: "<red>Гильдия не найдена!"
+    self_already_in_guild: "<red>Вы уже состоите в гильдии!"
+    already_in_guild: "<red>Этот игрок уже состоит в гильдии!"
+    not_invited: "<red>Вас не приглашали в эту гильдию!"
+    insufficient_rank: "<red>Ваш ранг слишком низок для этого!"
+    specify_guild: "<red>Укажите название гильдии"
+    player_not_in_guild: "<red>Этого игрока нет в вашей гильдии!"
+    economy_disabled: "<red>Экономика сейчас отключена!"
+    already_guild_owner: "<red>Вы уже владелец гильдии!"
+    already_allied: "<red>Вы уже в союзе с этой гильдией!"
+    rank_name_length: "<red>Название ранга должно быть от 2 до 64 символов"
+    rank_already_exists: "<red>Ранг с таким названием уже существует"
+    rank_not_empty: "<red>Нельзя удалить ранг, в котором есть участники"
+    rank_too_high: "<red>Ваш ранг слишком низок, чтобы управлять этим рангом"
+    target_rank_too_high: "<red>Ваш ранг слишком низок, чтобы управлять рангом этого игрока"
+    need_positive_amount: "<red>Сумма должна быть положительной"
+    cannot_self_ally: "<red>Нельзя заключить союз со своей гильдией"
+    alliance_invite_already_sent: "<red>Этой гильдии уже отправлено предложение союза"
+    not_guild_owner: "<red>Это может сделать только владелец гильдии"
+    not_allied: "<red>Вы не в союзе с этой гильдией"
+    player_not_invited: "<red>Этот игрок не был приглашён"
+    already_lowest_rank: "<red>У игрока уже самый низкий ранг"
+    already_highest_rank: "<red>У игрока уже самый высокий ранг"
+    cannot_demote_owner: "<red>Основателя нельзя понизить. Используйте /guild transfer, чтобы сменить основателя."
+    rank_not_found: "<red>Этого ранга больше не существует"
+
+  # Names of the rank permissions, in the ranks menu
+  permissions:
+    kick_member: "Исключать участников"
+    invite_member: "Приглашать участников"
+    manage_lands: "Управлять территориями"
+    promote_member: "Повышать участников"
+    demote_member: "Понижать участников"
+    manage_home: "Управлять базой"
+    bank_withdraw: "Снимать деньги из банка"
+    manage_alliances: "Управлять союзами"
+    manage_ranks: "Управлять рангами"
+    chest_deposit: "Класть в сундук гильдии"
+    chest_withdraw: "Брать из сундука гильдии"
+
+  # %msguilds_name% for a player in no guild
+  placeholders:
+    no_guild: "нет"

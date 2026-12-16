@@ -81,7 +81,7 @@ final class GuildsLifecycle {
         GuildStore store = new GuildStore(repository, databaseWriter, network, logger);
         GuildRegistry registry = loadedRegistry(repository);
         GuildMessages messages = new GuildMessages(api.getTranslations().register(
-                MessageBundleDeclaration.files(plugin, ArtisanGuildsPlugin.TABLES, "en", "fr")
+                MessageBundleDeclaration.files(plugin, ArtisanGuildsPlugin.TABLES, "en", "fr", "es", "pt", "de", "ru", "pl")
                         .withDefaultLang(settings.getString("language")).inFolder(moduleFolder)),
                 api.getText(), platform);
         GuildEconomy economy = plugin.getServer().getPluginManager().getPlugin("Vault") != null

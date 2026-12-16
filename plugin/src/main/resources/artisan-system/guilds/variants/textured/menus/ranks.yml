@@ -8,7 +8,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.6.list
-      title: { en: "Guild ranks", fr: "Grades de la guilde" }
+      title: { en: "Guild ranks", fr: "Grades de la guilde", es: "Rangos del gremio", pt: "Cargos da guilda", de: "Gildenränge", ru: "Ранги гильдии", pl: "Rangi gildii" }
 size: 54
 vanilla_texture: false
 inputs:
@@ -46,6 +46,11 @@ elements:
             - ""
             - "<aqua>[Shift + clic gauche] <white>déplacer vers le bas"
             - "<aqua>[Shift + clic droit] <white>déplacer vers le haut"
+          es: ["<gray>Miembros: <white>{r.members}", "", "<aqua>[Clic izquierdo] <white>gestionar los permisos", "<aqua>[Clic derecho] <white>eliminar el rango", "", "<aqua>[Mayús + clic izquierdo] <white>bajar", "<aqua>[Mayús + clic derecho] <white>subir"]
+          pt: ["<gray>Membros: <white>{r.members}", "", "<aqua>[Clique esquerdo] <white>gerenciar as permissões", "<aqua>[Clique direito] <white>excluir o cargo", "", "<aqua>[Shift + clique esquerdo] <white>descer", "<aqua>[Shift + clique direito] <white>subir"]
+          de: ["<gray>Mitglieder: <white>{r.members}", "", "<aqua>[Linksklick] <white>Berechtigungen verwalten", "<aqua>[Rechtsklick] <white>Rang löschen", "", "<aqua>[Shift + Linksklick] <white>nach unten", "<aqua>[Shift + Rechtsklick] <white>nach oben"]
+          ru: ["<gray>Участники: <white>{r.members}", "", "<aqua>[ЛКМ] <white>управлять правами", "<aqua>[ПКМ] <white>удалить ранг", "", "<aqua>[Shift + ЛКМ] <white>опустить", "<aqua>[Shift + ПКМ] <white>поднять"]
+          pl: ["<gray>Członkowie: <white>{r.members}", "", "<aqua>[LPM] <white>zarządzaj uprawnieniami", "<aqua>[PPM] <white>usuń rangę", "", "<aqua>[Shift + LPM] <white>w dół", "<aqua>[Shift + PPM] <white>w górę"]
         click:
           left:
             - open_menu: { menu_id: rank_permissions, context: { rank: "{r.id}" } }
@@ -78,6 +83,11 @@ elements:
             - ""
             - "<aqua>[Shift + clic gauche] <white>déplacer vers le bas"
             - "<aqua>[Shift + clic droit] <white>déplacer vers le haut"
+          es: ["<gray>Miembros: <white>{r.members}", "", "<aqua>[Clic izquierdo] <white>gestionar los permisos", "<aqua>[Clic derecho] <white>eliminar el rango", "", "<aqua>[Mayús + clic izquierdo] <white>bajar", "<aqua>[Mayús + clic derecho] <white>subir"]
+          pt: ["<gray>Membros: <white>{r.members}", "", "<aqua>[Clique esquerdo] <white>gerenciar as permissões", "<aqua>[Clique direito] <white>excluir o cargo", "", "<aqua>[Shift + clique esquerdo] <white>descer", "<aqua>[Shift + clique direito] <white>subir"]
+          de: ["<gray>Mitglieder: <white>{r.members}", "", "<aqua>[Linksklick] <white>Berechtigungen verwalten", "<aqua>[Rechtsklick] <white>Rang löschen", "", "<aqua>[Shift + Linksklick] <white>nach unten", "<aqua>[Shift + Rechtsklick] <white>nach oben"]
+          ru: ["<gray>Участники: <white>{r.members}", "", "<aqua>[ЛКМ] <white>управлять правами", "<aqua>[ПКМ] <white>удалить ранг", "", "<aqua>[Shift + ЛКМ] <white>опустить", "<aqua>[Shift + ПКМ] <white>поднять"]
+          pl: ["<gray>Członkowie: <white>{r.members}", "", "<aqua>[LPM] <white>zarządzaj uprawnieniami", "<aqua>[PPM] <white>usuń rangę", "", "<aqua>[Shift + LPM] <white>w dół", "<aqua>[Shift + PPM] <white>w górę"]
         click:
           left:
             - open_menu: { menu_id: rank_permissions, context: { rank: "{r.id}" } }
@@ -109,6 +119,11 @@ elements:
         - ""
         - "<aqua>[Shift + clic gauche] <white>déplacer vers le bas"
         - "<aqua>[Shift + clic droit] <white>déplacer vers le haut"
+      es: ["<gray>Miembros: <white>{r.members}", "", "<aqua>[Clic izquierdo] <white>gestionar los permisos", "<aqua>[Clic derecho] <white>eliminar el rango", "", "<aqua>[Mayús + clic izquierdo] <white>bajar", "<aqua>[Mayús + clic derecho] <white>subir"]
+      pt: ["<gray>Membros: <white>{r.members}", "", "<aqua>[Clique esquerdo] <white>gerenciar as permissões", "<aqua>[Clique direito] <white>excluir o cargo", "", "<aqua>[Shift + clique esquerdo] <white>descer", "<aqua>[Shift + clique direito] <white>subir"]
+      de: ["<gray>Mitglieder: <white>{r.members}", "", "<aqua>[Linksklick] <white>Berechtigungen verwalten", "<aqua>[Rechtsklick] <white>Rang löschen", "", "<aqua>[Shift + Linksklick] <white>nach unten", "<aqua>[Shift + Rechtsklick] <white>nach oben"]
+      ru: ["<gray>Участники: <white>{r.members}", "", "<aqua>[ЛКМ] <white>управлять правами", "<aqua>[ПКМ] <white>удалить ранг", "", "<aqua>[Shift + ЛКМ] <white>опустить", "<aqua>[Shift + ПКМ] <white>поднять"]
+      pl: ["<gray>Członkowie: <white>{r.members}", "", "<aqua>[LPM] <white>zarządzaj uprawnieniami", "<aqua>[PPM] <white>usuń rangę", "", "<aqua>[Shift + LPM] <white>w dół", "<aqua>[Shift + PPM] <white>w górę"]
     click:
       left:
         - open_menu: { menu_id: rank_permissions, context: { rank: "{r.id}" } }
@@ -131,6 +146,11 @@ elements:
     title:
       en: "<yellow>Previous"
       fr: "<yellow>Précédent"
+      es: "<yellow>Anterior"
+      pt: "<yellow>Anterior"
+      de: "<yellow>Zurück"
+      ru: "<yellow>Назад"
+      pl: "<yellow>Poprzednia"
     click:
       left:
         - pagination_prev: ranks
@@ -145,6 +165,11 @@ elements:
     title:
       en: "<yellow>Next"
       fr: "<yellow>Suivant"
+      es: "<yellow>Siguiente"
+      pt: "<yellow>Próximo"
+      de: "<yellow>Weiter"
+      ru: "<yellow>Далее"
+      pl: "<yellow>Następna"
     click:
       left:
         - pagination_next: ranks
@@ -154,6 +179,11 @@ elements:
     title:
       en: "<gray>Back"
       fr: "<gray>Retour"
+      es: "<gray>Volver"
+      pt: "<gray>Voltar"
+      de: "<gray>Zurück"
+      ru: "<gray>Назад"
+      pl: "<gray>Wróć"
     click:
       left:
         - open_previous_menu
@@ -164,19 +194,34 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_ranks == "false"'
-        component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Add, fr: Ajouter } }
+        component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Add, fr: Ajouter, es: "Añadir", pt: "Adicionar", de: "Hinzufügen", ru: "Добавить", pl: "Dodaj" } }
         title:
           en: "<red>You cannot manage the ranks"
           fr: "<red>Vous ne pouvez pas gérer les grades"
+          es: "<red>No puedes gestionar los rangos"
+          pt: "<red>Você não pode gerenciar os cargos"
+          de: "<red>Du kannst die Ränge nicht verwalten"
+          ru: "<red>Вы не можете управлять рангами"
+          pl: "<red>Nie możesz zarządzać rangami"
         lore:
           en:
             - "<gray>Ask your guild's owner for the permission."
           fr:
             - "<gray>Demandez la permission au chef de votre guilde."
-    component: { name: buttons/button, text: { en: Add, fr: Ajouter } }
+          es: ["<gray>Pide el permiso al dueño de tu gremio."]
+          pt: ["<gray>Peça a permissão ao dono da sua guilda."]
+          de: ["<gray>Bitte den Besitzer deiner Gilde um die Berechtigung."]
+          ru: ["<gray>Попросите право у владельца гильдии."]
+          pl: ["<gray>Poproś właściciela gildii o uprawnienie."]
+    component: { name: buttons/button, text: { en: Add, fr: Ajouter, es: "Añadir", pt: "Adicionar", de: "Hinzufügen", ru: "Добавить", pl: "Dodaj" } }
     title:
       en: "<dark_green><bold>Add a rank"
       fr: "<dark_green><bold>Ajouter un grade"
+      es: "<dark_green><bold>Añadir un rango"
+      pt: "<dark_green><bold>Adicionar um cargo"
+      de: "<dark_green><bold>Einen Rang hinzufügen"
+      ru: "<dark_green><bold>Добавить ранг"
+      pl: "<dark_green><bold>Dodaj rangę"
     click:
       left:
         - open_dialog: rank_create
@@ -186,6 +231,11 @@ elements:
     title:
       en: "<red>Close"
       fr: "<red>Fermer"
+      es: "<red>Cerrar"
+      pt: "<red>Fechar"
+      de: "<red>Schließen"
+      ru: "<red>Закрыть"
+      pl: "<red>Zamknij"
     click:
       left:
         - close_menu
