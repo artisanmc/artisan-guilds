@@ -4,14 +4,7 @@ schema: menu/v1
 # kick). 'mode' is a menu arg it sets, not an input.
 title:
   - kind: plain
-    value:
-      en: "Guild members"
-      fr: "Membres de la guilde"
-      es: "Miembros del gremio"
-      pt: "Membros da guilda"
-      de: "Gildenmitglieder"
-      ru: "Участники гильдии"
-      pl: "Członkowie gildii"
+    value: "{i18n:guilds.members.title}"
 size: 54
 inputs:
   - name: members
@@ -28,22 +21,7 @@ elements:
     head: "playerhead:{m.name}"
     title: "<white>{m.name}"
     # The rank, the status, then only what the viewer may do to this member (the commands' own rules).
-    lore:
-      en:
-        - "<gray>Rank: {m.rank}"
-        - '{m.online ? "<green>Online" : "<gray>Offline"}'
-        - ""
-        - '{m.can_promote ? "<yellow>Tap <gray>: promote" : ""}'
-      fr:
-        - "<gray>Grade : {m.rank}"
-        - '{m.online ? "<green>En ligne" : "<gray>Hors ligne"}'
-        - ""
-        - '{m.can_promote ? "<yellow>Toucher <gray>: promouvoir" : ""}'
-      es: ["<gray>Rango: {m.rank}", "{m.online ? \"<green>Conectado\" : \"<gray>Desconectado\"}", "", "{m.can_promote ? \"<yellow>Toca <gray>: ascender\" : \"\"}"]
-      pt: ["<gray>Cargo: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_promote ? \"<yellow>Toque <gray>: promover\" : \"\"}"]
-      de: ["<gray>Rang: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_promote ? \"<yellow>Tippen <gray>: befördern\" : \"\"}"]
-      ru: ["<gray>Ранг: {m.rank}", "{m.online ? \"<green>В сети\" : \"<gray>Не в сети\"}", "", "{m.can_promote ? \"<yellow>Касание <gray>: повысить\" : \"\"}"]
-      pl: ["<gray>Ranga: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_promote ? \"<yellow>Dotknij <gray>: awansuj\" : \"\"}"]
+    lore: "{i18n:guilds.members.list.lore_gray}"
     click:
       left:
         - if:
@@ -57,22 +35,7 @@ elements:
         material: PLAYER_HEAD
         head: "playerhead:{m.name}"
         title: "<white>{m.name}"
-        lore:
-          en:
-            - "<gray>Rank: {m.rank}"
-            - '{m.online ? "<green>Online" : "<gray>Offline"}'
-            - ""
-            - '{m.can_demote ? "<yellow>Tap <gray>: demote" : ""}'
-          fr:
-            - "<gray>Grade : {m.rank}"
-            - '{m.online ? "<green>En ligne" : "<gray>Hors ligne"}'
-            - ""
-            - '{m.can_demote ? "<yellow>Toucher <gray>: rétrograder" : ""}'
-          es: ["<gray>Rango: {m.rank}", "{m.online ? \"<green>Conectado\" : \"<gray>Desconectado\"}", "", "{m.can_demote ? \"<yellow>Toca <gray>: degradar\" : \"\"}"]
-          pt: ["<gray>Cargo: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_demote ? \"<yellow>Toque <gray>: rebaixar\" : \"\"}"]
-          de: ["<gray>Rang: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_demote ? \"<yellow>Tippen <gray>: degradieren\" : \"\"}"]
-          ru: ["<gray>Ранг: {m.rank}", "{m.online ? \"<green>В сети\" : \"<gray>Не в сети\"}", "", "{m.can_demote ? \"<yellow>Касание <gray>: понизить\" : \"\"}"]
-          pl: ["<gray>Ranga: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_demote ? \"<yellow>Dotknij <gray>: degraduj\" : \"\"}"]
+        lore: "{i18n:guilds.members.list.states.0.lore}"
         click:
           left:
             - if:
@@ -85,22 +48,7 @@ elements:
         material: PLAYER_HEAD
         head: "playerhead:{m.name}"
         title: "<white>{m.name}"
-        lore:
-          en:
-            - "<gray>Rank: {m.rank}"
-            - '{m.online ? "<green>Online" : "<gray>Offline"}'
-            - ""
-            - '{m.can_kick ? "<red>Tap <gray>: kick" : ""}'
-          fr:
-            - "<gray>Grade : {m.rank}"
-            - '{m.online ? "<green>En ligne" : "<gray>Hors ligne"}'
-            - ""
-            - '{m.can_kick ? "<red>Toucher <gray>: exclure" : ""}'
-          es: ["<gray>Rango: {m.rank}", "{m.online ? \"<green>Conectado\" : \"<gray>Desconectado\"}", "", "{m.can_kick ? \"<red>Toca <gray>: expulsar\" : \"\"}"]
-          pt: ["<gray>Cargo: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_kick ? \"<red>Toque <gray>: expulsar\" : \"\"}"]
-          de: ["<gray>Rang: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_kick ? \"<red>Tippen <gray>: rauswerfen\" : \"\"}"]
-          ru: ["<gray>Ранг: {m.rank}", "{m.online ? \"<green>В сети\" : \"<gray>Не в сети\"}", "", "{m.can_kick ? \"<red>Касание <gray>: исключить\" : \"\"}"]
-          pl: ["<gray>Ranga: {m.rank}", "{m.online ? \"<green>Online\" : \"<gray>Offline\"}", "", "{m.can_kick ? \"<red>Dotknij <gray>: wyrzuć\" : \"\"}"]
+        lore: "{i18n:guilds.members.list.states.1.lore}"
         click:
           left:
             - if:
@@ -110,24 +58,8 @@ elements:
   - id: mode
     positions: "47"
     material: LIME_DYE
-    title:
-      en: "<yellow>A tap: <white>promote"
-      fr: "<yellow>Un toucher : <white>promouvoir"
-      es: "<yellow>Un toque: <white>ascender"
-      pt: "<yellow>Um toque: <white>promover"
-      de: "<yellow>Ein Tippen: <white>befördern"
-      ru: "<yellow>Касание: <white>повысить"
-      pl: "<yellow>Dotknięcie: <white>awansuj"
-    lore:
-      en:
-        - "<gray>Tap to change what a tap on a member does."
-      fr:
-        - "<gray>Toucher pour changer l'effet d'un toucher sur un membre."
-      es: ["<gray>Toca para cambiar lo que hace un toque en un miembro."]
-      pt: ["<gray>Toque para mudar o que um toque em um membro faz."]
-      de: ["<gray>Tippen, um zu ändern, was ein Tippen auf ein Mitglied macht."]
-      ru: ["<gray>Коснитесь, чтобы изменить действие касания по участнику."]
-      pl: ["<gray>Dotknij, aby zmienić działanie dotknięcia członka."]
+    title: "{i18n:guilds.members.mode.title}"
+    lore: "{i18n:guilds.members.mode.lore}"
     click:
       left:
         - set_arg_cycle_next: {arg: mode, list: "demote,kick,promote"}
@@ -135,48 +67,16 @@ elements:
       - if:
           - expression: 'mode == "demote"'
         material: ORANGE_DYE
-        title:
-          en: "<yellow>A tap: <white>demote"
-          fr: "<yellow>Un toucher : <white>rétrograder"
-          es: "<yellow>Un toque: <white>degradar"
-          pt: "<yellow>Um toque: <white>rebaixar"
-          de: "<yellow>Ein Tippen: <white>degradieren"
-          ru: "<yellow>Касание: <white>понизить"
-          pl: "<yellow>Dotknięcie: <white>degraduj"
-        lore:
-          en:
-            - "<gray>Tap to change what a tap on a member does."
-          fr:
-            - "<gray>Toucher pour changer l'effet d'un toucher sur un membre."
-          es: ["<gray>Toca para cambiar lo que hace un toque en un miembro."]
-          pt: ["<gray>Toque para mudar o que um toque em um membro faz."]
-          de: ["<gray>Tippen, um zu ändern, was ein Tippen auf ein Mitglied macht."]
-          ru: ["<gray>Коснитесь, чтобы изменить действие касания по участнику."]
-          pl: ["<gray>Dotknij, aby zmienić działanie dotknięcia członka."]
+        title: "{i18n:guilds.members.mode.states.0.title}"
+        lore: "{i18n:guilds.members.mode.lore}"
         click:
           left:
             - set_arg_cycle_next: {arg: mode, list: "demote,kick,promote"}
       - if:
           - expression: 'mode == "kick"'
         material: RED_DYE
-        title:
-          en: "<yellow>A tap: <white>kick"
-          fr: "<yellow>Un toucher : <white>exclure"
-          es: "<yellow>Un toque: <white>expulsar"
-          pt: "<yellow>Um toque: <white>expulsar"
-          de: "<yellow>Ein Tippen: <white>rauswerfen"
-          ru: "<yellow>Касание: <white>исключить"
-          pl: "<yellow>Dotknięcie: <white>wyrzuć"
-        lore:
-          en:
-            - "<gray>Tap to change what a tap on a member does."
-          fr:
-            - "<gray>Toucher pour changer l'effet d'un toucher sur un membre."
-          es: ["<gray>Toca para cambiar lo que hace un toque en un miembro."]
-          pt: ["<gray>Toque para mudar o que um toque em um membro faz."]
-          de: ["<gray>Tippen, um zu ändern, was ein Tippen auf ein Mitglied macht."]
-          ru: ["<gray>Коснитесь, чтобы изменить действие касания по участнику."]
-          pl: ["<gray>Dotknij, aby zmienić działanie dotknięcia członka."]
+        title: "{i18n:guilds.members.mode.states.1.title}"
+        lore: "{i18n:guilds.members.mode.lore}"
         click:
           left:
             - set_arg_cycle_next: {arg: mode, list: "demote,kick,promote"}
@@ -187,14 +87,7 @@ elements:
           - not:
               pagination_at_first: list
         material: ARROW
-        title:
-          en: "<yellow>Previous page"
-          fr: "<yellow>Page précédente"
-          es: "<yellow>Página anterior"
-          pt: "<yellow>Página anterior"
-          de: "<yellow>Vorherige Seite"
-          ru: "<yellow>Предыдущая страница"
-          pl: "<yellow>Poprzednia strona"
+        title: "{i18n:guilds.members.previous.states.0.title}"
         click:
           left:
             - pagination_prev: list
@@ -205,28 +98,14 @@ elements:
           - not:
               pagination_at_last: list
         material: ARROW
-        title:
-          en: "<yellow>Next page"
-          fr: "<yellow>Page suivante"
-          es: "<yellow>Página siguiente"
-          pt: "<yellow>Próxima página"
-          de: "<yellow>Nächste Seite"
-          ru: "<yellow>Следующая страница"
-          pl: "<yellow>Następna strona"
+        title: "{i18n:guilds.members.next.states.0.title}"
         click:
           left:
             - pagination_next: list
   - id: back
     positions: "49"
     material: ARROW
-    title:
-      en: "<gray>Back"
-      fr: "<gray>Retour"
-      es: "<gray>Volver"
-      pt: "<gray>Voltar"
-      de: "<gray>Zurück"
-      ru: "<gray>Назад"
-      pl: "<gray>Wróć"
+    title: "{i18n:guilds.common.back}"
     click:
       left:
         - open_previous_menu

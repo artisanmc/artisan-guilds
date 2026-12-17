@@ -202,3 +202,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "aucune"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Ses membres quittent ton chat d'alliance.
+    confirm:
+      title: <green>Rompre l'alliance
+    title: <dark_red>Rompre cette alliance ?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Proposer
+    inputs:
+      guild:
+        label: Nom de la guilde
+    title: Proposer une alliance
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Alliance proposée, en attente de réponse
+        <gray>Membres : <white>{a.members} <dark_gray>({a.online} en ligne)
+      states:
+        "0":
+          lore: |-
+            <green>Alliée
+            <gray>Membres : <white>{a.members} <dark_gray>({a.online} en ligne)
+            {a.can_manage ? "\n<red>Clic : rompre l'alliance" : ""}
+        "1":
+          lore: |-
+            <gold>Propose une alliance à ta guilde
+            <gray>Membres : <white>{a.members} <dark_gray>({a.online} en ligne)
+            {a.can_manage ? "\n<green>Clic : accepter" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Clic : indiquer la guilde"
+          title: <dark_green><bold>Proposer une alliance
+      title: <red>Vous ne pouvez pas gérer les alliances
+    title: <dark_aqua>Alliances de la guilde
+  common:
+    ask_your_guilds_owner: <gray>Demandez la permission au chef de votre guilde.
+    back: <gray>Retour
+    cancel: Annuler
+    cancel_red: <red>Annuler
+    close: <red>Fermer
+    next: <yellow>Suivant
+    previous: <yellow>Précédent
+  disband_confirm:
+    confirm:
+      title: <green>Dissoudre
+    guild:
+      lore: |-
+        <red>Ses membres, sa banque et ses territoires sont perdus.
+        <red>C'est définitif.
+    title: <dark_red>Dissoudre votre guilde ?
+  kick:
+    body:
+      "0":
+        text: <gray>Exclure <white>{target}<gray> de la guilde ?
+    buttons:
+      cancel:
+        label: <gray>Annuler
+      kick:
+        label: <red>Exclure
+    title: Exclure un membre
+  main:
+    alliances:
+      lore: |-
+        <gray>Alliés : <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>" + g.alliance_offers + " alliance(s) proposée(s), à étudier" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Alliés : <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " alliance(s) proposée(s), à étudier" : ""}
+      title: <yellow>Alliances
+    bank:
+      lore: |-
+        <gray>Solde : <white>{g.balance}
+
+        <gray>/g bank deposit <montant>
+        <gray>/g bank withdraw <montant>
+      lore_gray: |-
+        <gray>/g bank deposit <montant>
+        <gray>/g bank withdraw <montant>
+      title: <yellow>Banque
+      title_yellow: "<yellow>Banque : <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Tes messages vont à tout le monde.
+
+        <green>Clic : chat de guilde
+      states:
+        "0":
+          lore: |-
+            <gray>Tes messages ne vont qu'à ta guilde.
+
+            <green>Clic : chat d'alliance
+          title: "<yellow>Chat : <green>guilde"
+        "1":
+          lore: |-
+            <gray>Tes messages vont à ta guilde et à ses alliés.
+
+            <green>Clic : chat public
+          title: "<yellow>Chat : <aqua>alliance"
+      title: "<yellow>Chat : <white>public"
+    chest:
+      lore: "<gray>Pages : <white>{g.chest_pages}"
+      lore_gray: "<gray>Pages : <white>{info[0].chest_pages}"
+      title: <yellow>Coffre de guilde
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Niveau : <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Membres : <white>{g.members}<gray>/{g.max_members} <dark_gray>({g.online} en ligne)
+        <gray>Banque : <white>{g.balance}
+        <gray>Fondateur : <white>{g.owner}
+        <gray>Ton grade : {g.rank}
+        <gray>Créée le : <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Niveau : <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Membres : <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} en ligne)
+        <gray>Banque : <white>{info[0].balance}
+        <gray>Fondateur : <white>{info[0].owner}
+        <gray>Ton grade : {info[0].rank}
+        <gray>Créée le : <white>{info[0].created}
+    home:
+      lore: "<gray>Clic : s'y téléporter"
+      title: <yellow>Résidence
+    logs:
+      lore: <gray>Dernières actions de la guilde.
+      title: <yellow>Journal
+    member_count:
+      lore: <gray>{info[0].online} en ligne
+      title: "<yellow>Membres : <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>Voir les membres, les promouvoir,
+        <gray>les rétrograder ou les exclure.
+      title: <yellow>Membres
+    ranks:
+      lore: <gray>Grades et permissions de la guilde.
+      title: <yellow>Grades
+    title: Guilde
+  members:
+    list:
+      lore: |-
+        <gray>Grade : {m.rank}
+        {(m.online ? "<green>En ligne" : "<gray>Hors ligne") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Clic gauche <gray>: promouvoir" : "") + (m.can_demote ? "\n<yellow>Clic droit <gray>: rétrograder" : "") + (m.can_kick ? "\n<red>Shift + clic droit <gray>: exclure" : "")}
+      lore_gray: |-
+        <gray>Grade : {m.rank}
+        {m.online ? "<green>En ligne" : "<gray>Hors ligne"}
+
+        {m.can_promote ? "<yellow>Toucher <gray>: promouvoir" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Grade : {m.rank}
+            {m.online ? "<green>En ligne" : "<gray>Hors ligne"}
+
+            {m.can_demote ? "<yellow>Toucher <gray>: rétrograder" : ""}
+        "1":
+          lore: |-
+            <gray>Grade : {m.rank}
+            {m.online ? "<green>En ligne" : "<gray>Hors ligne"}
+
+            {m.can_kick ? "<red>Toucher <gray>: exclure" : ""}
+    mode:
+      lore: <gray>Toucher pour changer l'effet d'un toucher sur un membre.
+      states:
+        "0":
+          title: "<yellow>Un toucher : <white>rétrograder"
+        "1":
+          title: "<yellow>Un toucher : <white>exclure"
+      title: "<yellow>Un toucher : <white>promouvoir"
+    next:
+      states:
+        "0":
+          title: <yellow>Page suivante
+    previous:
+      states:
+        "0":
+          title: <yellow>Page précédente
+    title: Membres de la guilde
+  rank_create:
+    buttons:
+      create:
+        label: Ajouter
+    inputs:
+      name:
+        label: Nom (2 à 64 caractères, MiniMessage accepté)
+    title: Ajouter un rang
+  rank_delete_confirm:
+    confirm:
+      title: <green>Supprimer
+    rank:
+      lore: |-
+        <gray>Membres : <white>{r.members}
+        <gray>Seul un grade sans membre peut être supprimé.
+    title: <dark_red>Supprimer ce grade ?
+  rank_permissions:
+    back:
+      title: <red>Retour
+    delete:
+      lore: <gray>Seul un grade sans membre peut être supprimé.
+      title: <red>Supprimer le grade
+    move_down:
+      title: <yellow>Descendre le grade
+    move_up:
+      title: <yellow>Monter le grade
+    permissions:
+      lore: <aqua>[Clic] <white>accorder
+      lore_aqua: <aqua>[Toucher] <white>accorder
+      states:
+        "0":
+          lore: <aqua>[Clic] <white>retirer
+          lore_aqua: <aqua>[Toucher] <white>retirer
+    rank:
+      lore: "<gray>Membres : <white>{r.members}"
+      lore_gray: "<gray>Membres : <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Renommer le rang
+    title: <dark_purple>Permissions du grade
+  rank_rename:
+    buttons:
+      rename:
+        label: Renommer
+    inputs:
+      name:
+        label: Nouveau nom (2 à 64 caractères, MiniMessage accepté)
+    title: Renommer le rang
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>Vous ne pouvez pas gérer les grades
+    add_rank:
+      title: <dark_green><bold>Ajouter un rang
+      title_dark_green: <dark_green><bold>Ajouter un grade
+    ranks:
+      lore: |-
+        <gray>Membres : <white>{r.members}
+
+        <aqua>[Clic gauche] <white>gérer les permissions
+        <aqua>[Clic droit] <white>supprimer le grade
+
+        <aqua>[Shift + clic gauche] <white>déplacer vers le bas
+        <aqua>[Shift + clic droit] <white>déplacer vers le haut
+      lore_gray: |-
+        <gray>Membres : <white>{r.members}
+
+        <aqua>[Toucher] <white>permissions, ordre, suppression
+    title: <dark_purple>Grades de guilde

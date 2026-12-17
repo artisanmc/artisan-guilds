@@ -201,3 +201,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "keine"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Seine Mitglieder verlassen deinen Bündnis-Chat.
+    confirm:
+      title: <green>Bündnis beenden
+    title: <dark_red>Dieses Bündnis beenden?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Anbieten
+    inputs:
+      guild:
+        label: Name der Gilde
+    title: Ein Bündnis anbieten
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Bündnis angeboten, wartet auf Antwort
+        <gray>Mitglieder: <white>{a.members} <dark_gray>({a.online} online)
+      states:
+        "0":
+          lore: |-
+            <green>Verbündet
+            <gray>Mitglieder: <white>{a.members} <dark_gray>({a.online} online)
+            {a.can_manage ? "\n<red>Klick: Bündnis beenden" : ""}
+        "1":
+          lore: |-
+            <gold>Bietet deiner Gilde ein Bündnis an
+            <gray>Mitglieder: <white>{a.members} <dark_gray>({a.online} online)
+            {a.can_manage ? "\n<green>Klick: annehmen" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Klick: Gilde angeben"
+          title: <dark_green><bold>Ein Bündnis anbieten
+      title: <red>Du kannst die Bündnisse nicht verwalten
+    title: <dark_aqua>Gildenbündnisse
+  common:
+    ask_your_guilds_owner: <gray>Bitte den Besitzer deiner Gilde um die Berechtigung.
+    back: <gray>Zurück
+    cancel: Abbrechen
+    cancel_red: <red>Abbrechen
+    close: <red>Schließen
+    next: <yellow>Weiter
+    previous: <yellow>Zurück
+  disband_confirm:
+    confirm:
+      title: <green>Auflösen
+    guild:
+      lore: |-
+        <red>Ihre Mitglieder, Bank und Grundstücke gehen verloren.
+        <red>Das kann nicht rückgängig gemacht werden.
+    title: <dark_red>Deine Gilde auflösen?
+  kick:
+    body:
+      "0":
+        text: <gray><white>{target}<gray> aus der Gilde werfen?
+    buttons:
+      cancel:
+        label: <gray>Abbrechen
+      kick:
+        label: <red>Rauswerfen
+    title: Ein Mitglied rauswerfen
+  main:
+    alliances:
+      lore: |-
+        <gray>Verbündete: <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>" + g.alliance_offers + " Bündnisangebot(e) zu beantworten" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Verbündete: <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " Bündnisangebot(e) zu beantworten" : ""}
+      title: <yellow>Bündnisse
+    bank:
+      lore: |-
+        <gray>Guthaben: <white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>Bank
+      title_yellow: "<yellow>Bank: <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Deine Nachrichten gehen an alle.
+
+        <green>Klick: Gilden-Chat
+      states:
+        "0":
+          lore: |-
+            <gray>Deine Nachrichten gehen nur an deine Gilde.
+
+            <green>Klick: Bündnis-Chat
+          title: "<yellow>Chat: <green>Gilde"
+        "1":
+          lore: |-
+            <gray>Deine Nachrichten gehen an deine Gilde und ihre Verbündeten.
+
+            <green>Klick: öffentlicher Chat
+          title: "<yellow>Chat: <aqua>Bündnis"
+      title: "<yellow>Chat: <white>öffentlich"
+    chest:
+      lore: "<gray>Seiten: <white>{g.chest_pages}"
+      lore_gray: "<gray>Seiten: <white>{info[0].chest_pages}"
+      title: <yellow>Gildentruhe
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Stufe: <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Mitglieder: <white>{g.members}<gray>/{g.max_members} <dark_gray>({g.online} online)
+        <gray>Bank: <white>{g.balance}
+        <gray>Gründer: <white>{g.owner}
+        <gray>Dein Rang: {g.rank}
+        <gray>Gegründet: <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Stufe: <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Mitglieder: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} online)
+        <gray>Bank: <white>{info[0].balance}
+        <gray>Gründer: <white>{info[0].owner}
+        <gray>Dein Rang: {info[0].rank}
+        <gray>Gegründet: <white>{info[0].created}
+    home:
+      lore: "<gray>Klick: dorthin teleportieren"
+      title: <yellow>Zuhause
+    logs:
+      lore: <gray>Die letzten Aktionen der Gilde.
+      title: <yellow>Protokoll
+    member_count:
+      lore: <gray>{info[0].online} online
+      title: "<yellow>Mitglieder: <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>Mitglieder ansehen, befördern,
+        <gray>degradieren oder rauswerfen.
+      title: <yellow>Mitglieder
+    ranks:
+      lore: <gray>Die Ränge und Berechtigungen der Gilde.
+      title: <yellow>Ränge
+    title: Gilde
+  members:
+    list:
+      lore: |-
+        <gray>Rang: {m.rank}
+        {(m.online ? "<green>Online" : "<gray>Offline") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Linksklick <gray>: befördern" : "") + (m.can_demote ? "\n<yellow>Rechtsklick <gray>: degradieren" : "") + (m.can_kick ? "\n<red>Shift + Rechtsklick <gray>: rauswerfen" : "")}
+      lore_gray: |-
+        <gray>Rang: {m.rank}
+        {m.online ? "<green>Online" : "<gray>Offline"}
+
+        {m.can_promote ? "<yellow>Tippen <gray>: befördern" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Rang: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_demote ? "<yellow>Tippen <gray>: degradieren" : ""}
+        "1":
+          lore: |-
+            <gray>Rang: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_kick ? "<red>Tippen <gray>: rauswerfen" : ""}
+    mode:
+      lore: <gray>Tippen, um zu ändern, was ein Tippen auf ein Mitglied macht.
+      states:
+        "0":
+          title: "<yellow>Ein Tippen: <white>degradieren"
+        "1":
+          title: "<yellow>Ein Tippen: <white>rauswerfen"
+      title: "<yellow>Ein Tippen: <white>befördern"
+    next:
+      states:
+        "0":
+          title: <yellow>Nächste Seite
+    previous:
+      states:
+        "0":
+          title: <yellow>Vorherige Seite
+    title: Gildenmitglieder
+  rank_create:
+    buttons:
+      create:
+        label: Hinzufügen
+    inputs:
+      name:
+        label: Name (2 bis 64 Zeichen, MiniMessage erlaubt)
+    title: Einen Rang hinzufügen
+  rank_delete_confirm:
+    confirm:
+      title: <green>Löschen
+    rank:
+      lore: |-
+        <gray>Mitglieder: <white>{r.members}
+        <gray>Nur ein Rang ohne Mitglieder kann gelöscht werden.
+    title: <dark_red>Diesen Rang löschen?
+  rank_permissions:
+    back:
+      title: <red>Zurück
+    delete:
+      lore: <gray>Nur ein Rang ohne Mitglieder kann gelöscht werden.
+      title: <red>Rang löschen
+    move_down:
+      title: <yellow>Rang nach unten
+    move_up:
+      title: <yellow>Rang nach oben
+    permissions:
+      lore: <aqua>[Klick] <white>gewähren
+      lore_aqua: <aqua>[Tippen] <white>gewähren
+      states:
+        "0":
+          lore: <aqua>[Klick] <white>entziehen
+          lore_aqua: <aqua>[Tippen] <white>entziehen
+    rank:
+      lore: "<gray>Mitglieder: <white>{r.members}"
+      lore_gray: "<gray>Mitglieder: <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Rang umbenennen
+    title: <dark_purple>Rangberechtigungen
+  rank_rename:
+    buttons:
+      rename:
+        label: Umbenennen
+    inputs:
+      name:
+        label: Neuer Name (2 bis 64 Zeichen, MiniMessage erlaubt)
+    title: Rang umbenennen
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>Du kannst die Ränge nicht verwalten
+    add_rank:
+      title: <dark_green><bold>Einen Rang hinzufügen
+      title_dark_green: <dark_green><bold>Einen Rang hinzufügen
+    ranks:
+      lore: |-
+        <gray>Mitglieder: <white>{r.members}
+
+        <aqua>[Linksklick] <white>Berechtigungen verwalten
+        <aqua>[Rechtsklick] <white>Rang löschen
+
+        <aqua>[Shift + Linksklick] <white>nach unten
+        <aqua>[Shift + Rechtsklick] <white>nach oben
+      lore_gray: |-
+        <gray>Mitglieder: <white>{r.members}
+
+        <aqua>[Tippen] <white>Berechtigungen, Reihenfolge, löschen
+    title: <dark_purple>Gildenränge

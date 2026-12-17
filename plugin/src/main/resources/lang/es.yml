@@ -201,3 +201,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "ninguno"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Sus miembros salen de tu chat de alianza.
+    confirm:
+      title: <green>Terminar la alianza
+    title: <dark_red>¿Terminar esta alianza?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Ofrecer
+    inputs:
+      guild:
+        label: Nombre del gremio
+    title: Ofrecer una alianza
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Alianza ofrecida, esperando respuesta
+        <gray>Miembros: <white>{a.members} <dark_gray>({a.online} conectados)
+      states:
+        "0":
+          lore: |-
+            <green>Aliado
+            <gray>Miembros: <white>{a.members} <dark_gray>({a.online} conectados)
+            {a.can_manage ? "\n<red>Clic: terminar la alianza" : ""}
+        "1":
+          lore: |-
+            <gold>Ofrece una alianza a tu gremio
+            <gray>Miembros: <white>{a.members} <dark_gray>({a.online} conectados)
+            {a.can_manage ? "\n<green>Clic: aceptar" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Clic: nombrar el gremio"
+          title: <dark_green><bold>Ofrecer una alianza
+      title: <red>No puedes gestionar las alianzas
+    title: <dark_aqua>Alianzas del gremio
+  common:
+    ask_your_guilds_owner: <gray>Pide el permiso al dueño de tu gremio.
+    back: <gray>Volver
+    cancel: Cancelar
+    cancel_red: <red>Cancelar
+    close: <red>Cerrar
+    next: <yellow>Siguiente
+    previous: <yellow>Anterior
+  disband_confirm:
+    confirm:
+      title: <green>Disolver
+    guild:
+      lore: |-
+        <red>Se pierden sus miembros, banco y terrenos.
+        <red>No se puede deshacer.
+    title: <dark_red>¿Disolver tu gremio?
+  kick:
+    body:
+      "0":
+        text: <gray>¿Expulsar a <white>{target}<gray> del gremio?
+    buttons:
+      cancel:
+        label: <gray>Cancelar
+      kick:
+        label: <red>Expulsar
+    title: Expulsar a un miembro
+  main:
+    alliances:
+      lore: |-
+        <gray>Aliados: <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>" + g.alliance_offers + " oferta(s) de alianza por responder" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Aliados: <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " oferta(s) de alianza por responder" : ""}
+      title: <yellow>Alianzas
+    bank:
+      lore: |-
+        <gray>Saldo: <white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>Banco
+      title_yellow: "<yellow>Banco: <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Tus mensajes van a todo el mundo.
+
+        <green>Clic: chat del gremio
+      states:
+        "0":
+          lore: |-
+            <gray>Tus mensajes van solo a tu gremio.
+
+            <green>Clic: chat de alianza
+          title: "<yellow>Chat: <green>gremio"
+        "1":
+          lore: |-
+            <gray>Tus mensajes van a tu gremio y a sus aliados.
+
+            <green>Clic: chat público
+          title: "<yellow>Chat: <aqua>alianza"
+      title: "<yellow>Chat: <white>público"
+    chest:
+      lore: "<gray>Páginas: <white>{g.chest_pages}"
+      lore_gray: "<gray>Páginas: <white>{info[0].chest_pages}"
+      title: <yellow>Cofre del gremio
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Nivel: <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Miembros: <white>{g.members}<gray>/{g.max_members} <dark_gray>({g.online} conectados)
+        <gray>Banco: <white>{g.balance}
+        <gray>Fundador: <white>{g.owner}
+        <gray>Tu rango: {g.rank}
+        <gray>Creado: <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Nivel: <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Miembros: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} conectados)
+        <gray>Banco: <white>{info[0].balance}
+        <gray>Fundador: <white>{info[0].owner}
+        <gray>Tu rango: {info[0].rank}
+        <gray>Creado: <white>{info[0].created}
+    home:
+      lore: "<gray>Clic: teletransportarse allí"
+      title: <yellow>Hogar
+    logs:
+      lore: <gray>Las últimas acciones del gremio.
+      title: <yellow>Registro
+    member_count:
+      lore: <gray>{info[0].online} conectados
+      title: "<yellow>Miembros: <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>Ver a los miembros, ascenderlos,
+        <gray>degradarlos o expulsarlos.
+      title: <yellow>Miembros
+    ranks:
+      lore: <gray>Los rangos y permisos del gremio.
+      title: <yellow>Rangos
+    title: Gremio
+  members:
+    list:
+      lore: |-
+        <gray>Rango: {m.rank}
+        {(m.online ? "<green>Conectado" : "<gray>Desconectado") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Clic izquierdo <gray>: ascender" : "") + (m.can_demote ? "\n<yellow>Clic derecho <gray>: degradar" : "") + (m.can_kick ? "\n<red>Mayús + clic derecho <gray>: expulsar" : "")}
+      lore_gray: |-
+        <gray>Rango: {m.rank}
+        {m.online ? "<green>Conectado" : "<gray>Desconectado"}
+
+        {m.can_promote ? "<yellow>Toca <gray>: ascender" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Rango: {m.rank}
+            {m.online ? "<green>Conectado" : "<gray>Desconectado"}
+
+            {m.can_demote ? "<yellow>Toca <gray>: degradar" : ""}
+        "1":
+          lore: |-
+            <gray>Rango: {m.rank}
+            {m.online ? "<green>Conectado" : "<gray>Desconectado"}
+
+            {m.can_kick ? "<red>Toca <gray>: expulsar" : ""}
+    mode:
+      lore: <gray>Toca para cambiar lo que hace un toque en un miembro.
+      states:
+        "0":
+          title: "<yellow>Un toque: <white>degradar"
+        "1":
+          title: "<yellow>Un toque: <white>expulsar"
+      title: "<yellow>Un toque: <white>ascender"
+    next:
+      states:
+        "0":
+          title: <yellow>Página siguiente
+    previous:
+      states:
+        "0":
+          title: <yellow>Página anterior
+    title: Miembros del gremio
+  rank_create:
+    buttons:
+      create:
+        label: Añadir
+    inputs:
+      name:
+        label: Nombre (de 2 a 64 caracteres, MiniMessage permitido)
+    title: Añadir un rango
+  rank_delete_confirm:
+    confirm:
+      title: <green>Eliminar
+    rank:
+      lore: |-
+        <gray>Miembros: <white>{r.members}
+        <gray>Solo se puede eliminar un rango sin miembros.
+    title: <dark_red>¿Eliminar este rango?
+  rank_permissions:
+    back:
+      title: <red>Volver
+    delete:
+      lore: <gray>Solo se puede eliminar un rango sin miembros.
+      title: <red>Eliminar el rango
+    move_down:
+      title: <yellow>Bajar el rango
+    move_up:
+      title: <yellow>Subir el rango
+    permissions:
+      lore: <aqua>[Clic] <white>conceder
+      lore_aqua: <aqua>[Toque] <white>conceder
+      states:
+        "0":
+          lore: <aqua>[Clic] <white>retirar
+          lore_aqua: <aqua>[Toque] <white>retirar
+    rank:
+      lore: "<gray>Miembros: <white>{r.members}"
+      lore_gray: "<gray>Miembros: <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Renombrar el rango
+    title: <dark_purple>Permisos del rango
+  rank_rename:
+    buttons:
+      rename:
+        label: Renombrar
+    inputs:
+      name:
+        label: Nuevo nombre (de 2 a 64 caracteres, MiniMessage permitido)
+    title: Renombrar el rango
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>No puedes gestionar los rangos
+    add_rank:
+      title: <dark_green><bold>Añadir un rango
+      title_dark_green: <dark_green><bold>Añadir un rango
+    ranks:
+      lore: |-
+        <gray>Miembros: <white>{r.members}
+
+        <aqua>[Clic izquierdo] <white>gestionar los permisos
+        <aqua>[Clic derecho] <white>eliminar el rango
+
+        <aqua>[Mayús + clic izquierdo] <white>bajar
+        <aqua>[Mayús + clic derecho] <white>subir
+      lore_gray: |-
+        <gray>Miembros: <white>{r.members}
+
+        <aqua>[Toque] <white>permisos, orden, eliminar
+    title: <dark_purple>Rangos del gremio

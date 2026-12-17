@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: "<dark_red>Disband your guild?"
-      fr: "<dark_red>Dissoudre votre guilde ?"
-      es: "<dark_red>¿Disolver tu gremio?"
-      pt: "<dark_red>Dissolver sua guilda?"
-      de: "<dark_red>Deine Gilde auflösen?"
-      ru: "<dark_red>Распустить гильдию?"
-      pl: "<dark_red>Rozwiązać twoją gildię?"
+    value: "{i18n:guilds.disband_confirm.title}"
 size: 27
 inputs:
   - name: viewer
@@ -24,29 +17,11 @@ elements:
     iterates: { source: viewer, alias: v }
     material: TNT
     title: "<gold>{v.guild_name}"
-    lore:
-      en:
-        - "<red>Its members, bank and lands are lost."
-        - "<red>This cannot be undone."
-      fr:
-        - "<red>Ses membres, sa banque et ses territoires sont perdus."
-        - "<red>C'est définitif."
-      es: ["<red>Se pierden sus miembros, banco y terrenos.", "<red>No se puede deshacer."]
-      pt: ["<red>Seus membros, banco e terrenos serão perdidos.", "<red>Isso não pode ser desfeito."]
-      de: ["<red>Ihre Mitglieder, Bank und Grundstücke gehen verloren.", "<red>Das kann nicht rückgängig gemacht werden."]
-      ru: ["<red>Её участники, банк и участки будут потеряны.", "<red>Это нельзя отменить."]
-      pl: ["<red>Jej członkowie, bank i działki przepadną.", "<red>Tego nie można cofnąć."]
+    lore: "{i18n:guilds.disband_confirm.guild.lore}"
   - id: confirm
     positions: "11"
     material: LIME_CONCRETE
-    title:
-      en: "<green>Disband"
-      fr: "<green>Dissoudre"
-      es: "<green>Disolver"
-      pt: "<green>Dissolver"
-      de: "<green>Auflösen"
-      ru: "<green>Распустить"
-      pl: "<green>Rozwiąż"
+    title: "{i18n:guilds.disband_confirm.confirm.title}"
     click:
       left:
         - module_command: { command: "guilds:guild.disband.confirm" }
@@ -54,14 +29,7 @@ elements:
   - id: cancel
     positions: "15"
     material: RED_CONCRETE
-    title:
-      en: "<red>Cancel"
-      fr: "<red>Annuler"
-      es: "<red>Cancelar"
-      pt: "<red>Cancelar"
-      de: "<red>Abbrechen"
-      ru: "<red>Отмена"
-      pl: "<red>Anuluj"
+    title: "{i18n:guilds.common.cancel_red}"
     click:
       left:
         - close_menu

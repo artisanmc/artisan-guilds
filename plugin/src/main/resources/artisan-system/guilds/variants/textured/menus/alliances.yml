@@ -28,20 +28,7 @@ elements:
           - expression: 'a.state == "ally"'
         image: { asset: guilds_alliance, fit: native }
         title: "<white>{a.name}"
-        lore:
-          en:
-            - "<green>Allied"
-            - "<gray>Members: <white>{a.members} <dark_gray>({a.online} online)"
-            - '{a.can_manage ? "\n<red>Click: end the alliance" : ""}'
-          fr:
-            - "<green>Alliée"
-            - "<gray>Membres : <white>{a.members} <dark_gray>({a.online} en ligne)"
-            - '{a.can_manage ? "\n<red>Clic : rompre l''alliance" : ""}'
-          es: ["<green>Aliado", "<gray>Miembros: <white>{a.members} <dark_gray>({a.online} conectados)", "{a.can_manage ? \"\\n<red>Clic: terminar la alianza\" : \"\"}"]
-          pt: ["<green>Aliada", "<gray>Membros: <white>{a.members} <dark_gray>({a.online} online)", "{a.can_manage ? \"\\n<red>Clique: encerrar a aliança\" : \"\"}"]
-          de: ["<green>Verbündet", "<gray>Mitglieder: <white>{a.members} <dark_gray>({a.online} online)", "{a.can_manage ? \"\\n<red>Klick: Bündnis beenden\" : \"\"}"]
-          ru: ["<green>Союзник", "<gray>Участники: <white>{a.members} <dark_gray>(в сети: {a.online})", "{a.can_manage ? \"\\n<red>Клик: разорвать союз\" : \"\"}"]
-          pl: ["<green>Sojusznik", "<gray>Członkowie: <white>{a.members} <dark_gray>(online: {a.online})", "{a.can_manage ? \"\\n<red>Klik: zakończ sojusz\" : \"\"}"]
+        lore: "{i18n:guilds.alliances.alliances.states.0.lore}"
         click:
           left:
             - if:
@@ -52,20 +39,7 @@ elements:
           - expression: 'a.state == "offer"'
         image: { asset: guilds_alliance_offer, fit: native }
         title: "<white>{a.name}"
-        lore:
-          en:
-            - "<gold>Offers your guild an alliance"
-            - "<gray>Members: <white>{a.members} <dark_gray>({a.online} online)"
-            - '{a.can_manage ? "\n<green>Click: accept" : ""}'
-          fr:
-            - "<gold>Propose une alliance à ta guilde"
-            - "<gray>Membres : <white>{a.members} <dark_gray>({a.online} en ligne)"
-            - '{a.can_manage ? "\n<green>Clic : accepter" : ""}'
-          es: ["<gold>Ofrece una alianza a tu gremio", "<gray>Miembros: <white>{a.members} <dark_gray>({a.online} conectados)", "{a.can_manage ? \"\\n<green>Clic: aceptar\" : \"\"}"]
-          pt: ["<gold>Propõe uma aliança à sua guilda", "<gray>Membros: <white>{a.members} <dark_gray>({a.online} online)", "{a.can_manage ? \"\\n<green>Clique: aceitar\" : \"\"}"]
-          de: ["<gold>Bietet deiner Gilde ein Bündnis an", "<gray>Mitglieder: <white>{a.members} <dark_gray>({a.online} online)", "{a.can_manage ? \"\\n<green>Klick: annehmen\" : \"\"}"]
-          ru: ["<gold>Предлагает вашей гильдии союз", "<gray>Участники: <white>{a.members} <dark_gray>(в сети: {a.online})", "{a.can_manage ? \"\\n<green>Клик: принять\" : \"\"}"]
-          pl: ["<gold>Proponuje twojej gildii sojusz", "<gray>Członkowie: <white>{a.members} <dark_gray>(online: {a.online})", "{a.can_manage ? \"\\n<green>Klik: zaakceptuj\" : \"\"}"]
+        lore: "{i18n:guilds.alliances.alliances.states.1.lore}"
         click:
           left:
             - if:
@@ -76,18 +50,7 @@ elements:
     # Without a state, an offer sent: no click.
     image: { asset: guilds_alliance_sent, fit: native }
     title: "<white>{a.name}"
-    lore:
-      en:
-        - "<gray>Alliance offered, waiting for an answer"
-        - "<gray>Members: <white>{a.members} <dark_gray>({a.online} online)"
-      fr:
-        - "<gray>Alliance proposée, en attente de réponse"
-        - "<gray>Membres : <white>{a.members} <dark_gray>({a.online} en ligne)"
-      es: ["<gray>Alianza ofrecida, esperando respuesta", "<gray>Miembros: <white>{a.members} <dark_gray>({a.online} conectados)"]
-      pt: ["<gray>Aliança proposta, aguardando resposta", "<gray>Membros: <white>{a.members} <dark_gray>({a.online} online)"]
-      de: ["<gray>Bündnis angeboten, wartet auf Antwort", "<gray>Mitglieder: <white>{a.members} <dark_gray>({a.online} online)"]
-      ru: ["<gray>Союз предложен, ждём ответа", "<gray>Участники: <white>{a.members} <dark_gray>(в сети: {a.online})"]
-      pl: ["<gray>Sojusz zaproponowany, czeka na odpowiedź", "<gray>Członkowie: <white>{a.members} <dark_gray>(online: {a.online})"]
+    lore: "{i18n:guilds.alliances.alliances.lore}"
   - id: previous
     positions: "18,27"
     states:
@@ -96,14 +59,7 @@ elements:
         image: { asset: artisan:arrows/arrow.prev.off.1x2, fit: native }
         title: " "
     image: { asset: artisan:arrows/arrow.prev.1x2, fit: native }
-    title:
-      en: "<yellow>Previous"
-      fr: "<yellow>Précédent"
-      es: "<yellow>Anterior"
-      pt: "<yellow>Anterior"
-      de: "<yellow>Zurück"
-      ru: "<yellow>Назад"
-      pl: "<yellow>Poprzednia"
+    title: "{i18n:guilds.common.previous}"
     click:
       left:
         - pagination_prev: alliances
@@ -115,28 +71,14 @@ elements:
         image: { asset: artisan:arrows/arrow.next.off.1x2, fit: native }
         title: " "
     image: { asset: artisan:arrows/arrow.next.1x2, fit: native }
-    title:
-      en: "<yellow>Next"
-      fr: "<yellow>Suivant"
-      es: "<yellow>Siguiente"
-      pt: "<yellow>Próximo"
-      de: "<yellow>Weiter"
-      ru: "<yellow>Далее"
-      pl: "<yellow>Następna"
+    title: "{i18n:guilds.common.next}"
     click:
       left:
         - pagination_next: alliances
   - id: back
     positions: "45"
     image: { asset: artisan:controls/back.1x1, fit: native }
-    title:
-      en: "<gray>Back"
-      fr: "<gray>Retour"
-      es: "<gray>Volver"
-      pt: "<gray>Voltar"
-      de: "<gray>Zurück"
-      ru: "<gray>Назад"
-      pl: "<gray>Wróć"
+    title: "{i18n:guilds.common.back}"
     click:
       left:
         - open_previous_menu
@@ -147,57 +89,18 @@ elements:
       - if:
           - expression: 'viewer[0].can_manage_alliances == "true"'
         component: { name: buttons/button, text: { en: Offer, fr: Proposer, es: "Ofrecer", pt: "Propor", de: "Anbieten", ru: "Предложить", pl: "Zaproponuj" } }
-        title:
-          en: "<dark_green><bold>Offer an alliance"
-          fr: "<dark_green><bold>Proposer une alliance"
-          es: "<dark_green><bold>Ofrecer una alianza"
-          pt: "<dark_green><bold>Propor uma aliança"
-          de: "<dark_green><bold>Ein Bündnis anbieten"
-          ru: "<dark_green><bold>Предложить союз"
-          pl: "<dark_green><bold>Zaproponuj sojusz"
-        lore:
-          en:
-            - "<gray>Click: name the guild"
-          fr:
-            - "<gray>Clic : indiquer la guilde"
-          es: ["<gray>Clic: nombrar el gremio"]
-          pt: ["<gray>Clique: informar a guilda"]
-          de: ["<gray>Klick: Gilde angeben"]
-          ru: ["<gray>Клик: указать гильдию"]
-          pl: ["<gray>Klik: podaj gildię"]
+        title: "{i18n:guilds.alliances.offer.states.0.title}"
+        lore: "{i18n:guilds.alliances.offer.states.0.lore}"
         click:
           left:
             - open_dialog: alliance_offer
     component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Offer, fr: Proposer, es: "Ofrecer", pt: "Propor", de: "Anbieten", ru: "Предложить", pl: "Zaproponuj" } }
-    title:
-      en: "<red>You cannot manage the alliances"
-      fr: "<red>Vous ne pouvez pas gérer les alliances"
-      es: "<red>No puedes gestionar las alianzas"
-      pt: "<red>Você não pode gerenciar as alianças"
-      de: "<red>Du kannst die Bündnisse nicht verwalten"
-      ru: "<red>Вы не можете управлять союзами"
-      pl: "<red>Nie możesz zarządzać sojuszami"
-    lore:
-      en:
-        - "<gray>Ask your guild's owner for the permission."
-      fr:
-        - "<gray>Demandez la permission au chef de votre guilde."
-      es: ["<gray>Pide el permiso al dueño de tu gremio."]
-      pt: ["<gray>Peça a permissão ao dono da sua guilda."]
-      de: ["<gray>Bitte den Besitzer deiner Gilde um die Berechtigung."]
-      ru: ["<gray>Попросите право у владельца гильдии."]
-      pl: ["<gray>Poproś właściciela gildii o uprawnienie."]
+    title: "{i18n:guilds.alliances.offer.title}"
+    lore: "{i18n:guilds.common.ask_your_guilds_owner}"
   - id: close
     positions: "53"
     image: { asset: artisan:controls/close.1x1, fit: native }
-    title:
-      en: "<red>Close"
-      fr: "<red>Fermer"
-      es: "<red>Cerrar"
-      pt: "<red>Fechar"
-      de: "<red>Schließen"
-      ru: "<red>Закрыть"
-      pl: "<red>Zamknij"
+    title: "{i18n:guilds.common.close}"
     click:
       left:
         - close_menu
