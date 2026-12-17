@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: "<dark_purple>Guild ranks"
-      fr: "<dark_purple>Grades de guilde"
-      es: "<dark_purple>Rangos del gremio"
-      pt: "<dark_purple>Cargos da guilda"
-      de: "<dark_purple>Gildenränge"
-      ru: "<dark_purple>Ранги гильдии"
-      pl: "<dark_purple>Rangi gildii"
+    value: "{i18n:guilds.ranks.title}"
 size: 54
 inputs:
   - name: viewer
@@ -28,28 +21,7 @@ elements:
     iterates: { source: ranks, alias: r }
     material: PAINTING
     title: "{r.name}"
-    lore:
-      en:
-        - "<gray>Members: <white>{r.members}"
-        - ""
-        - "<aqua>[Left click] <white>manage the permissions"
-        - "<aqua>[Right click] <white>delete the rank"
-        - ""
-        - "<aqua>[Shift + left click] <white>move down"
-        - "<aqua>[Shift + right click] <white>move up"
-      fr:
-        - "<gray>Membres : <white>{r.members}"
-        - ""
-        - "<aqua>[Clic gauche] <white>gérer les permissions"
-        - "<aqua>[Clic droit] <white>supprimer le grade"
-        - ""
-        - "<aqua>[Shift + clic gauche] <white>déplacer vers le bas"
-        - "<aqua>[Shift + clic droit] <white>déplacer vers le haut"
-      es: ["<gray>Miembros: <white>{r.members}", "", "<aqua>[Clic izquierdo] <white>gestionar los permisos", "<aqua>[Clic derecho] <white>eliminar el rango", "", "<aqua>[Mayús + clic izquierdo] <white>bajar", "<aqua>[Mayús + clic derecho] <white>subir"]
-      pt: ["<gray>Membros: <white>{r.members}", "", "<aqua>[Clique esquerdo] <white>gerenciar as permissões", "<aqua>[Clique direito] <white>excluir o cargo", "", "<aqua>[Shift + clique esquerdo] <white>descer", "<aqua>[Shift + clique direito] <white>subir"]
-      de: ["<gray>Mitglieder: <white>{r.members}", "", "<aqua>[Linksklick] <white>Berechtigungen verwalten", "<aqua>[Rechtsklick] <white>Rang löschen", "", "<aqua>[Shift + Linksklick] <white>nach unten", "<aqua>[Shift + Rechtsklick] <white>nach oben"]
-      ru: ["<gray>Участники: <white>{r.members}", "", "<aqua>[ЛКМ] <white>управлять правами", "<aqua>[ПКМ] <white>удалить ранг", "", "<aqua>[Shift + ЛКМ] <white>опустить", "<aqua>[Shift + ПКМ] <white>поднять"]
-      pl: ["<gray>Członkowie: <white>{r.members}", "", "<aqua>[LPM] <white>zarządzaj uprawnieniami", "<aqua>[PPM] <white>usuń rangę", "", "<aqua>[Shift + LPM] <white>w dół", "<aqua>[Shift + PPM] <white>w górę"]
+    lore: "{i18n:guilds.ranks.ranks.lore}"
     click:
       left:
         - open_menu: { menu_id: rank_permissions, context: { rank: "{r.id}" } }
@@ -64,14 +36,7 @@ elements:
   - id: previous
     positions: "48"
     material: ARROW
-    title:
-      en: "<yellow>Previous"
-      fr: "<yellow>Précédent"
-      es: "<yellow>Anterior"
-      pt: "<yellow>Anterior"
-      de: "<yellow>Zurück"
-      ru: "<yellow>Назад"
-      pl: "<yellow>Poprzednia"
+    title: "{i18n:guilds.common.previous}"
     click:
       left:
         - pagination_prev: ranks
@@ -83,14 +48,7 @@ elements:
   - id: next
     positions: "50"
     material: ARROW
-    title:
-      en: "<yellow>Next"
-      fr: "<yellow>Suivant"
-      es: "<yellow>Siguiente"
-      pt: "<yellow>Próximo"
-      de: "<yellow>Weiter"
-      ru: "<yellow>Далее"
-      pl: "<yellow>Następna"
+    title: "{i18n:guilds.common.next}"
     click:
       left:
         - pagination_next: ranks
@@ -102,14 +60,7 @@ elements:
   - id: back
     positions: "45"
     material: ARROW
-    title:
-      en: "<gray>Back"
-      fr: "<gray>Retour"
-      es: "<gray>Volver"
-      pt: "<gray>Voltar"
-      de: "<gray>Zurück"
-      ru: "<gray>Назад"
-      pl: "<gray>Wróć"
+    title: "{i18n:guilds.common.back}"
     click:
       left:
         - open_previous_menu
@@ -122,36 +73,13 @@ elements:
       - if:
           - expression: 'v.can_manage_ranks == "false"'
         material: BARRIER
-        title:
-          en: "<red>You cannot manage the ranks"
-          fr: "<red>Vous ne pouvez pas gérer les grades"
-          es: "<red>No puedes gestionar los rangos"
-          pt: "<red>Você não pode gerenciar os cargos"
-          de: "<red>Du kannst die Ränge nicht verwalten"
-          ru: "<red>Вы не можете управлять рангами"
-          pl: "<red>Nie możesz zarządzać rangami"
-        lore:
-          en:
-            - "<gray>Ask your guild's owner for the permission."
-          fr:
-            - "<gray>Demandez la permission au chef de votre guilde."
-          es: ["<gray>Pide el permiso al dueño de tu gremio."]
-          pt: ["<gray>Peça a permissão ao dono da sua guilda."]
-          de: ["<gray>Bitte den Besitzer deiner Gilde um die Berechtigung."]
-          ru: ["<gray>Попросите право у владельца гильдии."]
-          pl: ["<gray>Poproś właściciela gildii o uprawnienie."]
+        title: "{i18n:guilds.ranks.access.states.0.title}"
+        lore: "{i18n:guilds.common.ask_your_guilds_owner}"
   - id: add_rank
     positions: "53"
     iterates: { source: viewer, alias: v }
     material: EMERALD
-    title:
-      en: "<dark_green><bold>Add a rank"
-      fr: "<dark_green><bold>Ajouter un rang"
-      es: "<dark_green><bold>Añadir un rango"
-      pt: "<dark_green><bold>Adicionar um cargo"
-      de: "<dark_green><bold>Einen Rang hinzufügen"
-      ru: "<dark_green><bold>Добавить ранг"
-      pl: "<dark_green><bold>Dodaj rangę"
+    title: "{i18n:guilds.ranks.add_rank.title}"
     click:
       left:
         - open_dialog: rank_create

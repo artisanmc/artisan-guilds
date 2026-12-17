@@ -201,3 +201,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "nenhuma"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Os membros dela saem do seu chat de aliança.
+    confirm:
+      title: <green>Encerrar a aliança
+    title: <dark_red>Encerrar esta aliança?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Propor
+    inputs:
+      guild:
+        label: Nome da guilda
+    title: Propor uma aliança
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Aliança proposta, aguardando resposta
+        <gray>Membros: <white>{a.members} <dark_gray>({a.online} online)
+      states:
+        "0":
+          lore: |-
+            <green>Aliada
+            <gray>Membros: <white>{a.members} <dark_gray>({a.online} online)
+            {a.can_manage ? "\n<red>Clique: encerrar a aliança" : ""}
+        "1":
+          lore: |-
+            <gold>Propõe uma aliança à sua guilda
+            <gray>Membros: <white>{a.members} <dark_gray>({a.online} online)
+            {a.can_manage ? "\n<green>Clique: aceitar" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Clique: informar a guilda"
+          title: <dark_green><bold>Propor uma aliança
+      title: <red>Você não pode gerenciar as alianças
+    title: <dark_aqua>Alianças da guilda
+  common:
+    ask_your_guilds_owner: <gray>Peça a permissão ao dono da sua guilda.
+    back: <gray>Voltar
+    cancel: Cancelar
+    cancel_red: <red>Cancelar
+    close: <red>Fechar
+    next: <yellow>Próximo
+    previous: <yellow>Anterior
+  disband_confirm:
+    confirm:
+      title: <green>Dissolver
+    guild:
+      lore: |-
+        <red>Seus membros, banco e terrenos serão perdidos.
+        <red>Isso não pode ser desfeito.
+    title: <dark_red>Dissolver sua guilda?
+  kick:
+    body:
+      "0":
+        text: <gray>Expulsar <white>{target}<gray> da guilda?
+    buttons:
+      cancel:
+        label: <gray>Cancelar
+      kick:
+        label: <red>Expulsar
+    title: Expulsar um membro
+  main:
+    alliances:
+      lore: |-
+        <gray>Aliados: <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>" + g.alliance_offers + " proposta(s) de aliança a responder" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Aliados: <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " proposta(s) de aliança a responder" : ""}
+      title: <yellow>Alianças
+    bank:
+      lore: |-
+        <gray>Saldo: <white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>Banco
+      title_yellow: "<yellow>Banco: <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Suas mensagens vão para todo mundo.
+
+        <green>Clique: chat da guilda
+      states:
+        "0":
+          lore: |-
+            <gray>Suas mensagens vão só para sua guilda.
+
+            <green>Clique: chat da aliança
+          title: "<yellow>Chat: <green>guilda"
+        "1":
+          lore: |-
+            <gray>Suas mensagens vão para sua guilda e os aliados dela.
+
+            <green>Clique: chat público
+          title: "<yellow>Chat: <aqua>aliança"
+      title: "<yellow>Chat: <white>público"
+    chest:
+      lore: "<gray>Páginas: <white>{g.chest_pages}"
+      lore_gray: "<gray>Páginas: <white>{info[0].chest_pages}"
+      title: <yellow>Baú da guilda
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Nível: <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Membros: <white>{g.members}<gray>/{g.max_members} <dark_gray>({g.online} online)
+        <gray>Banco: <white>{g.balance}
+        <gray>Fundador: <white>{g.owner}
+        <gray>Seu cargo: {g.rank}
+        <gray>Criada em: <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Nível: <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Membros: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} online)
+        <gray>Banco: <white>{info[0].balance}
+        <gray>Fundador: <white>{info[0].owner}
+        <gray>Seu cargo: {info[0].rank}
+        <gray>Criada em: <white>{info[0].created}
+    home:
+      lore: "<gray>Clique: teleportar para lá"
+      title: <yellow>Base
+    logs:
+      lore: <gray>As últimas ações da guilda.
+      title: <yellow>Registro
+    member_count:
+      lore: <gray>{info[0].online} online
+      title: "<yellow>Membros: <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>Ver os membros, promover,
+        <gray>rebaixar ou expulsar.
+      title: <yellow>Membros
+    ranks:
+      lore: <gray>Os cargos e permissões da guilda.
+      title: <yellow>Cargos
+    title: Guilda
+  members:
+    list:
+      lore: |-
+        <gray>Cargo: {m.rank}
+        {(m.online ? "<green>Online" : "<gray>Offline") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Clique esquerdo <gray>: promover" : "") + (m.can_demote ? "\n<yellow>Clique direito <gray>: rebaixar" : "") + (m.can_kick ? "\n<red>Shift + clique direito <gray>: expulsar" : "")}
+      lore_gray: |-
+        <gray>Cargo: {m.rank}
+        {m.online ? "<green>Online" : "<gray>Offline"}
+
+        {m.can_promote ? "<yellow>Toque <gray>: promover" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Cargo: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_demote ? "<yellow>Toque <gray>: rebaixar" : ""}
+        "1":
+          lore: |-
+            <gray>Cargo: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_kick ? "<red>Toque <gray>: expulsar" : ""}
+    mode:
+      lore: <gray>Toque para mudar o que um toque em um membro faz.
+      states:
+        "0":
+          title: "<yellow>Um toque: <white>rebaixar"
+        "1":
+          title: "<yellow>Um toque: <white>expulsar"
+      title: "<yellow>Um toque: <white>promover"
+    next:
+      states:
+        "0":
+          title: <yellow>Próxima página
+    previous:
+      states:
+        "0":
+          title: <yellow>Página anterior
+    title: Membros da guilda
+  rank_create:
+    buttons:
+      create:
+        label: Adicionar
+    inputs:
+      name:
+        label: Nome (de 2 a 64 caracteres, MiniMessage permitido)
+    title: Adicionar um cargo
+  rank_delete_confirm:
+    confirm:
+      title: <green>Excluir
+    rank:
+      lore: |-
+        <gray>Membros: <white>{r.members}
+        <gray>Só um cargo sem membros pode ser excluído.
+    title: <dark_red>Excluir este cargo?
+  rank_permissions:
+    back:
+      title: <red>Voltar
+    delete:
+      lore: <gray>Só um cargo sem membros pode ser excluído.
+      title: <red>Excluir o cargo
+    move_down:
+      title: <yellow>Descer o cargo
+    move_up:
+      title: <yellow>Subir o cargo
+    permissions:
+      lore: <aqua>[Clique] <white>conceder
+      lore_aqua: <aqua>[Toque] <white>conceder
+      states:
+        "0":
+          lore: <aqua>[Clique] <white>revogar
+          lore_aqua: <aqua>[Toque] <white>revogar
+    rank:
+      lore: "<gray>Membros: <white>{r.members}"
+      lore_gray: "<gray>Membros: <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Renomear o cargo
+    title: <dark_purple>Permissões do cargo
+  rank_rename:
+    buttons:
+      rename:
+        label: Renomear
+    inputs:
+      name:
+        label: Novo nome (de 2 a 64 caracteres, MiniMessage permitido)
+    title: Renomear o cargo
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>Você não pode gerenciar os cargos
+    add_rank:
+      title: <dark_green><bold>Adicionar um cargo
+      title_dark_green: <dark_green><bold>Adicionar um cargo
+    ranks:
+      lore: |-
+        <gray>Membros: <white>{r.members}
+
+        <aqua>[Clique esquerdo] <white>gerenciar as permissões
+        <aqua>[Clique direito] <white>excluir o cargo
+
+        <aqua>[Shift + clique esquerdo] <white>descer
+        <aqua>[Shift + clique direito] <white>subir
+      lore_gray: |-
+        <gray>Membros: <white>{r.members}
+
+        <aqua>[Toque] <white>permissões, ordem, excluir
+    title: <dark_purple>Cargos da guilda

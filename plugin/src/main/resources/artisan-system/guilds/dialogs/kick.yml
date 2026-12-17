@@ -1,43 +1,15 @@
 schema: dialog/v1
-title:
-  en: "Kick a member"
-  fr: "Exclure un membre"
-  es: "Expulsar a un miembro"
-  pt: "Expulsar um membro"
-  de: "Ein Mitglied rauswerfen"
-  ru: "Исключить участника"
-  pl: "Wyrzuć członka"
+title: "{i18n:guilds.kick.title}"
 body:
   - type: text
-    text:
-      en: "<gray>Kick <white>{target}<gray> from the guild?"
-      fr: "<gray>Exclure <white>{target}<gray> de la guilde ?"
-      es: "<gray>¿Expulsar a <white>{target}<gray> del gremio?"
-      pt: "<gray>Expulsar <white>{target}<gray> da guilda?"
-      de: "<gray><white>{target}<gray> aus der Gilde werfen?"
-      ru: "<gray>Исключить <white>{target}<gray> из гильдии?"
-      pl: "<gray>Wyrzucić <white>{target}<gray> z gildii?"
+    text: "{i18n:guilds.kick.body.0.text}"
 buttons:
   - id: kick
-    label:
-      en: "<red>Kick"
-      fr: "<red>Exclure"
-      es: "<red>Expulsar"
-      pt: "<red>Expulsar"
-      de: "<red>Rauswerfen"
-      ru: "<red>Исключить"
-      pl: "<red>Wyrzuć"
+    label: "{i18n:guilds.kick.buttons.kick.label}"
     actions:
       - module_command: { command: "guilds:guild.kick", args: { member: "{target}" } }
       - open_previous_menu
   - id: cancel
-    label:
-      en: "<gray>Cancel"
-      fr: "<gray>Annuler"
-      es: "<gray>Cancelar"
-      pt: "<gray>Cancelar"
-      de: "<gray>Abbrechen"
-      ru: "<gray>Отмена"
-      pl: "<gray>Anuluj"
+    label: "{i18n:guilds.kick.buttons.cancel.label}"
     actions:
       - open_previous_menu

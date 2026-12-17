@@ -201,3 +201,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "brak"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Jego członkowie opuszczą twój czat sojuszu.
+    confirm:
+      title: <green>Zakończ sojusz
+    title: <dark_red>Zakończyć ten sojusz?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Zaproponuj
+    inputs:
+      guild:
+        label: Nazwa gildii
+    title: Zaproponuj sojusz
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Sojusz zaproponowany, czeka na odpowiedź
+        <gray>Członkowie: <white>{a.members} <dark_gray>(online: {a.online})
+      states:
+        "0":
+          lore: |-
+            <green>Sojusznik
+            <gray>Członkowie: <white>{a.members} <dark_gray>(online: {a.online})
+            {a.can_manage ? "\n<red>Klik: zakończ sojusz" : ""}
+        "1":
+          lore: |-
+            <gold>Proponuje twojej gildii sojusz
+            <gray>Członkowie: <white>{a.members} <dark_gray>(online: {a.online})
+            {a.can_manage ? "\n<green>Klik: zaakceptuj" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Klik: podaj gildię"
+          title: <dark_green><bold>Zaproponuj sojusz
+      title: <red>Nie możesz zarządzać sojuszami
+    title: <dark_aqua>Sojusze gildii
+  common:
+    ask_your_guilds_owner: <gray>Poproś właściciela gildii o uprawnienie.
+    back: <gray>Wróć
+    cancel: Anuluj
+    cancel_red: <red>Anuluj
+    close: <red>Zamknij
+    next: <yellow>Następna
+    previous: <yellow>Poprzednia
+  disband_confirm:
+    confirm:
+      title: <green>Rozwiąż
+    guild:
+      lore: |-
+        <red>Jej członkowie, bank i działki przepadną.
+        <red>Tego nie można cofnąć.
+    title: <dark_red>Rozwiązać twoją gildię?
+  kick:
+    body:
+      "0":
+        text: <gray>Wyrzucić <white>{target}<gray> z gildii?
+    buttons:
+      cancel:
+        label: <gray>Anuluj
+      kick:
+        label: <red>Wyrzuć
+    title: Wyrzuć członka
+  main:
+    alliances:
+      lore: |-
+        <gray>Sojusznicy: <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>Propozycje sojuszu do odpowiedzi: " + g.alliance_offers : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Sojusznicy: <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>Propozycje sojuszu do odpowiedzi: " + info[0].alliance_offers : ""}
+      title: <yellow>Sojusze
+    bank:
+      lore: |-
+        <gray>Saldo: <white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>Bank
+      title_yellow: "<yellow>Bank: <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Twoje wiadomości trafiają do wszystkich.
+
+        <green>Klik: czat gildii
+      states:
+        "0":
+          lore: |-
+            <gray>Twoje wiadomości trafiają tylko do twojej gildii.
+
+            <green>Klik: czat sojuszu
+          title: "<yellow>Czat: <green>gildia"
+        "1":
+          lore: |-
+            <gray>Twoje wiadomości trafiają do twojej gildii i jej sojuszników.
+
+            <green>Klik: czat publiczny
+          title: "<yellow>Czat: <aqua>sojusz"
+      title: "<yellow>Czat: <white>publiczny"
+    chest:
+      lore: "<gray>Strony: <white>{g.chest_pages}"
+      lore_gray: "<gray>Strony: <white>{info[0].chest_pages}"
+      title: <yellow>Skrzynia gildii
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Poziom: <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Członkowie: <white>{g.members}<gray>/{g.max_members} <dark_gray>(online: {g.online})
+        <gray>Bank: <white>{g.balance}
+        <gray>Założyciel: <white>{g.owner}
+        <gray>Twoja ranga: {g.rank}
+        <gray>Utworzona: <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Poziom: <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Członkowie: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>(online: {info[0].online})
+        <gray>Bank: <white>{info[0].balance}
+        <gray>Założyciel: <white>{info[0].owner}
+        <gray>Twoja ranga: {info[0].rank}
+        <gray>Utworzona: <white>{info[0].created}
+    home:
+      lore: "<gray>Klik: teleportuj tam"
+      title: <yellow>Dom
+    logs:
+      lore: <gray>Ostatnie działania gildii.
+      title: <yellow>Dziennik
+    member_count:
+      lore: "<gray>Online: {info[0].online}"
+      title: "<yellow>Członkowie: <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>Zobacz członków, awansuj,
+        <gray>degraduj lub wyrzucaj ich.
+      title: <yellow>Członkowie
+    ranks:
+      lore: <gray>Rangi i uprawnienia gildii.
+      title: <yellow>Rangi
+    title: Gildia
+  members:
+    list:
+      lore: |-
+        <gray>Ranga: {m.rank}
+        {(m.online ? "<green>Online" : "<gray>Offline") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>LPM <gray>: awansuj" : "") + (m.can_demote ? "\n<yellow>PPM <gray>: degraduj" : "") + (m.can_kick ? "\n<red>Shift + PPM <gray>: wyrzuć" : "")}
+      lore_gray: |-
+        <gray>Ranga: {m.rank}
+        {m.online ? "<green>Online" : "<gray>Offline"}
+
+        {m.can_promote ? "<yellow>Dotknij <gray>: awansuj" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Ranga: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_demote ? "<yellow>Dotknij <gray>: degraduj" : ""}
+        "1":
+          lore: |-
+            <gray>Ranga: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_kick ? "<red>Dotknij <gray>: wyrzuć" : ""}
+    mode:
+      lore: <gray>Dotknij, aby zmienić działanie dotknięcia członka.
+      states:
+        "0":
+          title: "<yellow>Dotknięcie: <white>degraduj"
+        "1":
+          title: "<yellow>Dotknięcie: <white>wyrzuć"
+      title: "<yellow>Dotknięcie: <white>awansuj"
+    next:
+      states:
+        "0":
+          title: <yellow>Następna strona
+    previous:
+      states:
+        "0":
+          title: <yellow>Poprzednia strona
+    title: Członkowie gildii
+  rank_create:
+    buttons:
+      create:
+        label: Dodaj
+    inputs:
+      name:
+        label: Nazwa (od 2 do 64 znaków, MiniMessage dozwolony)
+    title: Dodaj rangę
+  rank_delete_confirm:
+    confirm:
+      title: <green>Usuń
+    rank:
+      lore: |-
+        <gray>Członkowie: <white>{r.members}
+        <gray>Usunąć można tylko rangę bez członków.
+    title: <dark_red>Usunąć tę rangę?
+  rank_permissions:
+    back:
+      title: <red>Wróć
+    delete:
+      lore: <gray>Usunąć można tylko rangę bez członków.
+      title: <red>Usuń rangę
+    move_down:
+      title: <yellow>Przesuń rangę w dół
+    move_up:
+      title: <yellow>Przesuń rangę w górę
+    permissions:
+      lore: <aqua>[Klik] <white>nadaj
+      lore_aqua: <aqua>[Dotknij] <white>nadaj
+      states:
+        "0":
+          lore: <aqua>[Klik] <white>odbierz
+          lore_aqua: <aqua>[Dotknij] <white>odbierz
+    rank:
+      lore: "<gray>Członkowie: <white>{r.members}"
+      lore_gray: "<gray>Członkowie: <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Zmień nazwę rangi
+    title: <dark_purple>Uprawnienia rangi
+  rank_rename:
+    buttons:
+      rename:
+        label: Zmień nazwę
+    inputs:
+      name:
+        label: Nowa nazwa (od 2 do 64 znaków, MiniMessage dozwolony)
+    title: Zmień nazwę rangi
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>Nie możesz zarządzać rangami
+    add_rank:
+      title: <dark_green><bold>Dodaj rangę
+      title_dark_green: <dark_green><bold>Dodaj rangę
+    ranks:
+      lore: |-
+        <gray>Członkowie: <white>{r.members}
+
+        <aqua>[LPM] <white>zarządzaj uprawnieniami
+        <aqua>[PPM] <white>usuń rangę
+
+        <aqua>[Shift + LPM] <white>w dół
+        <aqua>[Shift + PPM] <white>w górę
+      lore_gray: |-
+        <gray>Członkowie: <white>{r.members}
+
+        <aqua>[Dotknij] <white>uprawnienia, kolejność, usuń
+    title: <dark_purple>Rangi gildii

@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: "Guild members"
-      fr: "Membres de la guilde"
-      es: "Miembros del gremio"
-      pt: "Membros da guilda"
-      de: "Gildenmitglieder"
-      ru: "Участники гильдии"
-      pl: "Członkowie gildii"
+    value: "{i18n:guilds.members.title}"
 size: 54
 inputs:
   - name: members
@@ -25,18 +18,7 @@ elements:
     head: "playerhead:{m.name}"
     title: "<white>{m.name}"
     # The rank, the status, then only what the viewer may do to this member (the commands' own rules).
-    lore:
-      en:
-        - "<gray>Rank: {m.rank}"
-        - '{(m.online ? "<green>Online" : "<gray>Offline") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Left click <gray>: promote" : "") + (m.can_demote ? "\n<yellow>Right click <gray>: demote" : "") + (m.can_kick ? "\n<red>Shift + right click <gray>: kick" : "")}'
-      fr:
-        - "<gray>Grade : {m.rank}"
-        - '{(m.online ? "<green>En ligne" : "<gray>Hors ligne") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Clic gauche <gray>: promouvoir" : "") + (m.can_demote ? "\n<yellow>Clic droit <gray>: rétrograder" : "") + (m.can_kick ? "\n<red>Shift + clic droit <gray>: exclure" : "")}'
-      es: ["<gray>Rango: {m.rank}", "{(m.online ? \"<green>Conectado\" : \"<gray>Desconectado\") + (m.can_promote || m.can_demote || m.can_kick ? \"\\n\" : \"\") + (m.can_promote ? \"\\n<yellow>Clic izquierdo <gray>: ascender\" : \"\") + (m.can_demote ? \"\\n<yellow>Clic derecho <gray>: degradar\" : \"\") + (m.can_kick ? \"\\n<red>Mayús + clic derecho <gray>: expulsar\" : \"\")}"]
-      pt: ["<gray>Cargo: {m.rank}", "{(m.online ? \"<green>Online\" : \"<gray>Offline\") + (m.can_promote || m.can_demote || m.can_kick ? \"\\n\" : \"\") + (m.can_promote ? \"\\n<yellow>Clique esquerdo <gray>: promover\" : \"\") + (m.can_demote ? \"\\n<yellow>Clique direito <gray>: rebaixar\" : \"\") + (m.can_kick ? \"\\n<red>Shift + clique direito <gray>: expulsar\" : \"\")}"]
-      de: ["<gray>Rang: {m.rank}", "{(m.online ? \"<green>Online\" : \"<gray>Offline\") + (m.can_promote || m.can_demote || m.can_kick ? \"\\n\" : \"\") + (m.can_promote ? \"\\n<yellow>Linksklick <gray>: befördern\" : \"\") + (m.can_demote ? \"\\n<yellow>Rechtsklick <gray>: degradieren\" : \"\") + (m.can_kick ? \"\\n<red>Shift + Rechtsklick <gray>: rauswerfen\" : \"\")}"]
-      ru: ["<gray>Ранг: {m.rank}", "{(m.online ? \"<green>В сети\" : \"<gray>Не в сети\") + (m.can_promote || m.can_demote || m.can_kick ? \"\\n\" : \"\") + (m.can_promote ? \"\\n<yellow>ЛКМ <gray>: повысить\" : \"\") + (m.can_demote ? \"\\n<yellow>ПКМ <gray>: понизить\" : \"\") + (m.can_kick ? \"\\n<red>Shift + ПКМ <gray>: исключить\" : \"\")}"]
-      pl: ["<gray>Ranga: {m.rank}", "{(m.online ? \"<green>Online\" : \"<gray>Offline\") + (m.can_promote || m.can_demote || m.can_kick ? \"\\n\" : \"\") + (m.can_promote ? \"\\n<yellow>LPM <gray>: awansuj\" : \"\") + (m.can_demote ? \"\\n<yellow>PPM <gray>: degraduj\" : \"\") + (m.can_kick ? \"\\n<red>Shift + PPM <gray>: wyrzuć\" : \"\")}"]
+    lore: "{i18n:guilds.members.list.lore}"
     click:
       left:
         - if:
@@ -62,14 +44,7 @@ elements:
           - not:
               pagination_at_first: list
         material: ARROW
-        title:
-          en: "<yellow>Previous page"
-          fr: "<yellow>Page précédente"
-          es: "<yellow>Página anterior"
-          pt: "<yellow>Página anterior"
-          de: "<yellow>Vorherige Seite"
-          ru: "<yellow>Предыдущая страница"
-          pl: "<yellow>Poprzednia strona"
+        title: "{i18n:guilds.members.previous.states.0.title}"
         click:
           left:
             - pagination_prev: list
@@ -80,28 +55,14 @@ elements:
           - not:
               pagination_at_last: list
         material: ARROW
-        title:
-          en: "<yellow>Next page"
-          fr: "<yellow>Page suivante"
-          es: "<yellow>Página siguiente"
-          pt: "<yellow>Próxima página"
-          de: "<yellow>Nächste Seite"
-          ru: "<yellow>Следующая страница"
-          pl: "<yellow>Następna strona"
+        title: "{i18n:guilds.members.next.states.0.title}"
         click:
           left:
             - pagination_next: list
   - id: back
     positions: "49"
     material: ARROW
-    title:
-      en: "<gray>Back"
-      fr: "<gray>Retour"
-      es: "<gray>Volver"
-      pt: "<gray>Voltar"
-      de: "<gray>Zurück"
-      ru: "<gray>Назад"
-      pl: "<gray>Wróć"
+    title: "{i18n:guilds.common.back}"
     click:
       left:
         - open_previous_menu
