@@ -1,45 +1,17 @@
 schema: dialog/v1
-title:
-  en: "Add a rank"
-  fr: "Ajouter un rang"
-  es: "Añadir un rango"
-  pt: "Adicionar um cargo"
-  de: "Einen Rang hinzufügen"
-  ru: "Добавить ранг"
-  pl: "Dodaj rangę"
+title: "{i18n:guilds.rank_create.title}"
 inputs:
   - id: name
     type: text
-    label:
-      en: "Name (2 to 64 characters, MiniMessage allowed)"
-      fr: "Nom (2 à 64 caractères, MiniMessage accepté)"
-      es: "Nombre (de 2 a 64 caracteres, MiniMessage permitido)"
-      pt: "Nome (de 2 a 64 caracteres, MiniMessage permitido)"
-      de: "Name (2 bis 64 Zeichen, MiniMessage erlaubt)"
-      ru: "Название (от 2 до 64 символов, можно MiniMessage)"
-      pl: "Nazwa (od 2 do 64 znaków, MiniMessage dozwolony)"
+    label: "{i18n:guilds.rank_create.inputs.name.label}"
     max_length: 256
 buttons:
   - id: create
-    label:
-      en: "Add"
-      fr: "Ajouter"
-      es: "Añadir"
-      pt: "Adicionar"
-      de: "Hinzufügen"
-      ru: "Добавить"
-      pl: "Dodaj"
+    label: "{i18n:guilds.rank_create.buttons.create.label}"
     actions:
       - guilds:rank_create: "{name}"
       - open_previous_menu
   - id: cancel
-    label:
-      en: "Cancel"
-      fr: "Annuler"
-      es: "Cancelar"
-      pt: "Cancelar"
-      de: "Abbrechen"
-      ru: "Отмена"
-      pl: "Anuluj"
+    label: "{i18n:guilds.common.cancel}"
     actions:
       - open_previous_menu

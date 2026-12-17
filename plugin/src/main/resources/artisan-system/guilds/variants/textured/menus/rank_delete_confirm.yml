@@ -25,59 +25,19 @@ elements:
           - expression: r.top
         image: { asset: guilds_rank_top, fit: native }
         title: "{r.name}"
-        lore:
-          en:
-            - "<gray>Members: <white>{r.members}"
-            - "<gray>Only a rank without members can be deleted."
-          fr:
-            - "<gray>Membres : <white>{r.members}"
-            - "<gray>Seul un grade sans membre peut être supprimé."
-          es: ["<gray>Miembros: <white>{r.members}", "<gray>Solo se puede eliminar un rango sin miembros."]
-          pt: ["<gray>Membros: <white>{r.members}", "<gray>Só um cargo sem membros pode ser excluído."]
-          de: ["<gray>Mitglieder: <white>{r.members}", "<gray>Nur ein Rang ohne Mitglieder kann gelöscht werden."]
-          ru: ["<gray>Участники: <white>{r.members}", "<gray>Удалить можно только ранг без участников."]
-          pl: ["<gray>Członkowie: <white>{r.members}", "<gray>Usunąć można tylko rangę bez członków."]
+        lore: "{i18n:guilds.rank_delete_confirm.rank.lore}"
       - if:
           - expression: r.bottom
         image: { asset: guilds_rank_bottom, fit: native }
         title: "{r.name}"
-        lore:
-          en:
-            - "<gray>Members: <white>{r.members}"
-            - "<gray>Only a rank without members can be deleted."
-          fr:
-            - "<gray>Membres : <white>{r.members}"
-            - "<gray>Seul un grade sans membre peut être supprimé."
-          es: ["<gray>Miembros: <white>{r.members}", "<gray>Solo se puede eliminar un rango sin miembros."]
-          pt: ["<gray>Membros: <white>{r.members}", "<gray>Só um cargo sem membros pode ser excluído."]
-          de: ["<gray>Mitglieder: <white>{r.members}", "<gray>Nur ein Rang ohne Mitglieder kann gelöscht werden."]
-          ru: ["<gray>Участники: <white>{r.members}", "<gray>Удалить можно только ранг без участников."]
-          pl: ["<gray>Członkowie: <white>{r.members}", "<gray>Usunąć można tylko rangę bez członków."]
+        lore: "{i18n:guilds.rank_delete_confirm.rank.lore}"
     image: { asset: guilds_rank, fit: native }
     title: "{r.name}"
-    lore:
-      en:
-        - "<gray>Members: <white>{r.members}"
-        - "<gray>Only a rank without members can be deleted."
-      fr:
-        - "<gray>Membres : <white>{r.members}"
-        - "<gray>Seul un grade sans membre peut être supprimé."
-      es: ["<gray>Miembros: <white>{r.members}", "<gray>Solo se puede eliminar un rango sin miembros."]
-      pt: ["<gray>Membros: <white>{r.members}", "<gray>Só um cargo sem membros pode ser excluído."]
-      de: ["<gray>Mitglieder: <white>{r.members}", "<gray>Nur ein Rang ohne Mitglieder kann gelöscht werden."]
-      ru: ["<gray>Участники: <white>{r.members}", "<gray>Удалить можно только ранг без участников."]
-      pl: ["<gray>Członkowie: <white>{r.members}", "<gray>Usunąć można tylko rangę bez członków."]
+    lore: "{i18n:guilds.rank_delete_confirm.rank.lore}"
   - id: confirm
     positions: "19-21"
     component: { name: buttons/button.danger, text: { en: Delete, fr: Supprimer, es: "Eliminar", pt: "Excluir", de: "Löschen", ru: "Удалить", pl: "Usuń" } }
-    title:
-      en: "<green>Delete"
-      fr: "<green>Supprimer"
-      es: "<green>Eliminar"
-      pt: "<green>Excluir"
-      de: "<green>Löschen"
-      ru: "<green>Удалить"
-      pl: "<green>Usuń"
+    title: "{i18n:guilds.rank_delete_confirm.confirm.title}"
     click:
       left:
         - guilds:rank_delete: "{info[0].id}"
@@ -85,14 +45,7 @@ elements:
   - id: cancel
     positions: "23-25"
     component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler, es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" } }
-    title:
-      en: "<red>Cancel"
-      fr: "<red>Annuler"
-      es: "<red>Cancelar"
-      pt: "<red>Cancelar"
-      de: "<red>Abbrechen"
-      ru: "<red>Отмена"
-      pl: "<red>Anuluj"
+    title: "{i18n:guilds.common.cancel_red}"
     click:
       left:
         - open_previous_menu

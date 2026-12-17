@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: "<dark_red>End this alliance?"
-      fr: "<dark_red>Rompre cette alliance ?"
-      es: "<dark_red>¿Terminar esta alianza?"
-      pt: "<dark_red>Encerrar esta aliança?"
-      de: "<dark_red>Dieses Bündnis beenden?"
-      ru: "<dark_red>Разорвать этот союз?"
-      pl: "<dark_red>Zakończyć ten sojusz?"
+    value: "{i18n:guilds.alliance_end_confirm.title}"
 size: 27
 inputs:
   # The allied guild's id, given by the alliances menu.
@@ -27,28 +20,12 @@ elements:
     iterates: { source: info, alias: a }
     material: LIME_BANNER
     title: "<white>{a.name}"
-    lore:
-      en:
-        - "<gray>Its members leave your alliance chat."
-      fr:
-        - "<gray>Ses membres quittent ton chat d'alliance."
-      es: ["<gray>Sus miembros salen de tu chat de alianza."]
-      pt: ["<gray>Os membros dela saem do seu chat de aliança."]
-      de: ["<gray>Seine Mitglieder verlassen deinen Bündnis-Chat."]
-      ru: ["<gray>Его участники покинут ваш союзный чат."]
-      pl: ["<gray>Jego członkowie opuszczą twój czat sojuszu."]
+    lore: "{i18n:guilds.alliance_end_confirm.ally.lore}"
   - id: confirm
     positions: "11"
     iterates: { source: info, alias: a }
     material: LIME_CONCRETE
-    title:
-      en: "<green>End the alliance"
-      fr: "<green>Rompre l'alliance"
-      es: "<green>Terminar la alianza"
-      pt: "<green>Encerrar a aliança"
-      de: "<green>Bündnis beenden"
-      ru: "<green>Разорвать союз"
-      pl: "<green>Zakończ sojusz"
+    title: "{i18n:guilds.alliance_end_confirm.confirm.title}"
     click:
       left:
         - module_command: { command: "guilds:guild.alliance.remove", args: { guild: "{a.name}" } }
@@ -56,14 +33,7 @@ elements:
   - id: cancel
     positions: "15"
     material: RED_CONCRETE
-    title:
-      en: "<red>Cancel"
-      fr: "<red>Annuler"
-      es: "<red>Cancelar"
-      pt: "<red>Cancelar"
-      de: "<red>Abbrechen"
-      ru: "<red>Отмена"
-      pl: "<red>Anuluj"
+    title: "{i18n:guilds.common.cancel_red}"
     click:
       left:
         - open_previous_menu

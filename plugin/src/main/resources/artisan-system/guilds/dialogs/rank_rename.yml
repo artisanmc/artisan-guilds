@@ -1,45 +1,17 @@
 schema: dialog/v1
-title:
-  en: "Rename the rank"
-  fr: "Renommer le rang"
-  es: "Renombrar el rango"
-  pt: "Renomear o cargo"
-  de: "Rang umbenennen"
-  ru: "Переименовать ранг"
-  pl: "Zmień nazwę rangi"
+title: "{i18n:guilds.rank_rename.title}"
 inputs:
   - id: name
     type: text
-    label:
-      en: "New name (2 to 64 characters, MiniMessage allowed)"
-      fr: "Nouveau nom (2 à 64 caractères, MiniMessage accepté)"
-      es: "Nuevo nombre (de 2 a 64 caracteres, MiniMessage permitido)"
-      pt: "Novo nome (de 2 a 64 caracteres, MiniMessage permitido)"
-      de: "Neuer Name (2 bis 64 Zeichen, MiniMessage erlaubt)"
-      ru: "Новое название (от 2 до 64 символов, можно MiniMessage)"
-      pl: "Nowa nazwa (od 2 do 64 znaków, MiniMessage dozwolony)"
+    label: "{i18n:guilds.rank_rename.inputs.name.label}"
     max_length: 256
 buttons:
   - id: rename
-    label:
-      en: "Rename"
-      fr: "Renommer"
-      es: "Renombrar"
-      pt: "Renomear"
-      de: "Umbenennen"
-      ru: "Переименовать"
-      pl: "Zmień nazwę"
+    label: "{i18n:guilds.rank_rename.buttons.rename.label}"
     actions:
       - guilds:rank_rename: { rank: "{rank}", name: "{name}" }
       - open_previous_menu
   - id: cancel
-    label:
-      en: "Cancel"
-      fr: "Annuler"
-      es: "Cancelar"
-      pt: "Cancelar"
-      de: "Abbrechen"
-      ru: "Отмена"
-      pl: "Anuluj"
+    label: "{i18n:guilds.common.cancel}"
     actions:
       - open_previous_menu

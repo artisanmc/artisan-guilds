@@ -201,3 +201,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "нет"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Его участники покинут ваш союзный чат.
+    confirm:
+      title: <green>Разорвать союз
+    title: <dark_red>Разорвать этот союз?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Предложить
+    inputs:
+      guild:
+        label: Название гильдии
+    title: Предложить союз
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Союз предложен, ждём ответа
+        <gray>Участники: <white>{a.members} <dark_gray>(в сети: {a.online})
+      states:
+        "0":
+          lore: |-
+            <green>Союзник
+            <gray>Участники: <white>{a.members} <dark_gray>(в сети: {a.online})
+            {a.can_manage ? "\n<red>Клик: разорвать союз" : ""}
+        "1":
+          lore: |-
+            <gold>Предлагает вашей гильдии союз
+            <gray>Участники: <white>{a.members} <dark_gray>(в сети: {a.online})
+            {a.can_manage ? "\n<green>Клик: принять" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Клик: указать гильдию"
+          title: <dark_green><bold>Предложить союз
+      title: <red>Вы не можете управлять союзами
+    title: <dark_aqua>Союзы гильдии
+  common:
+    ask_your_guilds_owner: <gray>Попросите право у владельца гильдии.
+    back: <gray>Назад
+    cancel: Отмена
+    cancel_red: <red>Отмена
+    close: <red>Закрыть
+    next: <yellow>Далее
+    previous: <yellow>Назад
+  disband_confirm:
+    confirm:
+      title: <green>Распустить
+    guild:
+      lore: |-
+        <red>Её участники, банк и участки будут потеряны.
+        <red>Это нельзя отменить.
+    title: <dark_red>Распустить гильдию?
+  kick:
+    body:
+      "0":
+        text: <gray>Исключить <white>{target}<gray> из гильдии?
+    buttons:
+      cancel:
+        label: <gray>Отмена
+      kick:
+        label: <red>Исключить
+    title: Исключить участника
+  main:
+    alliances:
+      lore: |-
+        <gray>Союзники: <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>Предложений союза без ответа: " + g.alliance_offers : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Союзники: <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>Предложений союза без ответа: " + info[0].alliance_offers : ""}
+      title: <yellow>Союзы
+    bank:
+      lore: |-
+        <gray>Баланс: <white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>Банк
+      title_yellow: "<yellow>Банк: <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Ваши сообщения видят все.
+
+        <green>Клик: чат гильдии
+      states:
+        "0":
+          lore: |-
+            <gray>Ваши сообщения видит только ваша гильдия.
+
+            <green>Клик: союзный чат
+          title: "<yellow>Чат: <green>гильдия"
+        "1":
+          lore: |-
+            <gray>Ваши сообщения видят ваша гильдия и её союзники.
+
+            <green>Клик: общий чат
+          title: "<yellow>Чат: <aqua>союз"
+      title: "<yellow>Чат: <white>общий"
+    chest:
+      lore: "<gray>Страниц: <white>{g.chest_pages}"
+      lore_gray: "<gray>Страниц: <white>{info[0].chest_pages}"
+      title: <yellow>Сундук гильдии
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Уровень: <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Участники: <white>{g.members}<gray>/{g.max_members} <dark_gray>(в сети: {g.online})
+        <gray>Банк: <white>{g.balance}
+        <gray>Основатель: <white>{g.owner}
+        <gray>Ваш ранг: {g.rank}
+        <gray>Создана: <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Уровень: <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Участники: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>(в сети: {info[0].online})
+        <gray>Банк: <white>{info[0].balance}
+        <gray>Основатель: <white>{info[0].owner}
+        <gray>Ваш ранг: {info[0].rank}
+        <gray>Создана: <white>{info[0].created}
+    home:
+      lore: "<gray>Клик: телепортироваться туда"
+      title: <yellow>Дом
+    logs:
+      lore: <gray>Последние действия гильдии.
+      title: <yellow>Журнал
+    member_count:
+      lore: "<gray>В сети: {info[0].online}"
+      title: "<yellow>Участники: <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>Смотреть участников, повышать,
+        <gray>понижать или исключать.
+      title: <yellow>Участники
+    ranks:
+      lore: <gray>Ранги и права гильдии.
+      title: <yellow>Ранги
+    title: Гильдия
+  members:
+    list:
+      lore: |-
+        <gray>Ранг: {m.rank}
+        {(m.online ? "<green>В сети" : "<gray>Не в сети") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>ЛКМ <gray>: повысить" : "") + (m.can_demote ? "\n<yellow>ПКМ <gray>: понизить" : "") + (m.can_kick ? "\n<red>Shift + ПКМ <gray>: исключить" : "")}
+      lore_gray: |-
+        <gray>Ранг: {m.rank}
+        {m.online ? "<green>В сети" : "<gray>Не в сети"}
+
+        {m.can_promote ? "<yellow>Касание <gray>: повысить" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Ранг: {m.rank}
+            {m.online ? "<green>В сети" : "<gray>Не в сети"}
+
+            {m.can_demote ? "<yellow>Касание <gray>: понизить" : ""}
+        "1":
+          lore: |-
+            <gray>Ранг: {m.rank}
+            {m.online ? "<green>В сети" : "<gray>Не в сети"}
+
+            {m.can_kick ? "<red>Касание <gray>: исключить" : ""}
+    mode:
+      lore: <gray>Коснитесь, чтобы изменить действие касания по участнику.
+      states:
+        "0":
+          title: "<yellow>Касание: <white>понизить"
+        "1":
+          title: "<yellow>Касание: <white>исключить"
+      title: "<yellow>Касание: <white>повысить"
+    next:
+      states:
+        "0":
+          title: <yellow>Следующая страница
+    previous:
+      states:
+        "0":
+          title: <yellow>Предыдущая страница
+    title: Участники гильдии
+  rank_create:
+    buttons:
+      create:
+        label: Добавить
+    inputs:
+      name:
+        label: Название (от 2 до 64 символов, можно MiniMessage)
+    title: Добавить ранг
+  rank_delete_confirm:
+    confirm:
+      title: <green>Удалить
+    rank:
+      lore: |-
+        <gray>Участники: <white>{r.members}
+        <gray>Удалить можно только ранг без участников.
+    title: <dark_red>Удалить этот ранг?
+  rank_permissions:
+    back:
+      title: <red>Назад
+    delete:
+      lore: <gray>Удалить можно только ранг без участников.
+      title: <red>Удалить ранг
+    move_down:
+      title: <yellow>Опустить ранг
+    move_up:
+      title: <yellow>Поднять ранг
+    permissions:
+      lore: <aqua>[Клик] <white>выдать
+      lore_aqua: <aqua>[Касание] <white>выдать
+      states:
+        "0":
+          lore: <aqua>[Клик] <white>отозвать
+          lore_aqua: <aqua>[Касание] <white>отозвать
+    rank:
+      lore: "<gray>Участники: <white>{r.members}"
+      lore_gray: "<gray>Участники: <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Переименовать ранг
+    title: <dark_purple>Права ранга
+  rank_rename:
+    buttons:
+      rename:
+        label: Переименовать
+    inputs:
+      name:
+        label: Новое название (от 2 до 64 символов, можно MiniMessage)
+    title: Переименовать ранг
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>Вы не можете управлять рангами
+    add_rank:
+      title: <dark_green><bold>Добавить ранг
+      title_dark_green: <dark_green><bold>Добавить ранг
+    ranks:
+      lore: |-
+        <gray>Участники: <white>{r.members}
+
+        <aqua>[ЛКМ] <white>управлять правами
+        <aqua>[ПКМ] <white>удалить ранг
+
+        <aqua>[Shift + ЛКМ] <white>опустить
+        <aqua>[Shift + ПКМ] <white>поднять
+      lore_gray: |-
+        <gray>Участники: <white>{r.members}
+
+        <aqua>[Касание] <white>права, порядок, удаление
+    title: <dark_purple>Ранги гильдии

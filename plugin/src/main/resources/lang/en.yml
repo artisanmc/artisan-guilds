@@ -201,3 +201,254 @@ messages:
   # %msguilds_name% for a player in no guild
   placeholders:
     no_guild: "none"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>Its members leave your alliance chat.
+    confirm:
+      title: <green>End the alliance
+    title: <dark_red>End this alliance?
+  alliance_offer:
+    buttons:
+      offer:
+        label: Offer
+    inputs:
+      guild:
+        label: Name of the guild
+    title: Offer an alliance
+  alliances:
+    alliances:
+      lore: |-
+        <gray>Alliance offered, waiting for an answer
+        <gray>Members: <white>{a.members} <dark_gray>({a.online} online)
+      states:
+        "0":
+          lore: |-
+            <green>Allied
+            <gray>Members: <white>{a.members} <dark_gray>({a.online} online)
+            {a.can_manage ? "\n<red>Click: end the alliance" : ""}
+        "1":
+          lore: |-
+            <gold>Offers your guild an alliance
+            <gray>Members: <white>{a.members} <dark_gray>({a.online} online)
+            {a.can_manage ? "\n<green>Click: accept" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>Click: name the guild"
+          title: <dark_green><bold>Offer an alliance
+      title: <red>You cannot manage the alliances
+    title: <dark_aqua>Guild alliances
+  common:
+    ask_your_guilds_owner: <gray>Ask your guild's owner for the permission.
+    back: <gray>Back
+    cancel: Cancel
+    cancel_red: <red>Cancel
+    close: <red>Close
+    next: <yellow>Next
+    previous: <yellow>Previous
+  disband_confirm:
+    confirm:
+      title: <green>Disband
+    guild:
+      lore: |-
+        <red>Its members, bank and lands are lost.
+        <red>This cannot be undone.
+    title: <dark_red>Disband your guild?
+  kick:
+    body:
+      "0":
+        text: <gray>Kick <white>{target}<gray> from the guild?
+    buttons:
+      cancel:
+        label: <gray>Cancel
+      kick:
+        label: <red>Kick
+    title: Kick a member
+  main:
+    alliances:
+      lore: |-
+        <gray>Allies: <white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>" + g.alliance_offers + " alliance offer(s) to answer" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Allies: <white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " alliance offer(s) to answer" : ""}
+      title: <yellow>Alliances
+    bank:
+      lore: |-
+        <gray>Balance: <white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>Bank
+      title_yellow: "<yellow>Bank: <white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>Your messages go to everyone.
+
+        <green>Click: guild chat
+      states:
+        "0":
+          lore: |-
+            <gray>Your messages go to your guild only.
+
+            <green>Click: alliance chat
+          title: "<yellow>Chat: <green>guild"
+        "1":
+          lore: |-
+            <gray>Your messages go to your guild and its allies.
+
+            <green>Click: public chat
+          title: "<yellow>Chat: <aqua>alliance"
+      title: "<yellow>Chat: <white>public"
+    chest:
+      lore: "<gray>Pages: <white>{g.chest_pages}"
+      lore_gray: "<gray>Pages: <white>{info[0].chest_pages}"
+      title: <yellow>Guild chest
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>Level: <white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>Members: <white>{g.members}<gray>/{g.max_members} <dark_gray>({g.online} online)
+        <gray>Bank: <white>{g.balance}
+        <gray>Founder: <white>{g.owner}
+        <gray>Your rank: {g.rank}
+        <gray>Created: <white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>Level: <white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>Members: <white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>({info[0].online} online)
+        <gray>Bank: <white>{info[0].balance}
+        <gray>Founder: <white>{info[0].owner}
+        <gray>Your rank: {info[0].rank}
+        <gray>Created: <white>{info[0].created}
+    home:
+      lore: "<gray>Click: teleport there"
+      title: <yellow>Home
+    logs:
+      lore: <gray>The guild's latest actions.
+      title: <yellow>Log
+    member_count:
+      lore: <gray>{info[0].online} online
+      title: "<yellow>Members: <white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>See the members, promote,
+        <gray>demote or kick them.
+      title: <yellow>Members
+    ranks:
+      lore: <gray>The guild's ranks and permissions.
+      title: <yellow>Ranks
+    title: Guild
+  members:
+    list:
+      lore: |-
+        <gray>Rank: {m.rank}
+        {(m.online ? "<green>Online" : "<gray>Offline") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>Left click <gray>: promote" : "") + (m.can_demote ? "\n<yellow>Right click <gray>: demote" : "") + (m.can_kick ? "\n<red>Shift + right click <gray>: kick" : "")}
+      lore_gray: |-
+        <gray>Rank: {m.rank}
+        {m.online ? "<green>Online" : "<gray>Offline"}
+
+        {m.can_promote ? "<yellow>Tap <gray>: promote" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>Rank: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_demote ? "<yellow>Tap <gray>: demote" : ""}
+        "1":
+          lore: |-
+            <gray>Rank: {m.rank}
+            {m.online ? "<green>Online" : "<gray>Offline"}
+
+            {m.can_kick ? "<red>Tap <gray>: kick" : ""}
+    mode:
+      lore: <gray>Tap to change what a tap on a member does.
+      states:
+        "0":
+          title: "<yellow>A tap: <white>demote"
+        "1":
+          title: "<yellow>A tap: <white>kick"
+      title: "<yellow>A tap: <white>promote"
+    next:
+      states:
+        "0":
+          title: <yellow>Next page
+    previous:
+      states:
+        "0":
+          title: <yellow>Previous page
+    title: Guild members
+  rank_create:
+    buttons:
+      create:
+        label: Add
+    inputs:
+      name:
+        label: Name (2 to 64 characters, MiniMessage allowed)
+    title: Add a rank
+  rank_delete_confirm:
+    confirm:
+      title: <green>Delete
+    rank:
+      lore: |-
+        <gray>Members: <white>{r.members}
+        <gray>Only a rank without members can be deleted.
+    title: <dark_red>Delete this rank?
+  rank_permissions:
+    back:
+      title: <red>Back
+    delete:
+      lore: <gray>Only a rank without members can be deleted.
+      title: <red>Delete the rank
+    move_down:
+      title: <yellow>Move the rank down
+    move_up:
+      title: <yellow>Move the rank up
+    permissions:
+      lore: <aqua>[Click] <white>grant
+      lore_aqua: <aqua>[Tap] <white>grant
+      states:
+        "0":
+          lore: <aqua>[Click] <white>revoke
+          lore_aqua: <aqua>[Tap] <white>revoke
+    rank:
+      lore: "<gray>Members: <white>{r.members}"
+      lore_gray: "<gray>Members: <white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>Rename the rank
+    title: <dark_purple>Rank permissions
+  rank_rename:
+    buttons:
+      rename:
+        label: Rename
+    inputs:
+      name:
+        label: New name (2 to 64 characters, MiniMessage allowed)
+    title: Rename the rank
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>You cannot manage the ranks
+    add_rank:
+      title: <dark_green><bold>Add a rank
+      title_dark_green: <dark_green><bold>Add a rank
+    ranks:
+      lore: |-
+        <gray>Members: <white>{r.members}
+
+        <aqua>[Left click] <white>manage the permissions
+        <aqua>[Right click] <white>delete the rank
+
+        <aqua>[Shift + left click] <white>move down
+        <aqua>[Shift + right click] <white>move up
+      lore_gray: |-
+        <gray>Members: <white>{r.members}
+
+        <aqua>[Tap] <white>permissions, order, delete
+    title: <dark_purple>Guild ranks

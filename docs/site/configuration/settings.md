@@ -38,3 +38,5 @@ Levels are earned through `/guild admin setlevel`, run by hand or by a quest rew
 per level.
 
 Messages are in `plugins/Artisan/modules/guilds/lang/<code>.yml`, overriding the jar's `en.yml`, `fr.yml`, `es.yml`, `pt.yml` (Brazilian Portuguese), `de.yml`, `ru.yml` and `pl.yml`.
+The texts of the menus and dialogs are there too, under `guilds.` (`guilds.common.back`, `guilds.disband_confirm.title`…):
+every version of a menu (Java, textured, Bedrock) names the same keys, so a text changed once changes everywhere.
