@@ -15,7 +15,11 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
@@ -24,11 +28,10 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The guild settings shared by the network's content: {@code settings/settings.yml} of the module's
- * folder (Artisan's settings folder, API 1.20.0), typed by the model {@code guilds:settings} and
- * edited in the editor's Settings screen. They were {@code data/settings.yml} before, moved once by
- * {@link #ensure}; the language and the levels lived in config.yml before that. What belongs to one
- * server ({@code chest.enabled}) stays there.
+ * The guild settings in {@code settings/settings.yml} of the module's folder (Artisan's settings
+ * folder, API 1.20.0), typed by the model {@code guilds:settings} and edited in the editor's
+ * Settings screen. Holds the default language, the guild chest switch ({@code chest.enabled}), and
+ * the guild levels. Moves {@code data/settings.yml} or a former {@code config.yml} there once.
  */
 public final class GuildSettings {
 
@@ -50,29 +53,80 @@ public final class GuildSettings {
     private GuildSettings() {}
 
     /**
-     * Writes {@link #PATH} when the folder lacks it, and deletes the former one-line
-     * {@link #MODEL_PATH} (a file someone wrote a schema into is kept). A former
-     * {@link #FORMER_PATH} is moved there first, as it is; else the settings come from
-     * {@code legacy} (the config.yml that still holds {@code levels}), else from the jar's
-     * defaults. Returns true when the settings were taken from {@code legacy}.
+     * Writes {@link #PATH} when missing, deletes {@link #MODEL_PATH}, moves {@link #FORMER_PATH}
+     * once, and migrates {@code legacy} ({@code config.yml}) when provided. Returns true when the
+     * settings were taken whole from {@code legacy} (which held {@code levels}).
      */
     public static boolean ensure(File folder, @Nullable ConfigurationSection legacy,
                                  Function<String, @Nullable InputStream> resource, Logger logger) {
         try {
-            dropModelRef(folder, logger);
-            if (SettingsFiles.migrate(folder, ID)) {
-                logger.info("The guild settings moved from " + FORMER_PATH + " to " + PATH + " in " + folder.getPath() + ".");
-            }
-            if (exists(folder, PATH)) return false;
-            if (legacy != null && legacy.isConfigurationSection("levels")) {
-                write(folder, PATH, fromLegacy(legacy, logger));
-                return true;
-            }
-            write(folder, PATH, read(resource, "module/" + PATH));
+            return ensureOrThrow(folder, legacy, resource, logger);
         } catch (IOException e) {
             logger.log(Level.WARNING, "Could not write the guild settings in " + folder.getPath(), e);
+            return false;
+        }
+    }
+
+    static boolean ensureOrThrow(File folder, @Nullable ConfigurationSection legacy,
+                                 Function<String, @Nullable InputStream> resource, Logger logger) throws IOException {
+        dropModelRef(folder, logger);
+        if (SettingsFiles.migrate(folder, ID)) {
+            logger.info("The guild settings moved from " + FORMER_PATH + " to " + PATH + " in " + folder.getPath() + ".");
+        }
+        if (!exists(folder, PATH)) {
+            if (legacy != null && legacy.isConfigurationSection("levels")) {
+                write(new File(folder, PATH), fromLegacy(legacy, logger));
+                return true;
+            }
+            String text = read(resource, "module/" + PATH);
+            if (legacy != null && legacy.contains("chest.enabled") && !legacy.getBoolean("chest.enabled", true)) {
+                text = text.replaceFirst("(?m)^(\\s*enabled:\\s*)true\\b", "$1false");
+            }
+            write(new File(folder, PATH), text);
+            return false;
+        }
+        if (legacy != null && legacy.contains("chest.enabled")) {
+            ensureChestEnabled(folder, legacy.getBoolean("chest.enabled", true));
         }
         return false;
+    }
+
+    /** Adds {@code chest.enabled} to an existing {@link #PATH} (or {@code .yaml}) when missing, keeping comments and levels. */
+    static boolean ensureChestEnabled(File folder, boolean enabled) throws IOException {
+        File target = file(folder, PATH);
+        String text = Files.readString(target.toPath(), StandardCharsets.UTF_8);
+        YamlConfiguration parsed = new YamlConfiguration();
+        try {
+            parsed.loadFromString(text);
+        } catch (InvalidConfigurationException e) {
+            throw new IOException("Cannot parse " + target.getPath(), e);
+        }
+        if (parsed.contains("chest.enabled")) return false;
+        String updated;
+        if (parsed.contains("chest")) {
+            parsed.set("chest.enabled", enabled);
+            updated = parsed.saveToString();
+        } else {
+            String nl = text.contains("\r\n") ? "\r\n" : "\n";
+            String[] lines = text.split("\r?\n", -1);
+            int insertAt = -1;
+            for (int i = 0; i < lines.length; i++) {
+                if (lines[i].matches("^language\\s*:.*")) {
+                    insertAt = i + 1;
+                    break;
+                }
+            }
+            if (insertAt >= 0) {
+                var out = new ArrayList<>(Arrays.asList(lines));
+                out.add(insertAt, "  enabled: " + enabled);
+                out.add(insertAt, "chest:");
+                updated = String.join(nl, out);
+            } else {
+                updated = "chest:" + nl + "  enabled: " + enabled + nl + text;
+            }
+        }
+        write(target, updated);
+        return true;
     }
 
     /** Deletes {@link #MODEL_PATH} when it holds only {@code model: guilds:settings}. */
@@ -112,10 +166,11 @@ public final class GuildSettings {
         return settings;
     }
 
-    /** The YAML of the settings a config.yml held: its language and its levels, each one spelled out. */
+    /** The YAML of the settings a config.yml held: its language, chest switch and levels, each one spelled out. */
     static String fromLegacy(ConfigurationSection legacy, Logger logger) {
         YamlConfiguration settings = new YamlConfiguration();
         settings.set("language", legacy.getString("language", "en"));
+        settings.set("chest.enabled", legacy.getBoolean("chest.enabled", true));
         NavigableMap<Integer, GuildLevelInfo> levels = GuildLeveling.read(legacy.getConfigurationSection("levels"), logger);
         for (Map.Entry<Integer, GuildLevelInfo> e : levels.entrySet()) {
             String key = "levels." + e.getKey();
@@ -138,11 +193,18 @@ public final class GuildSettings {
                 .withLabel("Levels")
                 .withHelp("Keyed by level number, from 0. Set with /guild admin setlevel, or as the reward of "
                         + "an ArtisanQuests quest (with ArtisanGuildQuests).");
+        ModelField chest = new ModelField("chest", ModelFieldType.object(List.of(
+                new ModelField("enabled", ModelFieldType.bool())
+                        .withLabel("Enabled")
+                        .withHelp("False on secondary servers sharing the database: the chest lives in one server's "
+                                + "memory. Applies at the next start.")
+                        .withDefault(true))))
+                .withLabel("Guild chest");
         ModelField language = new ModelField("language", ModelFieldType.string())
                 .withLabel("Language")
                 .withHelp("The messages' language when a player's is not offered (en, fr). Applies at the next start.")
                 .withDefault("en");
-        return new ModelDeclaration(MODEL, "id", List.of(language, level)).withName("Guild settings");
+        return new ModelDeclaration(MODEL, "id", List.of(language, chest, level)).withName("Guild settings");
     }
 
     private static ModelField field(String name, String label, @Nullable String help, int defaultValue) {
@@ -168,9 +230,18 @@ public final class GuildSettings {
         }
     }
 
-    private static void write(File folder, String path, String content) throws IOException {
-        File target = new File(folder, path);
+    private static void write(File target, String content) throws IOException {
         Files.createDirectories(target.getParentFile().toPath());
-        Files.writeString(target.toPath(), content, StandardCharsets.UTF_8);
+        File tmp = new File(target.getParentFile(), "." + target.getName() + ".tmp");
+        try {
+            Files.writeString(tmp.toPath(), content, StandardCharsets.UTF_8);
+            try {
+                Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(tmp.toPath());
+        }
     }
 }

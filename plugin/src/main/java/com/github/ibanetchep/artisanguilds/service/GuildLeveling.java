@@ -46,7 +46,7 @@ public final class GuildLeveling {
             try {
                 keys.put(Integer.parseInt(key), key);
             } catch (NumberFormatException e) {
-                logger.warning("Invalid level key in config.yml: " + key);
+                logger.warning("Invalid level key in settings/settings.yml: " + key);
             }
         }
         int rows = 0;
@@ -80,7 +80,7 @@ public final class GuildLeveling {
         return levels.get(levelFor(guild.getExp()));
     }
 
-    /** The highest level config.yml defines. */
+    /** The highest level settings/settings.yml defines. */
     public int maxLevel() {
         return levels.lastKey();
     }
@@ -104,7 +104,7 @@ public final class GuildLeveling {
         store.saveGuild(guild);
     }
 
-    /** Below the first level: the first. A level config.yml lacks: {@link IllegalArgumentException}. */
+    /** Below the first level: the first. A level settings/settings.yml lacks: {@link IllegalArgumentException}. */
     public void setLevel(GuildData guild, int level) {
         NavigableMap<Integer, GuildLevelInfo> levels = this.levels;
         int target = Math.max(level, levels.firstKey());

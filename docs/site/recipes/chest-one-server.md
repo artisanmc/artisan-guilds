@@ -6,17 +6,20 @@ sidebar:
 ---
 
 On a network where several servers share the guild database, only one server may hold the chest.
+Set **Guild chest → Enabled** in the editor under that server's **guilds → Settings**, or in
+`plugins/Artisan/modules/installed/guilds/settings/settings.yml`:
 
 ```yaml
-# plugins/ArtisanGuilds/config.yml, on the survival server
+# On the survival server
 chest:
   enabled: true
 ```
 
 ```yaml
-# plugins/ArtisanGuilds/config.yml, on every other server
+# On every other server
 chest:
   enabled: false
 ```
 
 `/g chest` on the other servers answers "The guild chest is not available on this server."
+Applies at the next restart.

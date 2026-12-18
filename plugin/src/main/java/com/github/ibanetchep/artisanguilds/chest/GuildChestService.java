@@ -47,9 +47,9 @@ import java.util.stream.Collectors;
  * Pages beyond what the level allows (an admin lowered it) stay readable: items come out, none
  * go in.
  *
- * <p>One server holds the chest: {@code chest.enabled: false} on every other server sharing the
- * database. There it is neither loaded nor written, and the disband check asks the database.
- * Runs on the main thread (Paper).
+ * <p>One server holds the chest: {@code chest.enabled: false} in {@code settings/settings.yml} on
+ * every other server sharing the database. There it is neither loaded nor written, and the disband
+ * check asks the database. Runs on the main thread (Paper).
  */
 public final class GuildChestService implements Listener {
 
@@ -81,6 +81,10 @@ public final class GuildChestService implements Listener {
         if (!enabled) return;
         repository.loadAll().forEach((guildId, raw) -> raw.forEach((page, bytes) ->
                 pages.computeIfAbsent(guildId, k -> new HashMap<>()).put(page, ItemStack.deserializeItemsFromBytes(bytes))));
+    }
+
+    public boolean isEnabled() {
+        return enabled;
     }
 
     public void open(Player player, @Nullable Integer requestedPage) {
