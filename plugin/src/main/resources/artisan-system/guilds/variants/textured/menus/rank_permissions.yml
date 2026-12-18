@@ -7,7 +7,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.6.list
-      title: { en: "Rank permissions", fr: "Permissions du grade", es: "Permisos del rango", pt: "Permissões do cargo", de: "Rangberechtigungen", ru: "Права ранга", pl: "Uprawnienia rangi" }
+      title: { en: "Rank permissions", fr: "Permissions du grade", es: "Permisos del rango", pt: "Permissões do cargo", de: "Rangberechtigungen", ru: "Права ранга", pl: "Uprawnienia rangi", zh: "职位权限" }
   - kind: textarea
     value: "{info[0].name}"
     x: 88
@@ -63,7 +63,7 @@ elements:
         - open_previous_menu
   - id: rename
     positions: "48-50"
-    component: { name: buttons/button, text: { en: Rename, fr: Renommer, es: "Renombrar", pt: "Renomear", de: "Umbenennen", ru: "Переименовать", pl: "Zmień nazwę" } }
+    component: { name: buttons/button, text: { en: Rename, fr: Renommer, es: "Renombrar", pt: "Renomear", de: "Umbenennen", ru: "Переименовать", pl: "Zmień nazwę", zh: "重命名" } }
     title: "{i18n:guilds.rank_permissions.rename.title}"
     click:
       left:

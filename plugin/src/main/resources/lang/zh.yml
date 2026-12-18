@@ -1,0 +1,454 @@
+messages:
+  help:
+    header: "<dark_gray><bold>公会帮助菜单"
+    no_guild: |
+      <gold>/guild create <gray>→ 创建公会
+      <gold>/guild join <name> <gray>→ 接受公会邀请
+      <gray>加入公会后会显示更多命令
+    member: |
+      <gold>/guild info <gray>→ 公会信息
+      <gold>/guild chat <gray>→ 切换公会聊天
+      <gold>/guild logs <gray>→ 查看公会日志
+
+      <gold>/guild bank <gray>→ 查看公会余额
+      <gold>/guild bank deposit <amount> <gray>→ 存入金钱
+      <gold>/guild bank withdraw <amount> <gray>→ 取出金钱
+
+      <gold>/guild chest [page] <gray>→ 打开公会仓库
+      <gold>/guild lands <gray>→ 管理公会领地
+      <gold>/guild kick <gray>→ 踢出职位较低的成员
+      <gold>/guild promote <gray>→ 晋升成员
+      <gold>/guild demote <gray>→ 降级成员
+
+      <gold>/guild home <gray>→ 传送到公会据点
+      <gold>/guild sethome <gray>→ 设置公会据点
+      <gold>/guild delhome <gray>→ 移除公会据点
+
+      <gold>/guild alliance invite <name> <gray>→ 提议结盟
+      <gold>/guild alliance accept <name> <gray>→ 接受结盟
+      <gold>/guild alliance remove <name> <gray>→ 解除同盟
+
+      <gold>/guild leave <gray>→ 离开你的公会
+      <gold>/guild transfer <player> <gray>→ 转让公会所有权
+      <gold>/guild disband <gray>→ 解散你的公会
+
+  reload: "<green>公会插件已成功重载"
+  level:
+    set: "<green>公会 %guild% 现在是 %level% 级。"
+    unknown: "<red>等级 %level% 不存在。"
+
+  chest:
+    title: "公会仓库（%page%/%pages%）"
+    locked: "<red>公会仓库在 %level% 级解锁。"
+    disabled: "<red>本服务器未开放公会仓库。"
+    page_unavailable: "<red>仓库第 %page% 页不可用（共 %pages% 页）。"
+    not_empty_disband: "<red>解散公会前请先清空公会仓库。"
+
+  guild:
+    created: "<green>公会创建成功！"
+    deleted: "<red>公会已被删除！"
+    disbanded: "<red>公会已解散！"
+    disband:
+      confirm: "<red>你确定要解散公会吗？"
+    already_exists: "<red>已存在同名公会！"
+    name:
+      no_space: "<red>公会名称不能包含空格"
+      invalid_length: "<red>公会名称长度必须在 2 到 30 个字符之间"
+    rank:
+      renamed: "<green>职位 <gold>%oldName%</gold> 已重命名为 <gold>%newName%"
+      deleted: "<green>职位 <gold>%rank%</gold> 已删除"
+      created: "<green>职位 <gold>%rank%</gold> 已创建"
+      moved_up: "<green>职位 <gold>%rank%</gold> 已上移"
+      moved_down: "<green>职位 <gold>%rank%</gold> 已下移"
+      error:
+        already_last: "<red>该职位已是最低职位"
+        already_first: "<red>该职位已是最高职位"
+      change: "<gray>%player% 已被 %by% %action%为 %rank%"
+    promote:
+      success: "<gray>%player% 已被 %by% 晋升为 %rank%"
+    demote:
+      success: "<gray>%player% 已被 %by% 降级为 %rank%"
+    transfer:
+      error:
+        owner: "<red>只有公会所有者才能转让所有权"
+        self: "<red>你不能把所有权转让给自己"
+      success: "<gray><bold>%player% 已将公会所有权转让给 %target%"
+    kick:
+      error:
+        self: "<red>你不能踢出自己！"
+        rank: "<red>你的职位必须高于你要踢出的人"
+      success: "<red>%player% 已被踢出公会"
+      target: "<red>你已被踢出公会"
+    leave:
+      error:
+        owner: "<red>作为所有者你不能离开公会。请先将所有权转给他人，或解散公会"
+      success: "<red>你已离开你的公会"
+    join:
+      success: "<green>你已加入公会 <dark_green>%guild%"
+
+  chat:
+    enabled: "<green>公会聊天已开启"
+    disabled: "<green>公会聊天已关闭"
+    mode_changed: "<green>聊天模式已设为：<gold>%mode%"
+    guild_format: "<gray>[公会] %rank% <reset><gray>%player% <white>➤</white> %message%"
+    ally_format: "<gray>[同盟] %rank% <reset><gray>%player% <white>➤</white> %message%"
+
+  members:
+    invite:
+      sent: "<green>已邀请 <gold>%player%</gold> 加入公会"
+      revoked: "<yellow>已撤回对 <gold>%player%</gold> 的邀请"
+      received: "<green>你被邀请加入公会 <dark_green>%guild%<green>。输入 <white><bold><click:run_command:'/guild join %guild%'>/guild join %guild%</click></bold><hover:show_text:'<green>点击接受'></hover><green> 或点击接受。"
+    join: "<green>%player% 加入了公会"
+    leave: "<yellow>%player% 离开了公会"
+
+  bank:
+    balance: "<green>公会余额：<white><bold>%amount%"
+    deposit:
+      success: "<green>已成功存入 <gold>%amount%</gold>。新余额：<gold>%balance%"
+    withdraw:
+      success: "<green>已成功取出 <gold>%amount%</gold>。新余额：<gold>%balance%"
+    insufficient_funds: "<red>余额不足！"
+    economy_disabled: "<red>经济系统当前已禁用！"
+    player_insufficient_funds: "<red>你的钱不够！需要：<gold>%amount%</gold>，余额：<gold>%balance%"
+
+  home:
+    teleport: "<green>已传送到公会据点"
+    set: "<green>公会据点已设置"
+    delete: "<green>公会据点已移除"
+    not_set: "<red>尚未设置公会据点"
+
+  info:
+    header: "<dark_gray><bold>公会信息：<gold><bold>%guild%"
+    created: "<dark_gray>创建于 %date%"
+    rank_format: "%rank%：<white>%players%"
+    alliances: "<gold><bold>同盟：<white>%alliances%"
+
+  list:
+    header: "<gold><bold>在线公会列表（<white>%page%<gold>/<white>%maxpage%<gold>）"
+    format: "<white><bold>%guild% <yellow>- <white>%online%/%total% 在线"
+    footer: "<gold><strikethrough>                                        "
+    invalid_page: "<red>页码无效。最大页码：%maxpage%"
+
+  logs:
+    header: "<gold><bold>公会日志（<white>%page%<gold>/<white>%maxpage%<gold>）"
+    entry: "<yellow>- <white>%log%"
+    footer: "<gold><strikethrough>                                        "
+    empty: "<yellow>该公会暂无日志。"
+    guild_created: "公会由 %player% 创建"
+    bank_deposit: "%player% 存入了 %amount%。新余额：%balance%"
+    bank_withdraw: "%player% 取出了 %amount%。新余额：%balance%"
+    guild_disbanded: "公会被 %player% 解散"
+    chest: "仓库第 %page% 页（%players%）- 存入：%added%；取出：%removed%"
+    rank:
+      change: "%player% 已被 %by% %action%为 %rank%"
+    home:
+      set: "%player% 设置了公会据点位置"
+      delete: "%player% 删除了公会据点"
+
+  alliance:
+    accept: "<green>已与 <gold>%guild%</gold> 结成同盟"
+    remove: "<yellow>与 <gold>%guild%</gold> 的同盟已解除"
+    request:
+      sent: "<green>已向 <gold>%guild%</gold> 发送结盟请求"
+    formed: "<green>你们现在与公会 <gold>%guild%</gold> 结盟了"
+    request_received: "<green>公会 <dark_green>%guild%<green> 想要结盟。输入 <white><bold><click:run_command:'/guild alliance accept %guild%'>/guild alliance accept %guild%</click></bold><hover:show_text:'<green>点击接受'></hover><green> 或点击接受。"
+    ended: "<yellow>与 <gold>%guild%</gold> 的同盟已结束"
+
+  errors:
+    no_permission: "<red>你没有权限执行此操作！"
+    not_guild_member: "<red>你不是任何公会的成员！"
+    player_not_found: "<red>找不到该玩家！"
+    guild_not_found: "<red>找不到该公会！"
+    self_already_in_guild: "<red>你已经在一个公会中了！"
+    already_in_guild: "<red>该玩家已经在一个公会中了！"
+    not_invited: "<red>你没有收到该公会的邀请！"
+    insufficient_rank: "<red>你的职位太低，无法执行此操作！"
+    specify_guild: "<red>请指定公会名称"
+    player_not_in_guild: "<red>该玩家不在你的公会中！"
+    economy_disabled: "<red>经济系统当前已禁用！"
+    already_guild_owner: "<red>你已经是公会所有者了！"
+    already_allied: "<red>你们已经与该公会结盟了！"
+    rank_name_length: "<red>职位名称长度必须在 2 到 64 个字符之间"
+    rank_already_exists: "<red>已存在同名职位"
+    rank_not_empty: "<red>无法删除仍有成员的职位"
+    rank_too_high: "<red>你的职位太低，无法管理该职位"
+    target_rank_too_high: "<red>你的职位太低，无法管理该玩家的职位"
+    need_positive_amount: "<red>金额必须为正数"
+    cannot_self_ally: "<red>你不能与自己的公会结盟"
+    alliance_invite_already_sent: "<red>已向该公会发送过结盟请求"
+    not_guild_owner: "<red>只有公会所有者才能执行此操作"
+    not_allied: "<red>你们没有与该公会结盟"
+    player_not_invited: "<red>该玩家未被邀请"
+    already_lowest_rank: "<red>该玩家已是最低职位"
+    already_highest_rank: "<red>该玩家已是最高职位"
+    cannot_demote_owner: "<red>创始人不能被降级。请使用 /guild transfer 更换创始人。"
+    rank_not_found: "<red>该职位已不存在"
+
+  # Names of the rank permissions, in the ranks menu
+  permissions:
+    kick_member: "踢出成员"
+    invite_member: "邀请成员"
+    manage_lands: "管理领地"
+    promote_member: "晋升成员"
+    demote_member: "降级成员"
+    manage_home: "管理据点"
+    bank_withdraw: "从银行取款"
+    manage_alliances: "管理同盟"
+    manage_ranks: "管理职位"
+    chest_deposit: "存入公会仓库"
+    chest_withdraw: "从公会仓库取出"
+
+  # %msguilds_name% for a player in no guild
+  placeholders:
+    no_guild: "无"
+guilds:
+  alliance_end_confirm:
+    ally:
+      lore: <gray>其成员将离开你们的同盟聊天。
+    confirm:
+      title: <green>解除同盟
+    title: <dark_red>解除这个同盟？
+  alliance_offer:
+    buttons:
+      offer:
+        label: 提议
+    inputs:
+      guild:
+        label: 公会名称
+    title: 提议结盟
+  alliances:
+    alliances:
+      lore: |-
+        <gray>已提议结盟，等待回复
+        <gray>成员：<white>{a.members} <dark_gray>（{a.online} 在线）
+      states:
+        "0":
+          lore: |-
+            <green>已结盟
+            <gray>成员：<white>{a.members} <dark_gray>（{a.online} 在线）
+            {a.can_manage ? "\n<red>点击：解除同盟" : ""}
+        "1":
+          lore: |-
+            <gold>向你的公会提议结盟
+            <gray>成员：<white>{a.members} <dark_gray>（{a.online} 在线）
+            {a.can_manage ? "\n<green>点击：接受" : ""}
+    offer:
+      states:
+        "0":
+          lore: "<gray>点击：输入公会名称"
+          title: <dark_green><bold>提议结盟
+      title: <red>你无法管理同盟
+    title: <dark_aqua>公会同盟
+  common:
+    ask_your_guilds_owner: <gray>请向公会所有者申请该权限。
+    back: <gray>返回
+    cancel: 取消
+    cancel_red: <red>取消
+    close: <red>关闭
+    next: <yellow>下一页
+    previous: <yellow>上一页
+  disband_confirm:
+    confirm:
+      title: <green>解散
+    guild:
+      lore: |-
+        <red>其成员、银行和领地都将失去。
+        <red>此操作无法撤销。
+    title: <dark_red>解散你的公会？
+  kick:
+    body:
+      "0":
+        text: <gray>将 <white>{target}<gray> 踢出公会？
+    buttons:
+      cancel:
+        label: <gray>取消
+      kick:
+        label: <red>踢出
+    title: 踢出成员
+  main:
+    alliances:
+      lore: |-
+        <gray>盟友：<white>{g.allies}
+        {g.alliance_offers > 0 ? "<gold>" + g.alliance_offers + " 个结盟提议待回复" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>盟友：<white>{info[0].allies}
+            {info[0].alliance_offers > 0 ? "<gold>" + info[0].alliance_offers + " 个结盟提议待回复" : ""}
+      title: <yellow>同盟
+    bank:
+      lore: |-
+        <gray>余额：<white>{g.balance}
+
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      lore_gray: |-
+        <gray>/g bank deposit <amount>
+        <gray>/g bank withdraw <amount>
+      title: <yellow>银行
+      title_yellow: "<yellow>银行：<white>{info[0].balance}"
+    chat:
+      lore: |-
+        <gray>你的消息发给所有人。
+
+        <green>点击：公会聊天
+      states:
+        "0":
+          lore: |-
+            <gray>你的消息只发给你的公会。
+
+            <green>点击：同盟聊天
+          title: "<yellow>聊天：<green>公会"
+        "1":
+          lore: |-
+            <gray>你的消息发给你的公会及其盟友。
+
+            <green>点击：公共聊天
+          title: "<yellow>聊天：<aqua>同盟"
+      title: "<yellow>聊天：<white>公共"
+    chest:
+      lore: "<gray>页数：<white>{g.chest_pages}"
+      lore_gray: "<gray>页数：<white>{info[0].chest_pages}"
+      title: <yellow>公会仓库
+    guild:
+      lore: |-
+        {g.max_level > 1 ? "<gray>等级：<white>" + g.level + "<gray>/" + g.max_level : ""}
+        <gray>成员：<white>{g.members}<gray>/{g.max_members} <dark_gray>（{g.online} 在线）
+        <gray>银行：<white>{g.balance}
+        <gray>创始人：<white>{g.owner}
+        <gray>你的职位：{g.rank}
+        <gray>创建于：<white>{g.created}
+      lore_2: |-
+        {info[0].max_level > 1 ? "<gray>等级：<white>" + info[0].level + "<gray>/" + info[0].max_level : ""}
+        <gray>成员：<white>{info[0].members}<gray>/{info[0].max_members} <dark_gray>（{info[0].online} 在线）
+        <gray>银行：<white>{info[0].balance}
+        <gray>创始人：<white>{info[0].owner}
+        <gray>你的职位：{info[0].rank}
+        <gray>创建于：<white>{info[0].created}
+    home:
+      lore: "<gray>点击：传送过去"
+      title: <yellow>据点
+    logs:
+      lore: <gray>公会最近的操作。
+      title: <yellow>日志
+    member_count:
+      lore: <gray>{info[0].online} 在线
+      title: "<yellow>成员：<white>{info[0].members}<gray>/{info[0].max_members}"
+    members:
+      lore: |-
+        <gray>查看成员，晋升、
+        <gray>降级或踢出他们。
+      title: <yellow>成员
+    ranks:
+      lore: <gray>公会的职位和权限。
+      title: <yellow>职位
+    title: 公会
+  members:
+    list:
+      lore: |-
+        <gray>职位：{m.rank}
+        {(m.online ? "<green>在线" : "<gray>离线") + (m.can_promote || m.can_demote || m.can_kick ? "\n" : "") + (m.can_promote ? "\n<yellow>左键 <gray>：晋升" : "") + (m.can_demote ? "\n<yellow>右键 <gray>：降级" : "") + (m.can_kick ? "\n<red>Shift + 右键 <gray>：踢出" : "")}
+      lore_gray: |-
+        <gray>职位：{m.rank}
+        {m.online ? "<green>在线" : "<gray>离线"}
+
+        {m.can_promote ? "<yellow>轻触 <gray>：晋升" : ""}
+      states:
+        "0":
+          lore: |-
+            <gray>职位：{m.rank}
+            {m.online ? "<green>在线" : "<gray>离线"}
+
+            {m.can_demote ? "<yellow>轻触 <gray>：降级" : ""}
+        "1":
+          lore: |-
+            <gray>职位：{m.rank}
+            {m.online ? "<green>在线" : "<gray>离线"}
+
+            {m.can_kick ? "<red>轻触 <gray>：踢出" : ""}
+    mode:
+      lore: <gray>轻触以更改轻触成员时的操作。
+      states:
+        "0":
+          title: "<yellow>轻触：<white>降级"
+        "1":
+          title: "<yellow>轻触：<white>踢出"
+      title: "<yellow>轻触：<white>晋升"
+    next:
+      states:
+        "0":
+          title: <yellow>下一页
+    previous:
+      states:
+        "0":
+          title: <yellow>上一页
+    title: 公会成员
+  rank_create:
+    buttons:
+      create:
+        label: 添加
+    inputs:
+      name:
+        label: 名称（2 到 64 个字符，可用 MiniMessage）
+    title: 添加职位
+  rank_delete_confirm:
+    confirm:
+      title: <green>删除
+    rank:
+      lore: |-
+        <gray>成员：<white>{r.members}
+        <gray>只能删除没有成员的职位。
+    title: <dark_red>删除这个职位？
+  rank_permissions:
+    back:
+      title: <red>返回
+    delete:
+      lore: <gray>只能删除没有成员的职位。
+      title: <red>删除职位
+    move_down:
+      title: <yellow>下移职位
+    move_up:
+      title: <yellow>上移职位
+    permissions:
+      lore: <aqua>[点击] <white>授予
+      lore_aqua: <aqua>[轻触] <white>授予
+      states:
+        "0":
+          lore: <aqua>[点击] <white>撤销
+          lore_aqua: <aqua>[轻触] <white>撤销
+    rank:
+      lore: "<gray>成员：<white>{r.members}"
+      lore_gray: "<gray>成员：<white>{info[0].members}"
+    rename:
+      title: <dark_green><bold>重命名职位
+    title: <dark_purple>职位权限
+  rank_rename:
+    buttons:
+      rename:
+        label: 重命名
+    inputs:
+      name:
+        label: 新名称（2 到 64 个字符，可用 MiniMessage）
+    title: 重命名职位
+  ranks:
+    access:
+      states:
+        "0":
+          title: <red>你无法管理职位
+    add_rank:
+      title: <dark_green><bold>添加职位
+      title_dark_green: <dark_green><bold>添加职位
+    ranks:
+      lore: |-
+        <gray>成员：<white>{r.members}
+
+        <aqua>[左键] <white>管理权限
+        <aqua>[右键] <white>删除职位
+
+        <aqua>[Shift + 左键] <white>下移
+        <aqua>[Shift + 右键] <white>上移
+      lore_gray: |-
+        <gray>成员：<white>{r.members}
+
+        <aqua>[轻触] <white>权限、顺序、删除
+    title: <dark_purple>公会职位

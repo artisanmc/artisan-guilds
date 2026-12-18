@@ -8,7 +8,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.6.list
-      title: { en: "Guild alliances", fr: "Alliances de la guilde", es: "Alianzas del gremio", pt: "Alianças da guilda", de: "Gildenbündnisse", ru: "Союзы гильдии", pl: "Sojusze gildii" }
+      title: { en: "Guild alliances", fr: "Alliances de la guilde", es: "Alianzas del gremio", pt: "Alianças da guilda", de: "Gildenbündnisse", ru: "Союзы гильдии", pl: "Sojusze gildii", zh: "公会同盟" }
 size: 54
 vanilla_texture: false
 inputs:
@@ -88,13 +88,13 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_alliances == "true"'
-        component: { name: buttons/button, text: { en: Offer, fr: Proposer, es: "Ofrecer", pt: "Propor", de: "Anbieten", ru: "Предложить", pl: "Zaproponuj" } }
+        component: { name: buttons/button, text: { en: Offer, fr: Proposer, es: "Ofrecer", pt: "Propor", de: "Anbieten", ru: "Предложить", pl: "Zaproponuj", zh: "提议" } }
         title: "{i18n:guilds.alliances.offer.states.0.title}"
         lore: "{i18n:guilds.alliances.offer.states.0.lore}"
         click:
           left:
             - open_dialog: alliance_offer
-    component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Offer, fr: Proposer, es: "Ofrecer", pt: "Propor", de: "Anbieten", ru: "Предложить", pl: "Zaproponuj" } }
+    component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Offer, fr: Proposer, es: "Ofrecer", pt: "Propor", de: "Anbieten", ru: "Предложить", pl: "Zaproponuj", zh: "提议" } }
     title: "{i18n:guilds.alliances.offer.title}"
     lore: "{i18n:guilds.common.ask_your_guilds_owner}"
   - id: close

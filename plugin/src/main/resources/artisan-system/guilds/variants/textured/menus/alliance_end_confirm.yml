@@ -7,7 +7,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.3.confirm
-      title: { en: "<dark_red>End this alliance?", fr: "<dark_red>Rompre cette alliance ?", es: "<dark_red>¿Terminar esta alianza?", pt: "<dark_red>Encerrar esta aliança?", de: "<dark_red>Dieses Bündnis beenden?", ru: "<dark_red>Разорвать этот союз?", pl: "<dark_red>Zakończyć ten sojusz?" }
+      title: { en: "<dark_red>End this alliance?", fr: "<dark_red>Rompre cette alliance ?", es: "<dark_red>¿Terminar esta alianza?", pt: "<dark_red>Encerrar esta aliança?", de: "<dark_red>Dieses Bündnis beenden?", ru: "<dark_red>Разорвать этот союз?", pl: "<dark_red>Zakończyć ten sojusz?", zh: "<dark_red>解除这个同盟？" }
 size: 27
 vanilla_texture: false
 inputs:
@@ -26,7 +26,7 @@ elements:
     lore: "{i18n:guilds.alliance_end_confirm.ally.lore}"
   - id: confirm
     positions: "19-21"
-    component: { name: buttons/button.danger, text: { en: End, fr: Rompre, es: "Terminar", pt: "Encerrar", de: "Beenden", ru: "Разорвать", pl: "Zakończ" } }
+    component: { name: buttons/button.danger, text: { en: End, fr: Rompre, es: "Terminar", pt: "Encerrar", de: "Beenden", ru: "Разорвать", pl: "Zakończ", zh: "解除" } }
     title: "{i18n:guilds.alliance_end_confirm.confirm.title}"
     click:
       left:
@@ -34,7 +34,7 @@ elements:
         - open_previous_menu
   - id: cancel
     positions: "23-25"
-    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler, es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" } }
+    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler, es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj", zh: "取消" } }
     title: "{i18n:guilds.common.cancel_red}"
     click:
       left:
