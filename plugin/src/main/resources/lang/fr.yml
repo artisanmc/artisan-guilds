@@ -204,6 +204,7 @@ messages:
     no_guild: "aucune"
 guilds:
   alliance_end_confirm:
+    end_text: "Rompre"
     ally:
       lore: <gray>Ses membres quittent ton chat d'alliance.
     confirm:
@@ -218,6 +219,7 @@ guilds:
         label: Nom de la guilde
     title: Proposer une alliance
   alliances:
+    title_textured: "Alliances de la guilde"
     alliances:
       lore: |-
         <gray>Alliance proposée, en attente de réponse
@@ -249,6 +251,7 @@ guilds:
     next: <yellow>Suivant
     previous: <yellow>Précédent
   disband_confirm:
+    disband_text: "Dissoudre"
     confirm:
       title: <green>Dissoudre
     guild:
@@ -267,6 +270,15 @@ guilds:
         label: <red>Exclure
     title: Exclure un membre
   main:
+    alliances_text: "Alliances"
+    allies_text: "Alliés"
+    chest_text: "Coffre"
+    guild_text: "Guilde"
+    home_text: "Home"
+    log_text: "Journal"
+    members_text: "Membres"
+    public_text: "Public"
+    ranks_text: "Grades"
     alliances:
       lore: |-
         <gray>Alliés : <white>{g.allies}
@@ -393,6 +405,7 @@ guilds:
         label: Nom (2 à 64 caractères, MiniMessage accepté)
     title: Ajouter un rang
   rank_delete_confirm:
+    delete_text: "Supprimer"
     confirm:
       title: <green>Supprimer
     rank:
@@ -401,6 +414,7 @@ guilds:
         <gray>Seul un grade sans membre peut être supprimé.
     title: <dark_red>Supprimer ce grade ?
   rank_permissions:
+    title_textured: "Permissions du grade"
     back:
       title: <red>Retour
     delete:
@@ -432,6 +446,7 @@ guilds:
         label: Nouveau nom (2 à 64 caractères, MiniMessage accepté)
     title: Renommer le rang
   ranks:
+    title_textured: "Grades de la guilde"
     access:
       states:
         "0":

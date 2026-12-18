@@ -203,6 +203,7 @@ messages:
     no_guild: "keine"
 guilds:
   alliance_end_confirm:
+    end_text: "Beenden"
     ally:
       lore: <gray>Seine Mitglieder verlassen deinen Bündnis-Chat.
     confirm:
@@ -217,6 +218,7 @@ guilds:
         label: Name der Gilde
     title: Ein Bündnis anbieten
   alliances:
+    title_textured: "Gildenbündnisse"
     alliances:
       lore: |-
         <gray>Bündnis angeboten, wartet auf Antwort
@@ -248,6 +250,7 @@ guilds:
     next: <yellow>Weiter
     previous: <yellow>Zurück
   disband_confirm:
+    disband_text: "Auflösen"
     confirm:
       title: <green>Auflösen
     guild:
@@ -266,6 +269,15 @@ guilds:
         label: <red>Rauswerfen
     title: Ein Mitglied rauswerfen
   main:
+    alliances_text: "Bündnisse"
+    allies_text: "Verbündete"
+    chest_text: "Truhe"
+    guild_text: "Gilde"
+    home_text: "Zuhause"
+    log_text: "Protokoll"
+    members_text: "Mitglieder"
+    public_text: "Öffentlich"
+    ranks_text: "Ränge"
     alliances:
       lore: |-
         <gray>Verbündete: <white>{g.allies}
@@ -392,6 +404,7 @@ guilds:
         label: Name (2 bis 64 Zeichen, MiniMessage erlaubt)
     title: Einen Rang hinzufügen
   rank_delete_confirm:
+    delete_text: "Löschen"
     confirm:
       title: <green>Löschen
     rank:
@@ -400,6 +413,7 @@ guilds:
         <gray>Nur ein Rang ohne Mitglieder kann gelöscht werden.
     title: <dark_red>Diesen Rang löschen?
   rank_permissions:
+    title_textured: "Rangberechtigungen"
     back:
       title: <red>Zurück
     delete:
@@ -431,6 +445,7 @@ guilds:
         label: Neuer Name (2 bis 64 Zeichen, MiniMessage erlaubt)
     title: Rang umbenennen
   ranks:
+    title_textured: "Gildenränge"
     access:
       states:
         "0":
