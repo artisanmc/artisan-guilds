@@ -5,13 +5,13 @@ sidebar:
   order: 0
 ---
 
-Artisan Guilds (formerly MSGuilds) lets players create guilds, invite members, give them ranks with
-permissions, share a bank, a home and a chest, chat between members and allies, and level the guild up.
-The menus are Artisan menus, edited in the editor. With ArtisanGuildQuests, guilds get quests of their own.
+Players can form guilds, assign ranks and share a bank, chest and home.
+
+Set member limits by guild level or use ArtisanGuildQuests to unlock levels through quests.
 
 ## Requirements
 
-| | |
+| Requirement | Details |
 |---|---|
 | Server | Paper 1.21 or newer (not Folia) |
 | Java | 21 |
@@ -19,10 +19,14 @@ The menus are Artisan menus, edited in the editor. With ArtisanGuildQuests, guil
 | Optional | Vault and an economy plugin (the guild bank) |
 | ArtisanGuildQuests | Needs Artisan Quests and Artisan Guilds |
 
-## Where to go next
+## Set up the module
 
-- [Install it](install/).
+- [Install the module](install/).
 - [Settings](configuration/settings/) (language, chest switch, levels).
 - [Commands and permissions](commands/), [placeholders](placeholders/).
-- Worked cases: [levels that grow the guild](recipes/levels/), [a guild level ladder](recipes/guild-quests/),
-  [a guild chest on one server](recipes/chest-one-server/).
+
+## Examples
+
+- [Levels that grow the guild](recipes/levels/)
+- [A guild level ladder](recipes/guild-quests/)
+- [A guild chest on one server](recipes/chest-one-server/)
