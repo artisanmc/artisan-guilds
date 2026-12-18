@@ -203,6 +203,7 @@ messages:
     no_guild: "brak"
 guilds:
   alliance_end_confirm:
+    end_text: "Zakończ"
     ally:
       lore: <gray>Jego członkowie opuszczą twój czat sojuszu.
     confirm:
@@ -217,6 +218,7 @@ guilds:
         label: Nazwa gildii
     title: Zaproponuj sojusz
   alliances:
+    title_textured: "Sojusze gildii"
     alliances:
       lore: |-
         <gray>Sojusz zaproponowany, czeka na odpowiedź
@@ -248,6 +250,7 @@ guilds:
     next: <yellow>Następna
     previous: <yellow>Poprzednia
   disband_confirm:
+    disband_text: "Rozwiąż"
     confirm:
       title: <green>Rozwiąż
     guild:
@@ -266,6 +269,15 @@ guilds:
         label: <red>Wyrzuć
     title: Wyrzuć członka
   main:
+    alliances_text: "Sojusze"
+    allies_text: "Sojusznicy"
+    chest_text: "Skrzynia"
+    guild_text: "Gildia"
+    home_text: "Dom"
+    log_text: "Dziennik"
+    members_text: "Członkowie"
+    public_text: "Publiczny"
+    ranks_text: "Rangi"
     alliances:
       lore: |-
         <gray>Sojusznicy: <white>{g.allies}
@@ -392,6 +404,7 @@ guilds:
         label: Nazwa (od 2 do 64 znaków, MiniMessage dozwolony)
     title: Dodaj rangę
   rank_delete_confirm:
+    delete_text: "Usuń"
     confirm:
       title: <green>Usuń
     rank:
@@ -400,6 +413,7 @@ guilds:
         <gray>Usunąć można tylko rangę bez członków.
     title: <dark_red>Usunąć tę rangę?
   rank_permissions:
+    title_textured: "Uprawnienia rangi"
     back:
       title: <red>Wróć
     delete:
@@ -431,6 +445,7 @@ guilds:
         label: Nowa nazwa (od 2 do 64 znaków, MiniMessage dozwolony)
     title: Zmień nazwę rangi
   ranks:
+    title_textured: "Rangi gildii"
     access:
       states:
         "0":

@@ -203,6 +203,7 @@ messages:
     no_guild: "none"
 guilds:
   alliance_end_confirm:
+    end_text: "End"
     ally:
       lore: <gray>Its members leave your alliance chat.
     confirm:
@@ -217,6 +218,7 @@ guilds:
         label: Name of the guild
     title: Offer an alliance
   alliances:
+    title_textured: "Guild alliances"
     alliances:
       lore: |-
         <gray>Alliance offered, waiting for an answer
@@ -248,6 +250,7 @@ guilds:
     next: <yellow>Next
     previous: <yellow>Previous
   disband_confirm:
+    disband_text: "Disband"
     confirm:
       title: <green>Disband
     guild:
@@ -266,6 +269,15 @@ guilds:
         label: <red>Kick
     title: Kick a member
   main:
+    alliances_text: "Alliances"
+    allies_text: "Allies"
+    chest_text: "Chest"
+    guild_text: "Guild"
+    home_text: "Home"
+    log_text: "Log"
+    members_text: "Members"
+    public_text: "Public"
+    ranks_text: "Ranks"
     alliances:
       lore: |-
         <gray>Allies: <white>{g.allies}
@@ -392,6 +404,7 @@ guilds:
         label: Name (2 to 64 characters, MiniMessage allowed)
     title: Add a rank
   rank_delete_confirm:
+    delete_text: "Delete"
     confirm:
       title: <green>Delete
     rank:
@@ -400,6 +413,7 @@ guilds:
         <gray>Only a rank without members can be deleted.
     title: <dark_red>Delete this rank?
   rank_permissions:
+    title_textured: "Rank permissions"
     back:
       title: <red>Back
     delete:
@@ -431,6 +445,7 @@ guilds:
         label: New name (2 to 64 characters, MiniMessage allowed)
     title: Rename the rank
   ranks:
+    title_textured: "Guild ranks"
     access:
       states:
         "0":

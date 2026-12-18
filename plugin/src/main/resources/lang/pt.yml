@@ -203,6 +203,7 @@ messages:
     no_guild: "nenhuma"
 guilds:
   alliance_end_confirm:
+    end_text: "Encerrar"
     ally:
       lore: <gray>Os membros dela saem do seu chat de aliança.
     confirm:
@@ -217,6 +218,7 @@ guilds:
         label: Nome da guilda
     title: Propor uma aliança
   alliances:
+    title_textured: "Alianças da guilda"
     alliances:
       lore: |-
         <gray>Aliança proposta, aguardando resposta
@@ -248,6 +250,7 @@ guilds:
     next: <yellow>Próximo
     previous: <yellow>Anterior
   disband_confirm:
+    disband_text: "Dissolver"
     confirm:
       title: <green>Dissolver
     guild:
@@ -266,6 +269,15 @@ guilds:
         label: <red>Expulsar
     title: Expulsar um membro
   main:
+    alliances_text: "Alianças"
+    allies_text: "Aliados"
+    chest_text: "Baú"
+    guild_text: "Guilda"
+    home_text: "Base"
+    log_text: "Registro"
+    members_text: "Membros"
+    public_text: "Público"
+    ranks_text: "Cargos"
     alliances:
       lore: |-
         <gray>Aliados: <white>{g.allies}
@@ -392,6 +404,7 @@ guilds:
         label: Nome (de 2 a 64 caracteres, MiniMessage permitido)
     title: Adicionar um cargo
   rank_delete_confirm:
+    delete_text: "Excluir"
     confirm:
       title: <green>Excluir
     rank:
@@ -400,6 +413,7 @@ guilds:
         <gray>Só um cargo sem membros pode ser excluído.
     title: <dark_red>Excluir este cargo?
   rank_permissions:
+    title_textured: "Permissões do cargo"
     back:
       title: <red>Voltar
     delete:
@@ -431,6 +445,7 @@ guilds:
         label: Novo nome (de 2 a 64 caracteres, MiniMessage permitido)
     title: Renomear o cargo
   ranks:
+    title_textured: "Cargos da guilda"
     access:
       states:
         "0":

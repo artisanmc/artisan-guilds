@@ -6,7 +6,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.6.list
-      title: { en: "Guild members", fr: "Membres de la guilde", es: "Miembros del gremio", pt: "Membros da guilda", de: "Gildenmitglieder", ru: "Участники гильдии", pl: "Członkowie gildii", zh: "公会成员" }
+      title: "{i18n:guilds.members.title}"
 size: 54
 vanilla_texture: false
 inputs:

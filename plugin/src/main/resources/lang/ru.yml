@@ -203,6 +203,7 @@ messages:
     no_guild: "нет"
 guilds:
   alliance_end_confirm:
+    end_text: "Разорвать"
     ally:
       lore: <gray>Его участники покинут ваш союзный чат.
     confirm:
@@ -217,6 +218,7 @@ guilds:
         label: Название гильдии
     title: Предложить союз
   alliances:
+    title_textured: "Союзы гильдии"
     alliances:
       lore: |-
         <gray>Союз предложен, ждём ответа
@@ -248,6 +250,7 @@ guilds:
     next: <yellow>Далее
     previous: <yellow>Назад
   disband_confirm:
+    disband_text: "Распустить"
     confirm:
       title: <green>Распустить
     guild:
@@ -266,6 +269,15 @@ guilds:
         label: <red>Исключить
     title: Исключить участника
   main:
+    alliances_text: "Союзы"
+    allies_text: "Союзники"
+    chest_text: "Сундук"
+    guild_text: "Гильдия"
+    home_text: "Дом"
+    log_text: "Журнал"
+    members_text: "Участники"
+    public_text: "Общий"
+    ranks_text: "Ранги"
     alliances:
       lore: |-
         <gray>Союзники: <white>{g.allies}
@@ -392,6 +404,7 @@ guilds:
         label: Название (от 2 до 64 символов, можно MiniMessage)
     title: Добавить ранг
   rank_delete_confirm:
+    delete_text: "Удалить"
     confirm:
       title: <green>Удалить
     rank:
@@ -400,6 +413,7 @@ guilds:
         <gray>Удалить можно только ранг без участников.
     title: <dark_red>Удалить этот ранг?
   rank_permissions:
+    title_textured: "Права ранга"
     back:
       title: <red>Назад
     delete:
@@ -431,6 +445,7 @@ guilds:
         label: Новое название (от 2 до 64 символов, можно MiniMessage)
     title: Переименовать ранг
   ranks:
+    title_textured: "Ранги гильдии"
     access:
       states:
         "0":

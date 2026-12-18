@@ -8,7 +8,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.6.list
-      title: { en: "Guild ranks", fr: "Grades de la guilde", es: "Rangos del gremio", pt: "Cargos da guilda", de: "Gildenränge", ru: "Ранги гильдии", pl: "Rangi gildii", zh: "公会职位" }
+      title: "{i18n:guilds.ranks.title_textured}"
 size: 54
 vanilla_texture: false
 inputs:
@@ -110,10 +110,10 @@ elements:
     states:
       - if:
           - expression: 'viewer[0].can_manage_ranks == "false"'
-        component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: { en: Add, fr: Ajouter, es: "Añadir", pt: "Adicionar", de: "Hinzufügen", ru: "Добавить", pl: "Dodaj", zh: "添加" } }
+        component: { name: buttons/button.off, icon: icons/small/lock, text_anchor: right, text: "{i18n:guilds.rank_create.buttons.create.label}" }
         title: "{i18n:guilds.ranks.access.states.0.title}"
         lore: "{i18n:guilds.common.ask_your_guilds_owner}"
-    component: { name: buttons/button, text: { en: Add, fr: Ajouter, es: "Añadir", pt: "Adicionar", de: "Hinzufügen", ru: "Добавить", pl: "Dodaj", zh: "添加" } }
+    component: { name: buttons/button, text: "{i18n:guilds.rank_create.buttons.create.label}" }
     title: "{i18n:guilds.ranks.add_rank.title_dark_green}"
     click:
       left:

@@ -42,7 +42,7 @@ elements:
     lore: "{i18n:guilds.main.guild.lore_2}"
   - id: members
     positions: "9-11,18-20"
-    component: { name: boxes/card, icon: icons/people, text: { en: Members, fr: Membres, es: "Miembros", pt: "Membros", de: "Mitglieder", ru: "Участники", pl: "Członkowie", zh: "成员" } }
+    component: { name: boxes/card, icon: icons/people, text: "{i18n:guilds.main.members_text}" }
     title: "{i18n:guilds.main.members.title}"
     lore: "{i18n:guilds.main.members.lore}"
     click:
@@ -50,7 +50,7 @@ elements:
         - module_command: { command: "guilds:guild.members" }
   - id: ranks
     positions: "12-14,21-23"
-    component: { name: boxes/card, icon: icons/medal, text: { en: Ranks, fr: Grades, es: "Rangos", pt: "Cargos", de: "Ränge", ru: "Ранги", pl: "Rangi", zh: "职位" } }
+    component: { name: boxes/card, icon: icons/medal, text: "{i18n:guilds.main.ranks_text}" }
     title: "{i18n:guilds.main.ranks.title}"
     lore: "{i18n:guilds.main.ranks.lore}"
     click:
@@ -62,13 +62,13 @@ elements:
       # Offers to answer: the card wears a red badge (a state replaces the whole display).
       - if:
           - expression: info[0].alliance_offers > 0
-        component: { name: boxes/card, icon: icons/banners, alert: true, text: { en: Alliances, fr: Alliances, es: "Alianzas", pt: "Alianças", de: "Bündnisse", ru: "Союзы", pl: "Sojusze", zh: "同盟" } }
+        component: { name: boxes/card, icon: icons/banners, alert: true, text: "{i18n:guilds.main.alliances_text}" }
         title: "{i18n:guilds.main.alliances.title}"
         lore: "{i18n:guilds.main.alliances.states.0.lore}"
         click:
           left:
             - module_command: { command: "guilds:guild.alliance" }
-    component: { name: boxes/card, icon: icons/banners, text: { en: Alliances, fr: Alliances, es: "Alianzas", pt: "Alianças", de: "Bündnisse", ru: "Союзы", pl: "Sojusze", zh: "同盟" } }
+    component: { name: boxes/card, icon: icons/banners, text: "{i18n:guilds.main.alliances_text}" }
     title: "{i18n:guilds.main.alliances.title}"
     lore: "{i18n:guilds.main.alliances.states.0.lore}"
     click:
@@ -76,7 +76,7 @@ elements:
         - module_command: { command: "guilds:guild.alliance" }
   - id: chest
     positions: "27-29,36-38"
-    component: { name: boxes/card, icon: icons/chest, text: { en: Chest, fr: Coffre, es: "Cofre", pt: "Baú", de: "Truhe", ru: "Сундук", pl: "Skrzynia", zh: "仓库" } }
+    component: { name: boxes/card, icon: icons/chest, text: "{i18n:guilds.main.chest_text}" }
     title: "{i18n:guilds.main.chest.title}"
     lore: "{i18n:guilds.main.chest.lore_gray}"
     click:
@@ -85,7 +85,7 @@ elements:
   - id: home
     positions: "30-32,39-41"
     # "Home", in French too: "Résidence" is wider than the card.
-    component: { name: boxes/card, icon: icons/home, text: { en: Home, fr: Home, es: "Hogar", pt: "Base", de: "Zuhause", ru: "Дом", pl: "Dom", zh: "据点" } }
+    component: { name: boxes/card, icon: icons/home, text: "{i18n:guilds.main.home_text}" }
     title: "{i18n:guilds.main.home.title}"
     lore: "{i18n:guilds.main.home.lore}"
     click:
@@ -95,7 +95,7 @@ elements:
   # The log and the chat mode share the last card's place, one row each.
   - id: logs
     positions: "33-35"
-    component: { name: boxes/panel, icon: icons/small/book, text: { en: Log, fr: Journal, es: "Registro", pt: "Registro", de: "Protokoll", ru: "Журнал", pl: "Dziennik", zh: "日志" } }
+    component: { name: boxes/panel, icon: icons/small/book, text: "{i18n:guilds.main.log_text}" }
     title: "{i18n:guilds.main.logs.title}"
     lore: "{i18n:guilds.main.logs.lore}"
     click:
@@ -120,7 +120,7 @@ elements:
     states:
       - if:
           - expression: 'info[0].chat == "guild"'
-        component: { name: boxes/panel, icon: icons/small/chat.green, text: { en: Guild, fr: Guilde, es: "Gremio", pt: "Guilda", de: "Gilde", ru: "Гильдия", pl: "Gildia", zh: "公会" } }
+        component: { name: boxes/panel, icon: icons/small/chat.green, text: "{i18n:guilds.main.guild_text}" }
         title: "{i18n:guilds.main.chat.states.0.title}"
         lore: "{i18n:guilds.main.chat.states.0.lore}"
         click:
@@ -129,14 +129,14 @@ elements:
             - set_arg: { arg: refresh, value: "{info[0].chat}" }
       - if:
           - expression: 'info[0].chat == "ally"'
-        component: { name: boxes/panel, icon: icons/small/chat.blue, text: { en: Allies, fr: Alliés, es: "Aliados", pt: "Aliados", de: "Verbündete", ru: "Союзники", pl: "Sojusznicy", zh: "盟友" } }
+        component: { name: boxes/panel, icon: icons/small/chat.blue, text: "{i18n:guilds.main.allies_text}" }
         title: "{i18n:guilds.main.chat.states.1.title}"
         lore: "{i18n:guilds.main.chat.states.1.lore}"
         click:
           left:
             - module_command: { command: "guilds:guild.chat" }
             - set_arg: { arg: refresh, value: "{info[0].chat}" }
-    component: { name: boxes/panel, icon: icons/small/chat, text: { en: Public, fr: Public, es: "Público", pt: "Público", de: "Öffentlich", ru: "Общий", pl: "Publiczny", zh: "公共" } }
+    component: { name: boxes/panel, icon: icons/small/chat, text: "{i18n:guilds.main.public_text}" }
     title: "{i18n:guilds.main.chat.title}"
     lore: "{i18n:guilds.main.chat.lore}"
     click:
