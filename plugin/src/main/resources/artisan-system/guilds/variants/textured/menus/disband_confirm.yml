@@ -7,7 +7,7 @@ title:
   - kind: component
     component:
       name: artisan:screens/screen.3.confirm
-      title: { en: "<dark_red>Disband your guild?", fr: "<dark_red>Dissoudre votre guilde ?", es: "<dark_red>¿Disolver tu gremio?", pt: "<dark_red>Dissolver sua guilda?", de: "<dark_red>Deine Gilde auflösen?", ru: "<dark_red>Распустить гильдию?", pl: "<dark_red>Rozwiązać twoją gildię?" }
+      title: { en: "<dark_red>Disband your guild?", fr: "<dark_red>Dissoudre votre guilde ?", es: "<dark_red>¿Disolver tu gremio?", pt: "<dark_red>Dissolver sua guilda?", de: "<dark_red>Deine Gilde auflösen?", ru: "<dark_red>Распустить гильдию?", pl: "<dark_red>Rozwiązać twoją gildię?", zh: "<dark_red>解散你的公会？" }
 size: 27
 vanilla_texture: false
 inputs:
@@ -23,7 +23,7 @@ elements:
     lore: "{i18n:guilds.disband_confirm.guild.lore}"
   - id: confirm
     positions: "19-21"
-    component: { name: buttons/button.danger, text: { en: Disband, fr: Dissoudre, es: "Disolver", pt: "Dissolver", de: "Auflösen", ru: "Распустить", pl: "Rozwiąż" } }
+    component: { name: buttons/button.danger, text: { en: Disband, fr: Dissoudre, es: "Disolver", pt: "Dissolver", de: "Auflösen", ru: "Распустить", pl: "Rozwiąż", zh: "解散" } }
     title: "{i18n:guilds.disband_confirm.confirm.title}"
     click:
       left:
@@ -31,7 +31,7 @@ elements:
         - close_menu
   - id: cancel
     positions: "23-25"
-    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler, es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj" } }
+    component: { name: buttons/button.plain, text: { en: Cancel, fr: Annuler, es: "Cancelar", pt: "Cancelar", de: "Abbrechen", ru: "Отмена", pl: "Anuluj", zh: "取消" } }
     title: "{i18n:guilds.common.cancel_red}"
     click:
       left:
