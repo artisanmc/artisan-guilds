@@ -19,11 +19,12 @@ sidebar:
 
 ## What the first start writes
 
-| Path | What |
+| Path | Contents |
 |---|---|
 | `plugins/Artisan/modules/installed/guilds/settings/settings.yml` | [Settings](../configuration/settings/): language, guild chest switch (`chest.enabled`), levels |
 | `plugins/Artisan/modules/installed/guilds/menus/`, `dialogs/` | The guild, members, ranks and confirmation menus, rank dialogs |
-| `plugins/Artisan/modules/installed/guilds/variants/`, `assets/`, `components/` | The same menus for Bedrock players, and drawn with images for Java players who loaded the resource pack (Artisan's `bedrock` and `textured` menu variants decide who sees which; `/artisan variant` lets a player pick). The images are Artisan's base library: a pack that redraws the base redraws these menus. `assets/` holds the module's two own icons, `components/` the main window and the tiles of the alliance and rank lists, built on the base |
+| `plugins/Artisan/modules/installed/guilds/variants/` | Bedrock and textured [menu variants](../../artisan/editor/variants/) |
+| `assets/`, `components/` in the same module | Guild icons, windows and list tiles |
 | Tables `artisan_guilds_*` | Guilds, ranks, members, logs, alliances, chest |
 
 ## Coming from MSGuilds

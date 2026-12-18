@@ -5,10 +5,11 @@ sidebar:
   order: 1
 ---
 
-`plugins/Artisan/modules/installed/guilds/settings/settings.yml` is edited in the editor (the **guilds** folder,
-**Settings**), where the levels are a table: one row per level, **Add** appends the next one.
-Before Artisan 1.20 it was `data/settings.yml`: ArtisanGuilds moves that file and any former
-`plugins/ArtisanGuilds/config.yml` to `settings/` once, as they are.
+Set the XP threshold, member limit and chest size for each level in
+`plugins/Artisan/modules/installed/guilds/settings/settings.yml`.
+
+On upgrade, ArtisanGuilds moves legacy `data/settings.yml` and
+`plugins/ArtisanGuilds/config.yml` files to `settings/` once.
 
 ```yaml
 language: en
