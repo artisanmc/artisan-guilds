@@ -203,6 +203,7 @@ messages:
     no_guild: "无"
 guilds:
   alliance_end_confirm:
+    end_text: "解除"
     ally:
       lore: <gray>其成员将离开你们的同盟聊天。
     confirm:
@@ -217,6 +218,7 @@ guilds:
         label: 公会名称
     title: 提议结盟
   alliances:
+    title_textured: "公会同盟"
     alliances:
       lore: |-
         <gray>已提议结盟，等待回复
@@ -248,6 +250,7 @@ guilds:
     next: <yellow>下一页
     previous: <yellow>上一页
   disband_confirm:
+    disband_text: "解散"
     confirm:
       title: <green>解散
     guild:
@@ -266,6 +269,15 @@ guilds:
         label: <red>踢出
     title: 踢出成员
   main:
+    alliances_text: "同盟"
+    allies_text: "盟友"
+    chest_text: "仓库"
+    guild_text: "公会"
+    home_text: "据点"
+    log_text: "日志"
+    members_text: "成员"
+    public_text: "公共"
+    ranks_text: "职位"
     alliances:
       lore: |-
         <gray>盟友：<white>{g.allies}
@@ -392,6 +404,7 @@ guilds:
         label: 名称（2 到 64 个字符，可用 MiniMessage）
     title: 添加职位
   rank_delete_confirm:
+    delete_text: "删除"
     confirm:
       title: <green>删除
     rank:
@@ -400,6 +413,7 @@ guilds:
         <gray>只能删除没有成员的职位。
     title: <dark_red>删除这个职位？
   rank_permissions:
+    title_textured: "职位权限"
     back:
       title: <red>返回
     delete:
@@ -431,6 +445,7 @@ guilds:
         label: 新名称（2 到 64 个字符，可用 MiniMessage）
     title: 重命名职位
   ranks:
+    title_textured: "公会职位"
     access:
       states:
         "0":
