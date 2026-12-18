@@ -22,7 +22,7 @@ The menus are Artisan menus, edited in the editor. With ArtisanGuildQuests, guil
 ## Where to go next
 
 - [Install it](install/).
-- [Settings](configuration/settings/) (language, levels) and [config.yml](configuration/config-yml/).
+- [Settings](configuration/settings/) (language, chest switch, levels).
 - [Commands and permissions](commands/), [placeholders](placeholders/).
 - Worked cases: [levels that grow the guild](recipes/levels/), [a guild level ladder](recipes/guild-quests/),
   [a guild chest on one server](recipes/chest-one-server/).

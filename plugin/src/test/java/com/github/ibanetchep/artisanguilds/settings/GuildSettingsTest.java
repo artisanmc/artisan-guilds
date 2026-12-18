@@ -2,6 +2,7 @@ package com.github.ibanetchep.artisanguilds.settings;
 
 import com.github.ibanetchep.artisanguilds.api.GuildLevelInfo;
 import com.github.ibanetchep.artisanguilds.service.GuildLeveling;
+import net.artisanmc.modules.api.model.ModelField;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -14,6 +15,7 @@ import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GuildSettingsTest {
@@ -36,10 +38,21 @@ class GuildSettingsTest {
         assertFalse(Files.exists(folder.resolve(GuildSettings.MODEL_PATH)), "the screen names the model");
         YamlConfiguration settings = GuildSettings.load(folder.toFile(), jar(), logger);
         assertEquals("en", settings.getString("language"));
+        assertTrue(settings.getBoolean("chest.enabled", false));
         NavigableMap<Integer, GuildLevelInfo> levels = GuildLeveling.read(settings.getConfigurationSection("levels"), logger);
         assertEquals(11, levels.size());
         assertEquals(new GuildLevelInfo(2, 2, 7, 3, 1), levels.get(2));
         assertEquals(new GuildLevelInfo(10, 10, 30, 6, 5), levels.get(10));
+
+        ModelField chest = GuildSettings.declaration().getFields().stream()
+                .filter(f -> "chest".equals(f.getName()))
+                .findFirst().orElse(null);
+        assertNotNull(chest);
+        ModelField enabled = chest.getType().getFields().stream()
+                .filter(f -> "enabled".equals(f.getName()))
+                .findFirst().orElse(null);
+        assertNotNull(enabled);
+        assertEquals(true, enabled.getDefault());
     }
 
     @Test
@@ -56,18 +69,99 @@ class GuildSettingsTest {
     }
 
     @Test
-    void aConfigWithLevelsMovesItsLanguageAndLevelsEachSpelledOut() throws Exception {
+    void aConfigWithLevelsMovesItsLanguageChestAndLevelsEachSpelledOut() throws Exception {
         YamlConfiguration legacy = new YamlConfiguration();
-        legacy.loadFromString("language: fr_FR\nlevels:\n  0: {xp: 0, max-members: 4}\n"
+        legacy.loadFromString("language: fr_FR\nchest:\n  enabled: false\nlevels:\n  0: {xp: 0, max-members: 4}\n"
                 + "  1: {xp: 10, max-members: 8, chest-rows: 3, chest-pages: 1}\n  2: {xp: 20, max-members: 9}\n");
 
         assertTrue(GuildSettings.ensure(folder.toFile(), legacy, jar(), logger));
 
         YamlConfiguration settings = GuildSettings.load(folder.toFile(), jar(), logger);
         assertEquals("fr_FR", settings.getString("language"));
+        assertFalse(settings.getBoolean("chest.enabled", true));
         assertEquals(3, settings.getInt("levels.2.chest-rows"), "the inherited chest is written out");
         assertEquals(GuildLeveling.read(legacy.getConfigurationSection("levels"), logger),
                 GuildLeveling.read(settings.getConfigurationSection("levels"), logger));
+    }
+
+    @Test
+    void aSlimConfigMovesChestEnabledIntoAnExistingSettingsFileWithoutLosingComments() throws Exception {
+        Path moduleDir = folder.resolve("module");
+        Files.createDirectories(moduleDir.resolve("settings"));
+        Files.writeString(moduleDir.resolve(GuildSettings.PATH),
+                "# Custom comment\nlanguage: fr\nlevels:\n  0: {xp: 0, max-members: 3}\n");
+
+        Path dataDir = folder.resolve("ArtisanGuilds");
+        Files.createDirectories(dataDir);
+        Files.writeString(dataDir.resolve("config.yml"), "config-version: 2\nchest:\n  enabled: false\n");
+
+        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+
+        assertFalse(Files.exists(dataDir), "empty plugin folder removed after moving config.yml");
+        String written = Files.readString(moduleDir.resolve(GuildSettings.PATH));
+        assertTrue(written.contains("# Custom comment"));
+        YamlConfiguration settings = GuildSettings.load(moduleDir.toFile(), jar(), logger);
+        assertEquals("fr", settings.getString("language"));
+        assertFalse(settings.getBoolean("chest.enabled", true));
+        assertEquals(3, settings.getInt("levels.0.max-members"));
+    }
+
+    @Test
+    void aSlimConfigMovesChestEnabledWhenSettingsAreAbsentYet() throws Exception {
+        Path moduleDir = folder.resolve("module");
+        Path dataDir = folder.resolve("ArtisanGuilds");
+        Files.createDirectories(dataDir);
+        Files.writeString(dataDir.resolve("config.yml"), "config-version: 2\nchest:\n  enabled: false\n");
+
+        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+
+        assertFalse(Files.exists(dataDir));
+        YamlConfiguration settings = GuildSettings.load(moduleDir.toFile(), jar(), logger);
+        assertFalse(settings.getBoolean("chest.enabled", true));
+        assertEquals(11, GuildLeveling.read(settings.getConfigurationSection("levels"), logger).size());
+    }
+
+    @Test
+    void existingChestEnabledInSettingsIsNeverOverwrittenAndExtraFilesKeepPluginDir() throws Exception {
+        Path moduleDir = folder.resolve("module");
+        Files.createDirectories(moduleDir.resolve("settings"));
+        Files.writeString(moduleDir.resolve(GuildSettings.PATH),
+                "language: en\nchest:\n  enabled: true\nlevels:\n  0: {xp: 0, max-members: 3}\n");
+
+        Path dataDir = folder.resolve("ArtisanGuilds");
+        Files.createDirectories(dataDir);
+        Files.writeString(dataDir.resolve("config.yml"), "chest:\n  enabled: false\n");
+        Files.writeString(dataDir.resolve("notes.txt"), "keep me");
+
+        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+
+        assertFalse(Files.exists(dataDir.resolve("config.yml")));
+        assertTrue(Files.exists(dataDir.resolve("notes.txt")), "non-empty plugin folder stays");
+        assertTrue(GuildSettings.load(moduleDir.toFile(), jar(), logger).getBoolean("chest.enabled", false));
+    }
+
+    @Test
+    void aFreshInstallNeverCreatesThePluginDataFolder() throws Exception {
+        Path moduleDir = folder.resolve("module");
+        Path dataDir = folder.resolve("ArtisanGuilds");
+
+        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+
+        assertFalse(Files.exists(dataDir));
+        assertTrue(Files.isRegularFile(moduleDir.resolve(GuildSettings.PATH)));
+    }
+
+    @Test
+    void anInvalidConfigYmlStaysUntouchedAndDefaultsStillLoad() throws Exception {
+        Path moduleDir = folder.resolve("module");
+        Path dataDir = folder.resolve("ArtisanGuilds");
+        Files.createDirectories(dataDir);
+        Files.writeString(dataDir.resolve("config.yml"), "chest:\n  enabled: [unclosed");
+
+        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+
+        assertTrue(Files.isRegularFile(dataDir.resolve("config.yml")), "broken config.yml is not deleted");
+        assertTrue(GuildSettings.load(moduleDir.toFile(), jar(), logger).getBoolean("chest.enabled", false));
     }
 
     @Test

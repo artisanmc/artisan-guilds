@@ -376,7 +376,7 @@ class GuildMenuTest {
         ArtisanAPI api = mock(ArtisanAPI.class);
         ProjectRootRegistry roots = mock(ProjectRootRegistry.class);
         File folder = modules.resolve("guilds").toFile();
-        when(roots.pluginFolder(any(), any(), any())).thenReturn(folder);
+        when(roots.moduleFolder(any(), any(), any())).thenReturn(folder);
         DataSourceRegistry sources = new DataSourceRegistry();
         ActionRegistry actionRegistry = new ActionRegistry();
         TemplateRegistry templates = new TemplateRegistry();
@@ -410,7 +410,7 @@ class GuildMenuTest {
         assertEquals(List.of(guild), commands.declarations());
         assertEquals(GuildsModule.ID, commands.ownerOf(GuildCommands.ROOT));
 
-        verify(roots).pluginFolder(eq("guilds"), eq(GuildsModule.ID), eq(folder));
+        verify(roots).moduleFolder(eq("guilds"), eq(GuildsModule.ID), eq(folder));
         // guilds.has_guild, read by /guild's file: true for a member only.
         var hasGuild = variables.find("guilds.has_guild");
         assertNotNull(hasGuild);
