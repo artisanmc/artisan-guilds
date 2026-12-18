@@ -5,6 +5,11 @@
 # quest (ArtisanGuildQuests), which sets the XP to the level's threshold: one XP point per level. The guild chest (/g chest) has chest-pages pages of
 # chest-rows rows (1 to 6); 0 pages: no chest.
 language: en
+chest:
+  # false on every server other than the one hosting the guild chest (events…): the chest lives
+  # in that server's memory, and a second server writing the same rows would lose or duplicate
+  # items. On a network, disable it on the old server before enabling it on another.
+  enabled: true
 levels:
   0:
     xp: 0

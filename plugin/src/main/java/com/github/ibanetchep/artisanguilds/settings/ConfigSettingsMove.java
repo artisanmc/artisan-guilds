@@ -1,17 +1,23 @@
 package com.github.ibanetchep.artisanguilds.settings;
 
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.function.Function;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
- * Moves the language and the levels a config.yml still holds to the module's settings/settings.yml,
- * then writes config.yml again with what stays on this server.
+ * Moves any remaining {@code plugins/ArtisanGuilds/config.yml} ({@code language}, {@code chest.enabled},
+ * and {@code levels}) into {@code settings/settings.yml} of the module's folder, then removes
+ * {@code config.yml} and an emptied {@code plugins/ArtisanGuilds/} directory.
  */
 public final class ConfigSettingsMove {
 
@@ -22,26 +28,33 @@ public final class ConfigSettingsMove {
     }
 
     public void into(File moduleFolder) {
-        boolean holdsLevels = plugin.getConfig().isConfigurationSection("levels");
-        File settingsFile = new File(moduleFolder, GuildSettings.PATH);
-        boolean moved = GuildSettings.ensure(moduleFolder, holdsLevels ? plugin.getConfig() : null,
-                plugin::getResource, plugin.getLogger());
-        if (!moved) {
-            if (holdsLevels) plugin.getLogger().warning("config.yml still holds levels, but "
-                    + settingsFile.getPath() + " is the one read: remove them from config.yml.");
+        move(plugin.getDataFolder(), moduleFolder, plugin::getResource, plugin.getLogger());
+    }
+
+    static void move(File dataFolder, File moduleFolder,
+                     Function<String, @Nullable InputStream> resource, Logger logger) {
+        File configFile = new File(dataFolder, "config.yml");
+        if (!configFile.isFile()) {
+            GuildSettings.ensure(moduleFolder, null, resource, logger);
             return;
         }
-        boolean chest = plugin.getConfig().getBoolean("chest.enabled", true);
-        try (InputStream in = plugin.getResource("config.yml")) {
-            if (in == null) return;
-            String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            if (!chest) text = text.replace("  enabled: true", "  enabled: false");
-            Files.writeString(new File(plugin.getDataFolder(), "config.yml").toPath(), text, StandardCharsets.UTF_8);
-            plugin.reloadConfig();
-            plugin.getLogger().info("The language and the levels of config.yml moved to "
-                    + settingsFile.getPath() + ", edited in the Artisan editor.");
-        } catch (IOException e) {
-            plugin.getLogger().log(Level.WARNING, "Could not write config.yml again: its levels are no longer read", e);
+        try {
+            YamlConfiguration legacy = new YamlConfiguration();
+            legacy.loadFromString(Files.readString(configFile.toPath(), StandardCharsets.UTF_8));
+            GuildSettings.ensureOrThrow(moduleFolder, legacy, resource, logger);
+            Files.deleteIfExists(configFile.toPath());
+            logger.info("Moved settings from " + configFile.getPath() + " to "
+                    + new File(moduleFolder, GuildSettings.PATH).getPath() + " and removed config.yml.");
+            if (dataFolder.isDirectory()) {
+                String[] remaining = dataFolder.list();
+                if (remaining != null && remaining.length == 0) {
+                    Files.deleteIfExists(dataFolder.toPath());
+                }
+            }
+        } catch (IOException | InvalidConfigurationException e) {
+            logger.log(Level.WARNING, "Could not move " + configFile.getPath() + " to "
+                    + GuildSettings.PATH + "; config.yml was kept untouched.", e);
+            GuildSettings.ensure(moduleFolder, null, resource, logger);
         }
     }
 }

@@ -96,7 +96,7 @@ public final class Fixture {
         bank = new BankService(registry, store, economy, messages);
         // Disabled: it reads the database only, Paper's items being out of reach here.
         chest = new GuildChestService(registry, leveling, messages, store, new GuildChestRepository(dataSource, TABLES),
-                false, logger);
+                platform, false, logger);
         MemberData.names = id -> "player-" + id.toString().substring(0, 4);
     }
 
