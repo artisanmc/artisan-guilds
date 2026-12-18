@@ -5,21 +5,19 @@ sidebar:
   order: 3
 ---
 
-On a network where several servers share the guild database, only one server may hold the chest.
-Set **Guild chest → Enabled** in the editor under that server's **guilds → Settings**, or in
-`plugins/Artisan/modules/installed/guilds/settings/settings.yml`:
+Only one server can host a guild chest. Multiple servers writing to the same chest
+can lose or duplicate items.
+
+In `plugins/Artisan/modules/installed/guilds/settings/settings.yml`:
+
+1. Set `chest.enabled` to `false` on all other servers, including the previous host.
+2. Deploy or run `/guild reload` on those servers **before** enabling the new host.
+3. Enable the chest on the survival server and reload it.
 
 ```yaml
-# On the survival server
+# Survival server only
 chest:
   enabled: true
 ```
 
-```yaml
-# On every other server
-chest:
-  enabled: false
-```
-
-`/g chest` on the other servers answers "The guild chest is not available on this server."
-Changes apply on **Deploy** or `/guild reload`; on a network, disable it on the old server before enabling it on another.
+Test with `/g chest`. Only the survival server should open the chest.
