@@ -22,4 +22,4 @@ chest:
 ```
 
 `/g chest` on the other servers answers "The guild chest is not available on this server."
-Applies at the next restart.
+Changes apply on **Deploy** or `/guild reload`; on a network, disable it on the old server before enabling it on another.

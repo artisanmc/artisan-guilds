@@ -8,7 +8,7 @@ language: en
 chest:
   # false on every server other than the one hosting the guild chest (events…): the chest lives
   # in that server's memory, and a second server writing the same rows would lose or duplicate
-  # items. Applies at the next restart.
+  # items. On a network, disable it on the old server before enabling it on another.
   enabled: true
 levels:
   0:

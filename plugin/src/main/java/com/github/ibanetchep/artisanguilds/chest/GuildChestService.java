@@ -1,5 +1,6 @@
 package com.github.ibanetchep.artisanguilds.chest;
 
+import com.github.ibanetchep.artisanguilds.GuildPlatform;
 import com.github.ibanetchep.artisanguilds.api.GuildLevelInfo;
 import com.github.ibanetchep.artisanguilds.api.GuildPermission;
 import com.github.ibanetchep.artisanguilds.api.event.GuildPostDisbandEvent;
@@ -34,6 +35,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -60,8 +63,14 @@ public final class GuildChestService implements Listener {
     private final GuildMessages messages;
     private final GuildStore store;
     private final GuildChestRepository repository;
-    private final boolean enabled;
+    private final GuildPlatform platform;
+    private final Function<byte[], ItemStack[]> deserializer;
     private final Logger logger;
+    private final AtomicInteger pendingSaves = new AtomicInteger();
+    private boolean enabled;
+    /** Target state requested by startup or the latest reload (guards async enable). */
+    private boolean desired;
+    private long generation;
     /** Saved contents, by guild then page (from 1). */
     private final Map<UUID, Map<Integer, ItemStack[]>> pages = new HashMap<>();
     /** What a live page held when opened, and who opened it since: for the guild's log. */
@@ -70,21 +79,64 @@ public final class GuildChestService implements Listener {
     private record Session(ItemStack[] before, Set<String> viewers) {}
 
     public GuildChestService(GuildRegistry registry, GuildLeveling leveling, GuildMessages messages, GuildStore store,
-                             GuildChestRepository repository, boolean enabled, Logger logger) throws SQLException {
+                             GuildChestRepository repository, GuildPlatform platform, boolean enabled, Logger logger)
+            throws SQLException {
+        this(registry, leveling, messages, store, repository, platform, enabled, logger,
+                ItemStack::deserializeItemsFromBytes);
+    }
+
+    GuildChestService(GuildRegistry registry, GuildLeveling leveling, GuildMessages messages, GuildStore store,
+                      GuildChestRepository repository, GuildPlatform platform, boolean enabled, Logger logger,
+                      Function<byte[], ItemStack[]> deserializer) throws SQLException {
         this.registry = registry;
         this.leveling = leveling;
         this.messages = messages;
         this.store = store;
         this.repository = repository;
+        this.platform = platform;
+        this.deserializer = deserializer;
         this.enabled = enabled;
+        this.desired = enabled;
         this.logger = logger;
-        if (!enabled) return;
-        repository.loadAll().forEach((guildId, raw) -> raw.forEach((page, bytes) ->
-                pages.computeIfAbsent(guildId, k -> new HashMap<>()).put(page, ItemStack.deserializeItemsFromBytes(bytes))));
+        if (enabled) loadRaw(repository.loadAll(), false);
     }
 
     public boolean isEnabled() {
         return enabled;
+    }
+
+    /** Switches the chest on or off at reload: closes open pages immediately, loads from DB asynchronously. */
+    public void setEnabled(boolean want) {
+        if (want == desired) return;
+        desired = want;
+        long gen = ++generation;
+        if (!want) {
+            enabled = false;
+            closeAllSessions();
+            pages.clear();
+            logger.info("Guild chest disabled.");
+            return;
+        }
+        // Run on store.writer() (FIFO) so any DB write queued by a recent disable finishes before loadAll().
+        store.writer().execute(() -> {
+            Map<UUID, Map<Integer, byte[]>> raw;
+            try {
+                raw = repository.loadAll();
+            } catch (SQLException | RuntimeException e) {
+                logger.log(Level.SEVERE, "Could not load guild chests from the database; chest stays disabled.", e);
+                platform.global(() -> {
+                    if (gen == generation) desired = false;
+                });
+                return;
+            }
+            platform.global(() -> {
+                if (gen != generation) return;
+                pages.clear();
+                loadRaw(raw, true);
+                enabled = true;
+                logger.info("Guild chest enabled (" + pages.size() + " guild(s) loaded).");
+            });
+        });
     }
 
     public void open(Player player, @Nullable Integer requestedPage) {
@@ -123,6 +175,7 @@ public final class GuildChestService implements Listener {
     /** Nothing is stored in the guild's chest: disbanding is refused otherwise. */
     public boolean isEmpty(UUID guildId) {
         if (!enabled) {
+            if (pendingSaves.get() > 0) return false;
             try {
                 return !repository.hasItems(guildId);
             } catch (SQLException e) {
@@ -136,12 +189,28 @@ public final class GuildChestService implements Listener {
         return pages.getOrDefault(guildId, Map.of()).values().stream().allMatch(GuildChestService::isEmpty);
     }
 
-    /** Closes every open page and queues its write, before the writer stops. */
+    /** Closes every open page and clears in-memory state, before the writer stops. */
     public void shutdown() {
+        desired = false;
+        generation++;
+        enabled = false;
+        closeAllSessions();
+        pages.clear();
+    }
+
+    private void closeAllSessions() {
         for (GuildChestHolder holder : List.copyOf(sessions.keySet())) {
             List.copyOf(holder.inventory.getViewers()).forEach(HumanEntity::closeInventory);
             if (sessions.containsKey(holder)) close(holder);
         }
+    }
+
+    private void loadRaw(Map<UUID, Map<Integer, byte[]>> raw, boolean skipDisbanded) {
+        raw.forEach((guildId, guildPages) -> {
+            if (skipDisbanded && registry.get(guildId) == null) return;
+            Map<Integer, ItemStack[]> loaded = pages.computeIfAbsent(guildId, k -> new HashMap<>());
+            guildPages.forEach((page, bytes) -> loaded.put(page, deserializer.apply(bytes)));
+        });
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -216,14 +285,22 @@ public final class GuildChestService implements Listener {
         pages.computeIfAbsent(holder.guildId, k -> new HashMap<>()).put(holder.page, after);
         byte[] bytes = isEmpty(after) ? null : ItemStack.serializeItemsAsBytes(Arrays.stream(after)
                 .map(item -> item == null ? ItemStack.empty() : item).toArray(ItemStack[]::new));
-        store.writer().execute(() -> {
-            try {
-                repository.save(holder.guildId, holder.page, bytes);
-            } catch (SQLException | RuntimeException e) {
-                logger.log(Level.SEVERE, "[ArtisanGuilds] Could not save page " + holder.page + " of the chest of guild "
-                        + holder.guildId, e);
-            }
-        });
+        pendingSaves.incrementAndGet();
+        try {
+            store.writer().execute(() -> {
+                try {
+                    repository.save(holder.guildId, holder.page, bytes);
+                } catch (SQLException | RuntimeException e) {
+                    logger.log(Level.SEVERE, "[ArtisanGuilds] Could not save page " + holder.page + " of the chest of guild "
+                            + holder.guildId, e);
+                } finally {
+                    pendingSaves.decrementAndGet();
+                }
+            });
+        } catch (RuntimeException e) {
+            pendingSaves.decrementAndGet();
+            throw e;
+        }
         log(holder, session, after);
     }
 

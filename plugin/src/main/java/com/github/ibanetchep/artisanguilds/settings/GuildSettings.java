@@ -197,7 +197,7 @@ public final class GuildSettings {
                 new ModelField("enabled", ModelFieldType.bool())
                         .withLabel("Enabled")
                         .withHelp("False on secondary servers sharing the database: the chest lives in one server's "
-                                + "memory. Applies at the next start.")
+                                + "memory. Disable it on the previous server before enabling it on another.")
                         .withDefault(true))))
                 .withLabel("Guild chest");
         ModelField language = new ModelField("language", ModelFieldType.string())

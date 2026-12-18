@@ -91,7 +91,7 @@ final class GuildsLifecycle {
 
         BankService bank = new BankService(registry, store, economy, messages);
         GuildChestService chest = new GuildChestService(registry, leveling, messages, store,
-                new GuildChestRepository(dataSource, tables), settings.getBoolean("chest.enabled", true), logger);
+                new GuildChestRepository(dataSource, tables), platform, settings.getBoolean("chest.enabled", true), logger);
         this.chest = chest;
         Guilds guilds = new Guilds(registry, store, leveling, sync,
                 new GuildService(registry, store, leveling, messages, platform, network, sync, chest::isEmpty), bank,
@@ -176,11 +176,7 @@ final class GuildsLifecycle {
             logger.warning(GuildSettings.PATH + ": language '" + language + "' applies at the next restart (now '"
                     + messages.defaultLang() + "').");
         }
-        boolean chestEnabled = settings.getBoolean("chest.enabled", true);
-        if (chestEnabled != chest.isEnabled()) {
-            logger.warning(GuildSettings.PATH + ": chest.enabled '" + chestEnabled + "' applies at the next restart (now '"
-                    + chest.isEnabled() + "').");
-        }
+        chest.setEnabled(settings.getBoolean("chest.enabled", true));
         NavigableMap<Integer, GuildLevelInfo> levels =
                 GuildLeveling.read(settings.getConfigurationSection("levels"), logger);
         if (levels.isEmpty()) {
