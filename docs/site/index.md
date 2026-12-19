@@ -15,7 +15,7 @@ Set member limits by guild level or use ArtisanGuildQuests to unlock levels thro
 |---|---|
 | Server | Paper 1.21 or newer (not Folia) |
 | Java | 21 |
-| Artisan | API 1.0.0 or newer (Artisan 1.0.0) |
+| Artisan | 1.1.0 or later |
 | Optional | Vault and an economy plugin (the guild bank) |
 | ArtisanGuildQuests | Needs Artisan Quests and Artisan Guilds |
 
