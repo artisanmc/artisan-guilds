@@ -5,8 +5,10 @@ sidebar:
   order: 2
 ---
 
-With Artisan Quests and ArtisanGuildQuests installed, a quest group with `actor_type: guild` belongs to the
-guild: any member's progress counts. One quest per level, handed out in order, makes a ladder.
+This example requires a separate build of ArtisanGuildQuests and a compatible MSQuests plugin.
+The Guilds download excludes the bridge.
+
+With `actor_type: guild`, every member contributes to the same quest. Completing it raises the guild to level 1.
 
 ```yaml
 # <project>/quest_groups/guild_weekly.yaml

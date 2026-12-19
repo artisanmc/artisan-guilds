@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Справка по гильдиям"
     no_guild: |
-      <gold>/guild create <gray>→ Создать гильдию
+      <gold>/guild create <name> <gray>→ Создать гильдию
       <gold>/guild join <name> <gray>→ Принять приглашение в гильдию
       <gray>Другие команды появятся, когда вы вступите в гильдию
     member: |
@@ -16,9 +16,12 @@ messages:
       
       <gold>/guild chest [page] <gray>→ Открыть сундук гильдии
       <gold>/guild lands <gray>→ Управлять территориями гильдии
-      <gold>/guild kick <gray>→ Исключить участника ниже рангом
-      <gold>/guild promote <gray>→ Повысить участника
-      <gold>/guild demote <gray>→ Понизить участника
+      <gold>/guild invite <player> <gray>→ Пригласить игрока
+      <gold>/guild members <gray>→ Управление участниками
+      <gold>/guild ranks <gray>→ Управление рангами
+      <gold>/guild kick <player> <gray>→ Исключить участника ниже рангом
+      <gold>/guild promote <player> <gray>→ Повысить участника
+      <gold>/guild demote <player> <gray>→ Понизить участника
       
       <gold>/guild home <gray>→ Телепорт на базу гильдии
       <gold>/guild sethome <gray>→ Установить базу гильдии
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% покинул гильдию"
 
   bank:
+    transfer_failed: "<red>Перевод не удался. Баланс гильдии не изменился."
     balance: "<green>Баланс гильдии: <white><bold>%amount%"
     deposit:
       success: "<green>Внесено <gold>%amount%</gold>. Новый баланс: <gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>Союз с <gold>%guild%</gold> завершён"
 
   errors:
+    guild_full: "<red>В этой гильдии нет свободных мест."
     no_permission: "<red>У вас нет на это прав!"
     not_guild_member: "<red>Вы не состоите в гильдии!"
     player_not_found: "<red>Игрок не найден!"

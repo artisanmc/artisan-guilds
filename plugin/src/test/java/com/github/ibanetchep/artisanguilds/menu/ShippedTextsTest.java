@@ -1,5 +1,6 @@
 package com.github.ibanetchep.artisanguilds.menu;
 
+import com.github.ibanetchep.artisanguilds.service.Msg;
 import net.artisanmc.modules.api.template.TemplateDeclaration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
@@ -33,6 +34,23 @@ class ShippedTextsTest {
             List<String> missing = new ArrayList<>();
             for (String key : keys) if (!file.isSet(key)) missing.add(key);
             assertEquals(List.of(), missing, lang);
+        }
+    }
+
+    @Test
+    void everyMessageKeepsItsPlaceholdersInEachLanguage() throws Exception {
+        YamlConfiguration english = langFile("en");
+        Pattern placeholder = Pattern.compile("%[a-zA-Z0-9_]+%");
+        for (String lang : LANGUAGES) {
+            YamlConfiguration file = langFile(lang);
+            for (Msg message : Msg.values()) {
+                String key = message.key();
+                String value = file.getString(key);
+                assertNotNull(value, lang + " " + key);
+                assertFalse(value.isBlank(), lang + " " + key);
+                assertEquals(placeholder.matcher(english.getString(key)).results().map(m -> m.group()).sorted().toList(),
+                        placeholder.matcher(value).results().map(m -> m.group()).sorted().toList(), lang + " " + key);
+            }
         }
     }
 

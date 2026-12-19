@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Commandes des guildes"
     no_guild: |
-      <gold>/guild create <gray>→ Créer une guilde
+      <gold>/guild create <nom> <gray>→ Créer une guilde
       <gold>/guild join <nom> <gray>→ Accepter l'invitation d'une guilde
       <gray>Plus de commandes seront affichées une fois membre d'une guilde
     member: |
@@ -16,10 +16,12 @@ messages:
 
       <gold>/guild chest [page] <gray>→ Ouvrir le coffre de guilde
       <gold>/guild lands <gray>→ Gérer les territoires de la guilde
-      <gold>/guild ranks <gray>→ gérer les grades de la guilde
-      <gold>/guild kick <gray>→ Exclure un membre de grade inférieur
-      <gold>/guild promote <gray>→ Promouvoir un membre
-      <gold>/guild demote <gray>→ Rétrograder un membre
+      <gold>/guild invite <joueur> <gray>→ Inviter un joueur
+      <gold>/guild members <gray>→ Gérer les membres
+      <gold>/guild ranks <gray>→ Gérer les grades
+      <gold>/guild kick <joueur> <gray>→ Exclure un membre de grade inférieur
+      <gold>/guild promote <joueur> <gray>→ Promouvoir un membre
+      <gold>/guild demote <joueur> <gray>→ Rétrograder un membre
 
       <gold>/guild home <gray>→ Se téléporter à la résidence
       <gold>/guild sethome <gray>→ Définir la résidence
@@ -103,6 +105,7 @@ messages:
     leave: "<yellow>%player% a quitté la guilde"
 
   bank:
+    transfer_failed: "<red>Échec du transfert. Le solde de la guilde reste inchangé."
     balance: "<green>Solde de la guilde : <white><bold>%amount%"
     deposit:
       success: "<green>Dépôt de <gold>%amount%</gold> effectué. Nouveau solde : <gold>%balance%"
@@ -156,6 +159,7 @@ messages:
     ended: "<yellow>L'alliance avec <gold>%guild%</gold> est terminée"
 
   errors:
+    guild_full: "<red>Cette guilde est complète."
     no_permission: "<red>Vous n'avez pas la permission de faire cela !"
     not_guild_member: "<red>Vous n'êtes pas membre d'une guilde !"
     player_not_found: "<red>Joueur introuvable !"

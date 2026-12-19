@@ -1,44 +1,33 @@
 ---
-title: settings.yml
-description: "The guild messages' language, chest switch and levels: XP, members, chest size."
+title: Settings
+description: Choose a fallback language and set guild limits by level.
 sidebar:
   order: 1
 ---
 
-Set the XP threshold, member limit and chest size for each level in
+Use **Settings** in the Artisan editor or edit
 `plugins/Artisan/modules/installed/guilds/settings/settings.yml`.
+Run `/g reload` after editing files. Changing `language` requires a restart.
 
-On upgrade, ArtisanGuilds moves legacy `data/settings.yml` and
-`plugins/ArtisanGuilds/config.yml` files to `settings/` once.
+## Language
 
-```yaml
-language: en
-chest:
-  enabled: true
-levels:
-  0:  { xp: 0,  max-members: 5,  chest-rows: 0, chest-pages: 0 }
-  1:  { xp: 1,  max-members: 7,  chest-rows: 0, chest-pages: 0 }
-  2:  { xp: 2,  max-members: 7,  chest-rows: 3, chest-pages: 1 }
-  4:  { xp: 4,  max-members: 10, chest-rows: 6, chest-pages: 1 }
-  6:  { xp: 6,  max-members: 15, chest-rows: 6, chest-pages: 1 }
-  7:  { xp: 7,  max-members: 15, chest-rows: 6, chest-pages: 2 }
-  8:  { xp: 8,  max-members: 30, chest-rows: 6, chest-pages: 2 }
-  10: { xp: 10, max-members: 30, chest-rows: 6, chest-pages: 5 }
-```
+`language` defaults to `en` and applies when a player's language is unavailable.
+Guilds ships English (`en`), French (`fr`), Spanish (`es`), Portuguese (`pt`),
+German (`de`), Russian (`ru`), Polish (`pl`) and Chinese (`zh`).
+Customize messages in the module's `lang/<code>.yml`.
 
-The shipped file lists every level from 0 to 10.
+## Levels and storage
 
-| Key | Type | Default | Effect |
-|---|---|---|---|
-| `language` | `en`, `fr` | `en` | The messages' language when the player's is not offered. Applies at the next start. |
-| `chest.enabled` | boolean | `true` | `false` on every server but the one hosting the guild chest. The chest lives in that server's memory: two servers writing it would lose or duplicate items. Disable it on the old server before enabling it on another. |
-| `levels.<n>.xp` | integer | | XP the guild needs for level `n`. A guild's level is the highest one whose XP it reached. |
-| `levels.<n>.max-members` | integer | | Members at most at that level. |
-| `levels.<n>.chest-rows` | 1 to 6 | | Rows of each chest page. |
-| `levels.<n>.chest-pages` | integer | | Pages of the guild chest; `0`: no chest. |
+By default, guilds start with five member slots. Level 2 unlocks a three-row chest.
+Level 10 allows 30 members and five full pages. Run `guild admin setlevel Smiths 2`
+from the console to set the guild's XP to the level 2 threshold.
 
-Levels are earned through `/guild admin setlevel`, run by hand or by a quest reward
-([guild level ladder](../../recipes/guild-quests/)); it sets the XP to the level's threshold: one XP point
-per level.
+| Setting | Effect |
+|---|---|
+| `chest.enabled` | Defaults to `true`. [Use only one host per network](../../recipes/chest-one-server/). |
+| `levels.<n>.xp` | XP threshold. The highest level reached applies. |
+| `levels.<n>.max-members` | Member limit, including the owner. |
+| `levels.<n>.chest-rows` | Rows per page, up to 6. |
+| `levels.<n>.chest-pages` | Number of pages. Set to 0 to lock the chest. |
 
-Messages are in `plugins/Artisan/modules/installed/guilds/lang/<code>.yml`, overriding the jar's `en.yml` and `fr.yml`.
+Omitted chest sizes carry over from the previous level. See the [three-level example](../../recipes/levels/).
