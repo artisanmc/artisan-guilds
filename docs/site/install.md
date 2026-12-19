@@ -5,14 +5,14 @@ sidebar:
   order: 1
 ---
 
-1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.0.0 or newer, and Vault with an
+1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.1.0 or later, and Vault with an
    economy plugin for the bank.
 2. Drop `ArtisanGuilds-<version>.jar` into `plugins/`.
 3. Start the server. The console shows:
 
    ```text
    [ArtisanGuilds] Guild tables created (artisan_guilds_*).
-   [ArtisanGuilds] 0 guilds loaded (Artisan API 1.0.0).
+   [ArtisanGuilds] 0 guilds loaded.
    ```
 
 4. In game, `/guild create Smiths`, then `/g`: the guild menu opens.

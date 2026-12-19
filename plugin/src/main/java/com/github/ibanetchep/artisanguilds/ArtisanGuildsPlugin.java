@@ -14,6 +14,8 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
 
     /** The oldest Artisan API this plugin runs on. */
     public static final String MIN_API_VERSION = "1.28.0";
+    /** First Artisan release providing the required API. */
+    public static final String MIN_ARTISAN_VERSION = "1.1.0";
 
     /** The namespace of the tables: {@code artisan_guilds_*} by default. */
     public static final String TABLES = "guilds";
@@ -23,11 +25,14 @@ public final class ArtisanGuildsPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         ArtisanAPI api = Artisan.require(this, MIN_API_VERSION);
-        if (api == null) return;
+        if (api == null) {
+            getLogger().severe(getName() + " needs Artisan " + MIN_ARTISAN_VERSION + " or later.");
+            return;
+        }
         lifecycle = new GuildsLifecycle(this, api);
         try {
             Guilds guilds = lifecycle.start();
-            getLogger().info(guilds.registry().all().size() + " guilds loaded (Artisan API " + api.getApiVersion() + ").");
+            getLogger().info(guilds.registry().all().size() + " guilds loaded.");
         } catch (SQLException e) {
             getLogger().log(Level.SEVERE, "The database is not available, ArtisanGuilds is disabled. "
                     + "Check plugins/Artisan/environment.yml.", e);
