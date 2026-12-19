@@ -1,32 +1,21 @@
 ---
 title: Artisan Guilds
-description: Guilds with ranks, a bank, a home, a chest, alliances and levels, with menus edited in Artisan.
+description: Create a guild, assign ranks and share a home, bank and chest on Paper.
 sidebar:
   order: 0
 ---
 
-Players can form guilds, assign ranks and share a bank, chest and home.
+Artisan Guilds is a free module for Paper 1.21+ with Java 21+ and Artisan 1.1.0+ (sold separately).
+Guilds can form alliances, chat privately and unlock more storage and member slots as they level up.
 
-Set member limits by guild level or use ArtisanGuildQuests to unlock levels through quests.
+[Install Guilds](install/), then run `/g create Smiths` and open `/g`.
 
-## Requirements
-
-| Requirement | Details |
-|---|---|
-| Server | Paper 1.21 or newer (not Folia) |
-| Java | 21 |
-| Artisan | 1.1.0 or later |
-| Optional | Vault and an economy plugin (the guild bank) |
-| ArtisanGuildQuests | Needs Artisan Quests and Artisan Guilds |
-
-## Set up the module
-
-- [Install the module](install/).
-- [Settings](configuration/settings/) (language, chest switch, levels).
-- [Commands and permissions](commands/), [placeholders](placeholders/).
+- [Commands and permissions](commands/) cover invitations, ranks, alliances and administration.
+- [Settings](configuration/settings/) control the language, chest and level limits.
+- [Placeholders](placeholders/) show guild details in menus and messages.
 
 ## Examples
 
-- [Levels that grow the guild](recipes/levels/)
-- [A guild level ladder](recipes/guild-quests/)
-- [A guild chest on one server](recipes/chest-one-server/)
+- [Unlock storage at a new level](recipes/levels/)
+- [Host the chest on one server](recipes/chest-one-server/)
+- [Award levels through quests with the separate bridge](recipes/guild-quests/)

@@ -225,6 +225,37 @@ class GuildServiceTest {
     }
 
     @Test
+    void refusedPayoutLeavesTheBankAndItsLogUnchanged() throws Exception {
+        GuildData guild = create();
+        assertTrue(f.bank.deposit(guild, 100));
+        f.economy.refuseDeposits = true;
+
+        f.bank.withdraw(owner, 40);
+
+        assertEquals(100, guild.getBalance());
+        assertEquals(100, f.repository.load(guild.getId()).balance());
+        assertEquals(0, f.economy.balance(owner));
+        assertTrue(f.bundle.got(owner, Msg.BANK_TRANSFER_FAILED));
+        assertFalse(f.bundle.got(owner, Msg.BANK_WITHDRAW_SUCCESS));
+        assertTrue(f.repository.logs(guild.getId()).stream().noneMatch(l -> l.contains(Msg.LOG_BANK_WITHDRAW.key())));
+    }
+
+    @Test
+    void nonFiniteAmountsNeverChangePlayerOrGuildBalances() {
+        GuildData guild = create();
+        assertTrue(f.bank.deposit(guild, 100));
+        f.economy.balances.put(owner, 30.0);
+        for (double amount : new double[]{Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}) {
+            f.bank.deposit(owner, amount);
+            f.bank.withdraw(owner, amount);
+            assertFalse(f.bank.deposit(guild, amount));
+            assertFalse(f.bank.withdraw(guild, amount, "Quests"));
+            assertEquals(100, guild.getBalance());
+            assertEquals(30, f.economy.balance(owner));
+        }
+    }
+
+    @Test
     void depositTakesFromThePlayer() {
         GuildData guild = create();
         f.economy.balances.put(owner, 30.0);

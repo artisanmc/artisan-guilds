@@ -44,13 +44,17 @@ public final class BankService {
             messages.send(player, Msg.ERROR_ECONOMY_DISABLED);
             return;
         }
-        if (amount <= 0) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             messages.send(player, Msg.ERROR_NEED_POSITIVE_AMOUNT);
             return;
         }
         double balance = economy.balance(player);
-        if (balance < amount || !economy.withdraw(player, amount)) {
+        if (balance < amount) {
             messages.send(player, Msg.PLAYER_INSUFFICIENT_FUNDS, "amount", economy.format(amount), "balance", economy.format(balance));
+            return;
+        }
+        if (!Double.isFinite(guild.getBalance() + amount) || !economy.withdraw(player, amount)) {
+            messages.send(player, Msg.BANK_TRANSFER_FAILED);
             return;
         }
         guild.setBalance(guild.getBalance() + amount);
@@ -74,7 +78,7 @@ public final class BankService {
             messages.send(player, Msg.ERROR_INSUFFICIENT_RANK);
             return;
         }
-        if (amount <= 0) {
+        if (!Double.isFinite(amount) || amount <= 0) {
             messages.send(player, Msg.ERROR_NEED_POSITIVE_AMOUNT);
             return;
         }
@@ -82,17 +86,20 @@ public final class BankService {
             messages.send(player, Msg.BANK_INSUFFICIENT_FUNDS);
             return;
         }
+        if (!economy.deposit(player, amount)) {
+            messages.send(player, Msg.BANK_TRANSFER_FAILED);
+            return;
+        }
         guild.setBalance(guild.getBalance() - amount);
-        economy.deposit(player, amount);
         messages.send(player, Msg.BANK_WITHDRAW_SUCCESS, "amount", economy.format(amount), "balance", economy.format(guild.getBalance()));
         store.saveGuild(guild);
         store.addLog(guild, messages.plain(Msg.LOG_BANK_WITHDRAW, "player", player.getName(),
                 "amount", economy.format(amount), "balance", economy.format(guild.getBalance())));
     }
 
-    /** False for an amount not above zero. */
+    /** Requires a positive amount and a finite resulting balance. */
     public boolean deposit(GuildData guild, double amount) {
-        if (amount <= 0) return false;
+        if (amount <= 0 || !Double.isFinite(guild.getBalance() + amount)) return false;
         guild.setBalance(guild.getBalance() + amount);
         store.saveGuild(guild);
         return true;
@@ -100,7 +107,7 @@ public final class BankService {
 
     /** False when the bank lacks the amount, the amount is not above zero, or there is no economy. */
     public boolean withdraw(GuildData guild, double amount, String reason) {
-        if (!economy.available() || amount <= 0 || guild.getBalance() < amount) return false;
+        if (!economy.available() || !Double.isFinite(amount) || amount <= 0 || guild.getBalance() < amount) return false;
         guild.setBalance(guild.getBalance() - amount);
         store.saveGuild(guild);
         store.addLog(guild, messages.plain(Msg.LOG_BANK_WITHDRAW, "player", reason, "reason", reason,

@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Ajuda das guildas"
     no_guild: |
-      <gold>/guild create <gray>→ Criar uma guilda
+      <gold>/guild create <name> <gray>→ Criar uma guilda
       <gold>/guild join <name> <gray>→ Aceitar um convite de guilda
       <gray>Mais comandos aparecerão quando você entrar em uma guilda
     member: |
@@ -16,9 +16,12 @@ messages:
       
       <gold>/guild chest [page] <gray>→ Abrir o baú da guilda
       <gold>/guild lands <gray>→ Gerenciar os territórios da guilda
-      <gold>/guild kick <gray>→ Expulsar um membro de cargo inferior
-      <gold>/guild promote <gray>→ Promover um membro
-      <gold>/guild demote <gray>→ Rebaixar um membro
+      <gold>/guild invite <player> <gray>→ Convidar um jogador
+      <gold>/guild members <gray>→ Gerenciar membros
+      <gold>/guild ranks <gray>→ Gerenciar cargos
+      <gold>/guild kick <player> <gray>→ Expulsar um membro de cargo inferior
+      <gold>/guild promote <player> <gray>→ Promover um membro
+      <gold>/guild demote <player> <gray>→ Rebaixar um membro
       
       <gold>/guild home <gray>→ Teleportar para a base da guilda
       <gold>/guild sethome <gray>→ Definir a base da guilda
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% saiu da guilda"
 
   bank:
+    transfer_failed: "<red>Falha na transferência. O saldo da guilda não mudou."
     balance: "<green>Saldo da guilda: <white><bold>%amount%"
     deposit:
       success: "<green>Você depositou <gold>%amount%</gold>. Novo saldo: <gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>A aliança com <gold>%guild%</gold> terminou"
 
   errors:
+    guild_full: "<red>Esta guilda está cheia."
     no_permission: "<red>Você não tem permissão para fazer isso!"
     not_guild_member: "<red>Você não é membro de nenhuma guilda!"
     player_not_found: "<red>Jogador não encontrado!"

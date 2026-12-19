@@ -202,7 +202,7 @@ public final class GuildSettings {
                 .withLabel("Guild chest");
         ModelField language = new ModelField("language", ModelFieldType.string())
                 .withLabel("Language")
-                .withHelp("The messages' language when a player's is not offered (en, fr). Applies at the next start.")
+                .withHelp("The messages' language when a player's is not offered (en, fr, es, pt, de, ru, pl, zh). Applies at the next start.")
                 .withDefault("en");
         return new ModelDeclaration(MODEL, "id", List.of(language, chest, level)).withName("Guild settings");
     }

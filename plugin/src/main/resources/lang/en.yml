@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Guild Help Menu"
     no_guild: |
-      <gold>/guild create <gray>→ Create a guild
+      <gold>/guild create <name> <gray>→ Create a guild
       <gold>/guild join <name> <gray>→ Accept a guild invitation
       <gray>More commands will be shown when you join a guild
     member: |
@@ -16,9 +16,12 @@ messages:
       
       <gold>/guild chest [page] <gray>→ Open the guild chest
       <gold>/guild lands <gray>→ Manage guild territories
-      <gold>/guild kick <gray>→ Kick a lower rank member
-      <gold>/guild promote <gray>→ Promote a member
-      <gold>/guild demote <gray>→ Demote a member
+      <gold>/guild invite <player> <gray>→ Invite a player
+      <gold>/guild members <gray>→ Manage members
+      <gold>/guild ranks <gray>→ Manage ranks
+      <gold>/guild kick <player> <gray>→ Kick a lower rank member
+      <gold>/guild promote <player> <gray>→ Promote a member
+      <gold>/guild demote <player> <gray>→ Demote a member
       
       <gold>/guild home <gray>→ Teleport to guild home
       <gold>/guild sethome <gray>→ Set guild home
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% has left the guild"
 
   bank:
+    transfer_failed: "<red>Transfer failed. The guild balance is unchanged."
     balance: "<green>Guild balance: <white><bold>%amount%"
     deposit:
       success: "<green>Successfully deposited <gold>%amount%</gold>. New balance: <gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>Alliance with <gold>%guild%</gold> has ended"
 
   errors:
+    guild_full: "<red>This guild is full."
     no_permission: "<red>You don't have permission to do this!"
     not_guild_member: "<red>You are not a member of a guild!"
     player_not_found: "<red>Player not found!"

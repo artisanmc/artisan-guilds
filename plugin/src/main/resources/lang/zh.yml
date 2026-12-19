@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>公会帮助菜单"
     no_guild: |
-      <gold>/guild create <gray>→ 创建公会
+      <gold>/guild create <name> <gray>→ 创建公会
       <gold>/guild join <name> <gray>→ 接受公会邀请
       <gray>加入公会后会显示更多命令
     member: |
@@ -16,9 +16,12 @@ messages:
 
       <gold>/guild chest [page] <gray>→ 打开公会仓库
       <gold>/guild lands <gray>→ 管理公会领地
-      <gold>/guild kick <gray>→ 踢出职位较低的成员
-      <gold>/guild promote <gray>→ 晋升成员
-      <gold>/guild demote <gray>→ 降级成员
+      <gold>/guild invite <player> <gray>→ 邀请玩家
+      <gold>/guild members <gray>→ 管理成员
+      <gold>/guild ranks <gray>→ 管理职位
+      <gold>/guild kick <player> <gray>→ 踢出职位较低的成员
+      <gold>/guild promote <player> <gray>→ 晋升成员
+      <gold>/guild demote <player> <gray>→ 降级成员
 
       <gold>/guild home <gray>→ 传送到公会据点
       <gold>/guild sethome <gray>→ 设置公会据点
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% 离开了公会"
 
   bank:
+    transfer_failed: "<red>转账失败，公会余额未变。"
     balance: "<green>公会余额：<white><bold>%amount%"
     deposit:
       success: "<green>已成功存入 <gold>%amount%</gold>。新余额：<gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>与 <gold>%guild%</gold> 的同盟已结束"
 
   errors:
+    guild_full: "<red>该公会人数已满。"
     no_permission: "<red>你没有权限执行此操作！"
     not_guild_member: "<red>你不是任何公会的成员！"
     player_not_found: "<red>找不到该玩家！"

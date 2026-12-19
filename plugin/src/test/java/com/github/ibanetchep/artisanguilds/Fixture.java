@@ -187,6 +187,7 @@ public final class Fixture {
     }
 
     public static final class FakeEconomy implements GuildEconomy {
+        public boolean refuseDeposits;
         public final Map<Player, Double> balances = new HashMap<>();
 
         @Override public boolean available() { return true; }
@@ -196,7 +197,11 @@ public final class Fixture {
             balances.put(player, balance(player) - amount);
             return true;
         }
-        @Override public void deposit(Player player, double amount) { balances.put(player, balance(player) + amount); }
+        @Override public boolean deposit(Player player, double amount) {
+            if (refuseDeposits) return false;
+            balances.put(player, balance(player) + amount);
+            return true;
+        }
         @Override public String format(double amount) { return String.valueOf(amount); }
     }
 }
