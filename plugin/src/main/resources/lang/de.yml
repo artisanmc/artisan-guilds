@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Gilden-Hilfe"
     no_guild: |
-      <gold>/guild create <gray>→ Eine Gilde gründen
+      <gold>/guild create <name> <gray>→ Eine Gilde gründen
       <gold>/guild join <name> <gray>→ Eine Gildeneinladung annehmen
       <gray>Weitere Befehle erscheinen, sobald du einer Gilde beitrittst
     member: |
@@ -16,9 +16,12 @@ messages:
       
       <gold>/guild chest [page] <gray>→ Die Gildentruhe öffnen
       <gold>/guild lands <gray>→ Gildengebiete verwalten
-      <gold>/guild kick <gray>→ Ein rangniedrigeres Mitglied entfernen
-      <gold>/guild promote <gray>→ Ein Mitglied befördern
-      <gold>/guild demote <gray>→ Ein Mitglied degradieren
+      <gold>/guild invite <player> <gray>→ Spieler einladen
+      <gold>/guild members <gray>→ Mitglieder verwalten
+      <gold>/guild ranks <gray>→ Ränge verwalten
+      <gold>/guild kick <player> <gray>→ Ein rangniedrigeres Mitglied entfernen
+      <gold>/guild promote <player> <gray>→ Ein Mitglied befördern
+      <gold>/guild demote <player> <gray>→ Ein Mitglied degradieren
       
       <gold>/guild home <gray>→ Zum Gildenzuhause teleportieren
       <gold>/guild sethome <gray>→ Gildenzuhause setzen
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% hat die Gilde verlassen"
 
   bank:
+    transfer_failed: "<red>Überweisung fehlgeschlagen. Das Gildenguthaben bleibt unverändert."
     balance: "<green>Gildenguthaben: <white><bold>%amount%"
     deposit:
       success: "<gold>%amount%</gold><green> eingezahlt. Neues Guthaben: <gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>Das Bündnis mit <gold>%guild%</gold> ist beendet"
 
   errors:
+    guild_full: "<red>Diese Gilde ist voll."
     no_permission: "<red>Dazu hast du keine Berechtigung!"
     not_guild_member: "<red>Du bist in keiner Gilde!"
     player_not_found: "<red>Spieler nicht gefunden!"

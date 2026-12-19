@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Pomoc gildii"
     no_guild: |
-      <gold>/guild create <gray>→ Załóż gildię
+      <gold>/guild create <name> <gray>→ Załóż gildię
       <gold>/guild join <name> <gray>→ Przyjmij zaproszenie do gildii
       <gray>Więcej komend pojawi się, gdy dołączysz do gildii
     member: |
@@ -16,9 +16,12 @@ messages:
       
       <gold>/guild chest [page] <gray>→ Otwórz skrzynię gildii
       <gold>/guild lands <gray>→ Zarządzaj terenami gildii
-      <gold>/guild kick <gray>→ Wyrzuć członka o niższej randze
-      <gold>/guild promote <gray>→ Awansuj członka
-      <gold>/guild demote <gray>→ Zdegraduj członka
+      <gold>/guild invite <player> <gray>→ Zaproś gracza
+      <gold>/guild members <gray>→ Zarządzaj członkami
+      <gold>/guild ranks <gray>→ Zarządzaj rangami
+      <gold>/guild kick <player> <gray>→ Wyrzuć członka o niższej randze
+      <gold>/guild promote <player> <gray>→ Awansuj członka
+      <gold>/guild demote <player> <gray>→ Zdegraduj członka
       
       <gold>/guild home <gray>→ Teleportuj się do bazy gildii
       <gold>/guild sethome <gray>→ Ustaw bazę gildii
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% opuścił gildię"
 
   bank:
+    transfer_failed: "<red>Przelew nie powiódł się. Saldo gildii pozostało bez zmian."
     balance: "<green>Saldo gildii: <white><bold>%amount%"
     deposit:
       success: "<green>Wpłacono <gold>%amount%</gold>. Nowe saldo: <gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>Sojusz z <gold>%guild%</gold> dobiegł końca"
 
   errors:
+    guild_full: "<red>W tej gildii nie ma wolnych miejsc."
     no_permission: "<red>Nie masz do tego uprawnień!"
     not_guild_member: "<red>Nie należysz do żadnej gildii!"
     player_not_found: "<red>Nie znaleziono gracza!"

@@ -27,6 +27,7 @@ public enum Msg {
     BANK_BALANCE("messages.bank.balance"),
     BANK_DEPOSIT_SUCCESS("messages.bank.deposit.success"),
     BANK_WITHDRAW_SUCCESS("messages.bank.withdraw.success"),
+    BANK_TRANSFER_FAILED("messages.bank.transfer_failed"),
     BANK_INSUFFICIENT_FUNDS("messages.bank.insufficient_funds"),
     BANK_ECONOMY_DISABLED("messages.bank.economy_disabled"),
     PLAYER_INSUFFICIENT_FUNDS("messages.bank.player_insufficient_funds"),

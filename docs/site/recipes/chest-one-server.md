@@ -20,4 +20,4 @@ chest:
   enabled: true
 ```
 
-Test with `/g chest`. Only the survival server should open the chest.
+Test with `/g chest` in a guild with storage unlocked (level 2 by default). Only the survival server should open the chest.

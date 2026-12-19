@@ -2,7 +2,7 @@ messages:
   help:
     header: "<dark_gray><bold>Ayuda de gremios"
     no_guild: |
-      <gold>/guild create <gray>→ Crear un gremio
+      <gold>/guild create <name> <gray>→ Crear un gremio
       <gold>/guild join <name> <gray>→ Aceptar una invitación a un gremio
       <gray>Verás más comandos cuando te unas a un gremio
     member: |
@@ -16,9 +16,12 @@ messages:
       
       <gold>/guild chest [page] <gray>→ Abrir el cofre del gremio
       <gold>/guild lands <gray>→ Gestionar los territorios del gremio
-      <gold>/guild kick <gray>→ Expulsar a un miembro de rango inferior
-      <gold>/guild promote <gray>→ Ascender a un miembro
-      <gold>/guild demote <gray>→ Degradar a un miembro
+      <gold>/guild invite <player> <gray>→ Invitar a un jugador
+      <gold>/guild members <gray>→ Gestionar miembros
+      <gold>/guild ranks <gray>→ Gestionar rangos
+      <gold>/guild kick <player> <gray>→ Expulsar a un miembro de rango inferior
+      <gold>/guild promote <player> <gray>→ Ascender a un miembro
+      <gold>/guild demote <player> <gray>→ Degradar a un miembro
       
       <gold>/guild home <gray>→ Teletransportarse al hogar del gremio
       <gold>/guild sethome <gray>→ Fijar el hogar del gremio
@@ -102,6 +105,7 @@ messages:
     leave: "<yellow>%player% ha abandonado el gremio"
 
   bank:
+    transfer_failed: "<red>No se pudo realizar la transferencia. El saldo del gremio no ha cambiado."
     balance: "<green>Saldo del gremio: <white><bold>%amount%"
     deposit:
       success: "<green>Has depositado <gold>%amount%</gold>. Nuevo saldo: <gold>%balance%"
@@ -155,6 +159,7 @@ messages:
     ended: "<yellow>La alianza con <gold>%guild%</gold> ha terminado"
 
   errors:
+    guild_full: "<red>Este gremio está lleno."
     no_permission: "<red>¡No tienes permiso para hacer esto!"
     not_guild_member: "<red>¡No eres miembro de ningún gremio!"
     player_not_found: "<red>¡Jugador no encontrado!"

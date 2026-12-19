@@ -11,7 +11,7 @@ public interface GuildEconomy {
 
     boolean withdraw(Player player, double amount);
 
-    void deposit(Player player, double amount);
+    boolean deposit(Player player, double amount);
 
     /** As MiniMessage. */
     String format(double amount);

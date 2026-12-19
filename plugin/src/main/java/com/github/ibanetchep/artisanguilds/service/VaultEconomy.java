@@ -44,9 +44,9 @@ public final class VaultEconomy implements GuildEconomy {
     }
 
     @Override
-    public void deposit(Player player, double amount) {
+    public boolean deposit(Player player, double amount) {
         Economy economy = economy();
-        if (economy != null) economy.depositPlayer(player, amount);
+        return economy != null && economy.depositPlayer(player, amount).transactionSuccess();
     }
 
     @Override
@@ -60,7 +60,7 @@ public final class VaultEconomy implements GuildEconomy {
         @Override public boolean available() { return false; }
         @Override public double balance(Player player) { return 0; }
         @Override public boolean withdraw(Player player, double amount) { return false; }
-        @Override public void deposit(Player player, double amount) { }
+        @Override public boolean deposit(Player player, double amount) { return false; }
         @Override public String format(double amount) { return String.format(Locale.ROOT, "%.2f", amount); }
     };
 }
