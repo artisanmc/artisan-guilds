@@ -1,7 +1,7 @@
 # Architecture — the map
 
 ArtisanGuilds: Guilds for Paper servers: ranks, bank, home, chest, alliances, chat, levels. One page: the parts, the patterns, where new code goes.
-The developer's detail is in `README.md`; size rules are in `CLAUDE.md`.
+The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 
 ## The parts
 
