@@ -16,8 +16,7 @@ import java.util.logging.Logger;
 
 /**
  * Moves any remaining {@code plugins/ArtisanGuilds/config.yml} ({@code language}, {@code chest.enabled},
- * and {@code levels}) into {@code settings/settings.yml} of the module's folder, then removes
- * {@code config.yml} and an emptied {@code plugins/ArtisanGuilds/} directory.
+ * and {@code levels}) into the module's settings, retaining a backup on conflicts.
  */
 public final class ConfigSettingsMove {
 
@@ -41,7 +40,14 @@ public final class ConfigSettingsMove {
         try {
             YamlConfiguration legacy = new YamlConfiguration();
             legacy.loadFromString(Files.readString(configFile.toPath(), StandardCharsets.UTF_8));
+            validate(legacy);
             GuildSettings.ensureOrThrow(moduleFolder, legacy, resource, logger);
+            if (!GuildSettings.containsLegacy(moduleFolder, legacy)) {
+                File backup = new File(dataFolder, "config.yml.bak");
+                Files.move(configFile.toPath(), backup.toPath());
+                logger.warning("Existing guild settings took precedence. Review conflicting values in " + backup);
+                return;
+            }
             Files.deleteIfExists(configFile.toPath());
             logger.info("Moved settings from " + configFile.getPath() + " to "
                     + new File(moduleFolder, GuildSettings.PATH).getPath() + " and removed config.yml.");
@@ -54,7 +60,31 @@ public final class ConfigSettingsMove {
         } catch (IOException | InvalidConfigurationException e) {
             logger.log(Level.WARNING, "Could not move " + configFile.getPath() + " to "
                     + GuildSettings.PATH + "; config.yml was kept untouched.", e);
-            GuildSettings.ensure(moduleFolder, null, resource, logger);
+            // GuildSettings.load falls back to the jar. Writing defaults would shadow a repaired config.
+        }
+    }
+
+    private static void validate(YamlConfiguration legacy) throws InvalidConfigurationException {
+        if (legacy.contains("chest") && !legacy.isConfigurationSection("chest")) {
+            throw new InvalidConfigurationException("Expected a section for chest");
+        }
+        if (legacy.contains("chest.enabled") && !legacy.isBoolean("chest.enabled")) {
+            throw new InvalidConfigurationException("Expected a boolean for chest.enabled");
+        }
+        if (!legacy.contains("levels")) return;
+        var levels = legacy.getConfigurationSection("levels");
+        if (levels == null || levels.getKeys(false).isEmpty()) {
+            throw new InvalidConfigurationException("Expected guild levels keyed by number");
+        }
+        for (String key : levels.getKeys(false)) {
+            try {
+                int number = Integer.parseInt(key);
+                if (number < 0 || !Integer.toString(number).equals(key) || !levels.isConfigurationSection(key)) {
+                    throw new InvalidConfigurationException("Invalid guild level " + key);
+                }
+            } catch (NumberFormatException e) {
+                throw new InvalidConfigurationException("Invalid guild level " + key);
+            }
         }
     }
 }

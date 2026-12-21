@@ -141,6 +141,95 @@ class GuildSettingsTest {
     }
 
     @Test
+    void customLevelsFillMissingSettingsAndSurviveAnotherStart() throws Exception {
+        Path data = Files.createDirectory(folder.resolve("ArtisanGuilds"));
+        Path settings = Files.createDirectory(folder.resolve("settings")).resolve("settings.yaml");
+        Files.writeString(settings, "# Keep my notes\nlanguage: fr\n");
+        String original = "chest: {enabled: false}\nlevels:\n"
+                + "  0: {xp: 0, max-members: 4, chest-rows: 2, chest-pages: 1}\n"
+                + "  1: {xp: 5000000000, max-members: 8}\n";
+        Files.writeString(data.resolve("config.yml"), original);
+
+        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+
+        assertFalse(Files.exists(data));
+        assertTrue(Files.readString(settings).contains("# Keep my notes"));
+        YamlConfiguration saved = GuildSettings.load(folder.toFile(), jar(), logger);
+        assertEquals("fr", saved.getString("language"));
+        assertFalse(saved.getBoolean("chest.enabled", true));
+        assertEquals(5000000000L, saved.getLong("levels.1.xp"));
+        assertEquals(2, saved.getInt("levels.1.chest-rows"));
+        String first = Files.readString(settings);
+        Files.writeString(Files.createDirectory(data).resolve("config.yml"), original);
+        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        assertFalse(Files.exists(data));
+        assertEquals(first, Files.readString(settings));
+    }
+
+    @Test
+    void conflictsKeepTheOriginalAndExistingLevelsKeepTheirInheritedChest() throws Exception {
+        Path data = Files.createDirectory(folder.resolve("ArtisanGuilds"));
+        Files.createDirectory(folder.resolve("settings"));
+        Files.writeString(folder.resolve(GuildSettings.PATH), """
+                chest: {enabled: true}
+                levels:
+                  0: {xp: 0, max-members: 7, chest-rows: 2, chest-pages: 1}
+                  2: {xp: 30, max-members: 10}
+                """);
+        String original = """
+                language: de
+                chest: {enabled: false}
+                levels:
+                  1: {xp: 15, max-members: 8, chest-rows: 4, chest-pages: 2}
+                  2: {xp: 22, max-members: 9}
+                  3: {xp: 45}
+                """;
+        Files.writeString(data.resolve("config.yml"), original);
+        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+
+        assertEquals(original, Files.readString(data.resolve("config.yml.bak")));
+        YamlConfiguration saved = GuildSettings.load(folder.toFile(), jar(), logger);
+        assertEquals("de", saved.getString("language"));
+        assertTrue(saved.getBoolean("chest.enabled"));
+        var levels = GuildLeveling.read(saved.getConfigurationSection("levels"), logger);
+        assertEquals(new GuildLevelInfo(1, 15, 8, 4, 2), levels.get(1));
+        assertEquals(new GuildLevelInfo(2, 30, 10, 2, 1), levels.get(2));
+        assertEquals(new GuildLevelInfo(3, 45, 0, 4, 2), levels.get(3));
+    }
+
+    @Test
+    void missingLevelFieldsAreFilledAndAnOlderBackupIsNeverReplaced() throws Exception {
+        Path data = Files.createDirectory(folder.resolve("ArtisanGuilds"));
+        Files.createDirectory(folder.resolve("settings"));
+        Files.writeString(folder.resolve(GuildSettings.PATH), "levels:\n  0: {xp: 0}\n");
+        String original = "levels:\n  0: {xp: 1, max-members: 8}\n";
+        Files.writeString(data.resolve("config.yml"), original);
+        Files.writeString(data.resolve("config.yml.bak"), "older");
+        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+
+        assertEquals(original, Files.readString(data.resolve("config.yml")));
+        assertEquals("older", Files.readString(data.resolve("config.yml.bak")));
+        YamlConfiguration saved = GuildSettings.load(folder.toFile(), jar(), logger);
+        assertEquals(0, saved.getInt("levels.0.xp", -1));
+        assertEquals(8, saved.getInt("levels.0.max-members"));
+    }
+
+    @Test
+    void malformedSettingsNeverConsumeCustomLevels() throws Exception {
+        Path data = Files.createDirectory(folder.resolve("ArtisanGuilds"));
+        Files.createDirectory(folder.resolve("settings"));
+        Path settings = folder.resolve(GuildSettings.PATH);
+        String original = "levels:\n  0: {xp: 0, max-members: 9}\n";
+        Files.writeString(data.resolve("config.yml"), original);
+        for (String invalid : java.util.List.of("levels: [broken", "levels: 42", "levels:\n  0: false")) {
+            Files.writeString(settings, invalid);
+            ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+            assertEquals(original, Files.readString(data.resolve("config.yml")));
+            assertEquals(invalid, Files.readString(settings));
+        }
+    }
+
+    @Test
     void aFreshInstallNeverCreatesThePluginDataFolder() throws Exception {
         Path moduleDir = folder.resolve("module");
         Path dataDir = folder.resolve("ArtisanGuilds");
@@ -162,6 +251,22 @@ class GuildSettingsTest {
 
         assertTrue(Files.isRegularFile(dataDir.resolve("config.yml")), "broken config.yml is not deleted");
         assertTrue(GuildSettings.load(moduleDir.toFile(), jar(), logger).getBoolean("chest.enabled", false));
+    }
+
+    @Test
+    void repairingInvalidLegacyLevelsRetriesWithoutConflictingWithDefaults() throws Exception {
+        Path data = Files.createDirectory(folder.resolve("ArtisanGuilds"));
+        Path config = data.resolve("config.yml");
+        for (String invalid : java.util.List.of("levels: 3", "levels: {oops: {xp: 3}}", "chest: {enabled: 2}")) {
+            Files.writeString(config, invalid);
+            ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+            assertEquals(invalid, Files.readString(config));
+            assertFalse(Files.exists(folder.resolve(GuildSettings.PATH)));
+        }
+        Files.writeString(config, "levels:\n  0: {xp: 0, max-members: 23}\n");
+        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        assertFalse(Files.exists(data));
+        assertEquals(23, GuildSettings.load(folder.toFile(), jar(), logger).getInt("levels.0.max-members"));
     }
 
     @Test

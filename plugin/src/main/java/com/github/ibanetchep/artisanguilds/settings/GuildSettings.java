@@ -18,11 +18,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -73,59 +72,102 @@ public final class GuildSettings {
         if (SettingsFiles.migrate(folder, ID)) {
             logger.info("The guild settings moved from " + FORMER_PATH + " to " + PATH + " in " + folder.getPath() + ".");
         }
-        if (!exists(folder, PATH)) {
+        File target = file(folder, PATH);
+        if (!target.isFile()) {
             if (legacy != null && legacy.isConfigurationSection("levels")) {
-                write(new File(folder, PATH), fromLegacy(legacy, logger));
+                write(target, fromLegacy(legacy, logger));
                 return true;
             }
             String text = read(resource, "module/" + PATH);
-            if (legacy != null && legacy.contains("chest.enabled") && !legacy.getBoolean("chest.enabled", true)) {
-                text = text.replaceFirst("(?m)^(\\s*enabled:\\s*)true\\b", "$1false");
+            if (legacy != null) {
+                YamlConfiguration defaults = parseSettings(text, target);
+                for (String key : List.of("language", "chest.enabled")) {
+                    if (legacy.contains(key)) defaults.set(key, legacy.get(key));
+                }
+                text = defaults.saveToString();
             }
-            write(new File(folder, PATH), text);
-            return false;
-        }
-        if (legacy != null && legacy.contains("chest.enabled")) {
-            ensureChestEnabled(folder, legacy.getBoolean("chest.enabled", true));
+            write(target, text);
+        } else if (legacy != null) {
+            mergeMissing(target, legacy, logger);
         }
         return false;
     }
 
-    /** Adds {@code chest.enabled} to an existing {@link #PATH} (or {@code .yaml}) when missing, keeping comments and levels. */
-    static boolean ensureChestEnabled(File folder, boolean enabled) throws IOException {
-        File target = file(folder, PATH);
-        String text = Files.readString(target.toPath(), StandardCharsets.UTF_8);
-        YamlConfiguration parsed = new YamlConfiguration();
+    private static YamlConfiguration parseSettings(String text, File file) throws IOException {
         try {
-            parsed.loadFromString(text);
+            return parse(text);
         } catch (InvalidConfigurationException e) {
-            throw new IOException("Cannot parse " + target.getPath(), e);
+            throw new IOException("Cannot parse " + file.getPath(), e);
         }
-        if (parsed.contains("chest.enabled")) return false;
-        String updated;
-        if (parsed.contains("chest")) {
-            parsed.set("chest.enabled", enabled);
-            updated = parsed.saveToString();
-        } else {
-            String nl = text.contains("\r\n") ? "\r\n" : "\n";
-            String[] lines = text.split("\r?\n", -1);
-            int insertAt = -1;
-            for (int i = 0; i < lines.length; i++) {
-                if (lines[i].matches("^language\\s*:.*")) {
-                    insertAt = i + 1;
-                    break;
+    }
+
+    private static YamlConfiguration readSettings(File target) throws IOException {
+        return parseSettings(Files.readString(target.toPath(), StandardCharsets.UTF_8), target);
+    }
+
+    private static void mergeMissing(File target, ConfigurationSection legacy, Logger logger) throws IOException {
+        YamlConfiguration settings = readSettings(target);
+        for (String key : List.of("chest", "levels")) {
+            if (settings.contains(key) && !settings.isConfigurationSection(key)) {
+                throw new IOException("Expected a section at " + key + " in " + target);
+            }
+        }
+        boolean changed = false;
+        for (String key : List.of("language", "chest.enabled")) {
+            if (legacy.contains(key) && !settings.contains(key)) {
+                settings.set(key, legacy.get(key));
+                changed = true;
+            }
+        }
+        if (mergeLevels(settings, legacy, logger) || changed) write(target, settings.saveToString());
+    }
+
+    private static boolean mergeLevels(YamlConfiguration settings, ConfigurationSection legacy, Logger logger)
+            throws IOException {
+        var existing = GuildLeveling.read(settings.getConfigurationSection("levels"), logger);
+        var incoming = GuildLeveling.read(legacy.getConfigurationSection("levels"), logger);
+        boolean changed = false;
+        for (var entry : incoming.entrySet()) {
+            String path = "levels." + entry.getKey();
+            if (!settings.contains(path)) {
+                writeLevel(settings, path, entry.getValue());
+                changed = true;
+            } else if (!settings.isConfigurationSection(path)) {
+                throw new IOException("Expected a section at " + path);
+            } else {
+                for (String field : List.of("xp", "max-members", "chest-rows", "chest-pages")) {
+                    String key = path + "." + field;
+                    if (legacy.contains(key) && !settings.contains(key)) {
+                        settings.set(key, legacy.get(key));
+                        changed = true;
+                    }
                 }
             }
-            if (insertAt >= 0) {
-                var out = new ArrayList<>(Arrays.asList(lines));
-                out.add(insertAt, "  enabled: " + enabled);
-                out.add(insertAt, "chest:");
-                updated = String.join(nl, out);
-            } else {
-                updated = "chest:" + nl + "  enabled: " + enabled + nl + text;
+        }
+        if (!changed) return false;
+        // An inserted level can otherwise resize a later chest that inherited its dimensions.
+        var merged = GuildLeveling.read(settings.getConfigurationSection("levels"), logger);
+        for (var level : existing.values()) {
+            String path = "levels." + level.level();
+            var updated = merged.get(level.level());
+            if (updated.chestRows() != level.chestRows() && !settings.contains(path + ".chest-rows")) {
+                settings.set(path + ".chest-rows", level.chestRows());
+            }
+            if (updated.chestPages() != level.chestPages() && !settings.contains(path + ".chest-pages")) {
+                settings.set(path + ".chest-pages", level.chestPages());
             }
         }
-        write(target, updated);
+        return true;
+    }
+
+    static boolean containsLegacy(File folder, ConfigurationSection legacy) throws IOException {
+        YamlConfiguration saved = readSettings(file(folder, PATH));
+        for (String key : legacy.getKeys(true)) {
+            if (legacy.isConfigurationSection(key)) continue;
+            if (key.equals("language") || key.equals("chest.enabled") || key.startsWith("levels.")) {
+                if (!Objects.equals(legacy.get(key), saved.get(key))) return false;
+            }
+        }
         return true;
     }
 
@@ -173,14 +215,17 @@ public final class GuildSettings {
         settings.set("chest.enabled", legacy.getBoolean("chest.enabled", true));
         NavigableMap<Integer, GuildLevelInfo> levels = GuildLeveling.read(legacy.getConfigurationSection("levels"), logger);
         for (Map.Entry<Integer, GuildLevelInfo> e : levels.entrySet()) {
-            String key = "levels." + e.getKey();
-            settings.set(key + ".xp", e.getValue().requiredXp());
-            settings.set(key + ".max-members", e.getValue().maxMembers());
-            settings.set(key + ".chest-rows", e.getValue().chestRows());
-            settings.set(key + ".chest-pages", e.getValue().chestPages());
+            writeLevel(settings, "levels." + e.getKey(), e.getValue());
         }
         return "# Moved from plugins/ArtisanGuilds/config.yml. Edited in the Artisan editor (the guilds\n"
                 + "# folder, Settings).\n" + settings.saveToString();
+    }
+
+    private static void writeLevel(YamlConfiguration settings, String key, GuildLevelInfo level) {
+        settings.set(key + ".xp", level.requiredXp());
+        settings.set(key + ".max-members", level.maxMembers());
+        settings.set(key + ".chest-rows", level.chestRows());
+        settings.set(key + ".chest-pages", level.chestPages());
     }
 
     /** The shape of {@link #PATH}, declared to the editor so the Settings screen renders a form. */
@@ -210,10 +255,6 @@ public final class GuildSettings {
     private static ModelField field(String name, String label, @Nullable String help, int defaultValue) {
         return new ModelField(name, ModelFieldType.integer()).withLabel(label).withHelp(help)
                 .withDefault(defaultValue).withRange(0d, null);
-    }
-
-    private static boolean exists(File folder, String path) {
-        return file(folder, path).isFile();
     }
 
     /** The {@code .yml} file, or its {@code .yaml} twin when only that one exists. */
