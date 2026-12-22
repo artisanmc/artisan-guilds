@@ -3,11 +3,11 @@ plugins {
 }
 
 val artisanApiVersion: String by project
-val msquestsVersion: String by project
+val questsVersion: String by project
 
 repositories {
     mavenCentral()
-    // MSQuests is consumed from the local Maven repo: see gradle.properties.
+    // ArtisanQuests is consumed from the local Maven repo: see gradle.properties.
     mavenLocal()
     maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
     maven { url = uri("https://repo.artisanmc.net/releases") }
@@ -16,15 +16,15 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    // Provided at runtime by the MSQuests and ArtisanGuilds plugins, never shaded.
-    compileOnly("com.github.ibanetchep.msquests:core:$msquestsVersion")
+    // Provided at runtime by the ArtisanQuests and ArtisanGuilds plugins, never shaded.
+    compileOnly("net.artisanmc:artisan-quests-core:$questsVersion")
     // Its own runtime dependencies (database module, FoliaLib) are not needed here.
-    compileOnly("com.github.ibanetchep.msquests:bukkit:$msquestsVersion") { isTransitive = false }
+    compileOnly("net.artisanmc:artisan-quests:$questsVersion") { isTransitive = false }
     compileOnly(project(":artisan-guilds-plugin"))
 
     testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-    testImplementation("com.github.ibanetchep.msquests:core:$msquestsVersion")
-    testImplementation("com.github.ibanetchep.msquests:bukkit:$msquestsVersion") { isTransitive = false }
+    testImplementation("net.artisanmc:artisan-quests-core:$questsVersion")
+    testImplementation("net.artisanmc:artisan-quests:$questsVersion") { isTransitive = false }
     testImplementation("net.artisanmc:artisan-core-api:$artisanApiVersion")
     testImplementation(project(":artisan-guilds-plugin"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.12.1")

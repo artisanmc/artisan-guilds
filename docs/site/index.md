@@ -5,7 +5,7 @@ sidebar:
   order: 0
 ---
 
-Artisan Guilds is a free module for Paper 1.21+ with Java 21+ and Artisan 1.1.0+ (sold separately).
+Artisan Guilds is a free module for Paper 1.21+ with Java 21+ and Artisan 2.0.0+ (sold separately).
 Guilds can form alliances, chat privately and unlock more storage and member slots as they level up.
 
 [Install Guilds](install/), then run `/g create Smiths` and open `/g`.

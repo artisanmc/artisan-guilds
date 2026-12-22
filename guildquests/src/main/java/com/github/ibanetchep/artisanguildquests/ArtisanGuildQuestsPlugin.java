@@ -6,7 +6,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * Bridges ArtisanGuilds and MSQuests: neither plugin knows about the other, this one depends on
+ * Bridges ArtisanGuilds and ArtisanQuests: neither plugin knows about the other, this one depends on
  * both and registers a "guild" quest actor type backed by ArtisanGuilds' guilds.
  */
 public class ArtisanGuildQuestsPlugin extends JavaPlugin {
@@ -15,11 +15,11 @@ public class ArtisanGuildQuestsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        Plugin questsPlugin = getServer().getPluginManager().getPlugin("MSQuests");
+        Plugin questsPlugin = getServer().getPluginManager().getPlugin("ArtisanQuests");
         ArtisanGuildsApi guilds = ArtisanGuildsApi.get();
 
         if (!(questsPlugin instanceof BukkitQuestsPlugin quests)) {
-            getLogger().severe("MSQuests is not available, disabling.");
+            getLogger().severe("ArtisanQuests is not available, disabling.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -29,10 +29,10 @@ public class ArtisanGuildQuestsPlugin extends JavaPlugin {
             return;
         }
 
-        // Only feeds command completion in MSQuests; membership resolution goes through isMember().
+        // Only feeds command completion in ArtisanQuests; membership resolution goes through isMember().
         quests.getActorTypeRegistry().registerType(GuildQuestActor.TYPE, GuildQuestActor.class);
 
-        // Before ServerLoadEvent, when MSQuests reads the quest files that use them.
+        // Before ServerLoadEvent, when ArtisanQuests reads the quest files that use them.
         GuildBankObjective.setGuilds(guilds);
         quests.getObjectiveTypeRegistry().register(GuildBankObjectiveConfig.class, GuildBankObjective.class,
                 new ContributionOnlyHandler<>(quests, GuildBankObjectiveConfig.TYPE));

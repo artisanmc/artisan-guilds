@@ -17,11 +17,6 @@ import net.artisanmc.modules.api.variable.ModuleVariableDeclaration;
 import net.artisanmc.modules.api.variable.VariableScope;
 import net.artisanmc.modules.api.variable.VariableType;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -30,11 +25,9 @@ import java.util.logging.Logger;
 /**
  * ArtisanGuilds inside Artisan:
  * <ul>
- *   <li>the folder {@code plugins/Artisan/modules/installed/guilds/}, listed under the module in the editor, with
- *       its {@code artisan-module.yml}: without it Artisan does not read the folder as a project and
- *       none of the menus below loads;</li>
+ *   <li>the guilds project registered before settings, messages and commands are loaded;</li>
  *   <li>{@code /guild} and its sub-commands, owned by the module: Artisan writes them as
- *       {@code commands/guild.yaml} of that folder, a system file the admin edits in the editor
+ *       {@code commands/guild.yaml} of that project, a system file the admin edits in the editor
  *       (name, aliases, permissions, cooldown, steps around the code) and resets to this jar's;</li>
  *   <li>its system menus and dialogs, kept there by Artisan and opened by id: {@code guilds:main}
  *       (from {@code /guild}), {@code guilds:members} ({@code /guild members}), {@code guilds:ranks}
@@ -52,11 +45,10 @@ import java.util.logging.Logger;
 public final class GuildsModule implements ArtisanModule {
 
     public static final String ID = "guilds";
-    /** The module's folder: the {@code guilds} of {@code guilds:ranks}. */
+    /** The module's project slug: the {@code guilds} of {@code guilds:ranks}. */
     public static final String FOLDER = "guilds";
-    /** Former module directory under the plugin's data folder, moved once to Artisan's installed modules. */
+    /** Former module directory under the plugin's data folder, adopted once by Artisan. */
     public static final String LEGACY_DIR = "artisan_module";
-    private final File legacyDir;
 
     /** The shipped menus and dialogs: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "guilds_menus";
@@ -136,8 +128,7 @@ public final class GuildsModule implements ArtisanModule {
     private final Logger logger;
 
     public GuildsModule(Guilds guilds, GuildMessages messages, PlayerCommandDeclaration commands,
-                        Runnable reloadSettings, Logger logger, File legacyDir) {
-        this.legacyDir = legacyDir;
+                        Runnable reloadSettings, Logger logger) {
         this.commands = commands;
         this.data = new GuildMenuData(guilds.registry(), guilds.leveling(), messages);
         this.actions = new GuildMenuActions(guilds.registry(), guilds.ranks(), messages);
@@ -158,7 +149,6 @@ public final class GuildsModule implements ArtisanModule {
 
     @Override
     public void onEnable(ArtisanAPI api) {
-        claimFolder(api);
         // Registered from here, the commands belong to the module: their file goes in its folder.
         api.getPlayerCommands().register(commands);
         registerSystemFiles(api);
@@ -189,49 +179,6 @@ public final class GuildsModule implements ArtisanModule {
     @Override
     public void onDisable() {
         // Artisan removes what this module registered.
-    }
-
-    /** Before the system files: Artisan writes them into the module's folder. */
-    private void claimFolder(ArtisanAPI api) {
-        try {
-            File folder = api.getProjectRoots().moduleFolder(FOLDER, ID, legacyDir);
-            logger.fine("Module folder: " + folder.getPath());
-            if (writeModuleFile(folder)) logger.info("Wrote " + MODULE_FILE_NAMES.getFirst() + " in " + folder.getPath()
-                    + ": Artisan now reads the guild menus there.");
-        } catch (IllegalArgumentException | IllegalStateException | UnsupportedOperationException | IOException e) {
-            logger.log(Level.WARNING, "The folder plugins/Artisan/modules/installed/" + FOLDER + " is not available: "
-                    + "the guild menus will not open", e);
-        }
-    }
-
-    /** The module file under each name Artisan reads, the one it looks for first first. */
-    static final List<String> MODULE_FILE_NAMES = List.of("artisan-module.yml", "manifest.yml", "manifest.yaml");
-
-    static final String MODULE_FILE = """
-            schema: module/v1
-            default_lang: en
-            languages:
-              - en
-              - fr
-            """;
-
-    /**
-     * Writes the folder's {@code artisan-module.yml} when it has no module file under any name.
-     * A system template never ships one (Artisan writes it only when it seeds a starter template,
-     * which this module has none of), and a folder without it is not a project to Artisan: the
-     * system menus sit on disk and {@code guilds:main} is "not found". The admin's file, once
-     * there, is never touched. True when written.
-     */
-    static boolean writeModuleFile(File folder) throws IOException {
-        for (String name : MODULE_FILE_NAMES) {
-            if (new File(folder, name).exists()) return false;
-        }
-        Files.createDirectories(folder.toPath());
-        File target = new File(folder, MODULE_FILE_NAMES.getFirst());
-        File tmp = new File(folder, "." + target.getName() + ".tmp");
-        Files.writeString(tmp.toPath(), MODULE_FILE, StandardCharsets.UTF_8);
-        Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE);
-        return true;
     }
 
     private void registerSystemFiles(ArtisanAPI api) {

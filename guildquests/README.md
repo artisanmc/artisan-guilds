@@ -1,23 +1,23 @@
 # ArtisanGuildQuests
 
-Bridge plugin exposing ArtisanGuilds guilds to MSQuests as a `guild` quest actor type. A guild's
+Bridge plugin exposing ArtisanGuilds guilds to ArtisanQuests as a `guild` quest actor type. A guild's
 quests are shared by all its members, and any member's progress advances them. Formerly
 MSGuildQuests (on MSGuilds).
 
-Neither MSQuests nor ArtisanGuilds depends on the other — this plugin depends on both.
+Neither ArtisanQuests nor ArtisanGuilds depends on the other — this plugin depends on both.
 
 ## Building
 
-Built with ArtisanGuilds, from the root of this repository. MSQuests (branch `artisanquests`)
-is consumed from the local Maven repo, so publish it first:
+Publish the matching ArtisanQuests checkout to Maven Local before building the bridge.
+Run these commands from the parent directory of both repositories.
 
 ```bash
-cd <MSQuests>      && ./gradlew publishToMavenLocal -PartisanApiVersion=1.0.0
-cd <ArtisanGuilds> && ./gradlew build
+(cd artisan-quests && bash gradlew publishToMavenLocal)
+(cd artisan-guilds && bash gradlew build)
 ```
 
 The plugin jar lands in `guildquests/build/libs/ArtisanGuildQuests-<version>.jar`. Nothing is
-shaded — MSQuests and ArtisanGuilds are `compileOnly` and provided at runtime.
+shaded — ArtisanQuests and ArtisanGuilds are `compileOnly` and provided at runtime.
 
 ## Using it
 
@@ -49,11 +49,11 @@ reward raising the level is a command action.
 | --- | --- | --- | --- |
 | `guild_bank` | objective | `amount` | Paid out of the guild bank **in one go**, once the balance covers it. Needs the `BANK_WITHDRAW` rank permission. Advanced by the `msquests:contribute <group:key>` menu command, like `deliver_item`. |
 
-Its player messages live in MSQuests' lang file, under `objective.contribute.guild_bank_*`.
+Its player messages live in ArtisanQuests' lang file, under `objective.contribute.guild_bank_*`.
 
 ## How it stays in sync
 
-MSQuests caches the profile↔actor link and only consults `QuestActor.isMember()` when an actor
+ArtisanQuests caches the profile↔actor link and only consults `QuestActor.isMember()` when an actor
 or a player profile is loaded. Every membership change therefore has to be pushed back in:
 
 | ArtisanGuilds event | Action |

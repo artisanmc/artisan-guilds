@@ -5,11 +5,11 @@ api-version: '1.21'
 folia-supported: true
 authors:
   - ibanetchep
-description: Bridges ArtisanGuilds guilds into MSQuests as a "guild" quest actor type.
+description: Bridges ArtisanGuilds guilds into ArtisanQuests as a "guild" quest actor type.
 
 dependencies:
   server:
-    MSQuests:
+    ArtisanQuests:
       load: BEFORE
       required: true
       join-classpath: true
