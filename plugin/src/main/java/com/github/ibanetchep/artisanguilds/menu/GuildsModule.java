@@ -148,6 +148,11 @@ public final class GuildsModule implements ArtisanModule {
     }
 
     @Override
+    public int getCommandTemplateVersion() {
+        return 3;
+    }
+
+    @Override
     public void onEnable(ArtisanAPI api) {
         // Registered from here, the commands belong to the module: their file goes in its folder.
         api.getPlayerCommands().register(commands);
