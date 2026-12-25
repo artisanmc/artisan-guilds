@@ -39,10 +39,10 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.processResources {
-    val props = mapOf("version" to project.version)
+    val props = mapOf("version" to project.version, "artisanApiVersion" to artisanApiVersion)
     inputs.properties(props)
     filteringCharset = "UTF-8"
-    filesMatching("paper-plugin.yml") {
+    filesMatching(listOf("paper-plugin.yml", "META-INF/artisan-api-version")) {
         expand(props)
     }
 }
@@ -59,7 +59,7 @@ tasks.jar {
     archiveFileName.set("ArtisanGuilds-${project.version}.jar")
 }
 
-// Plugins that integrate with ArtisanGuilds (ArtisanLands, ArtisanGuildQuests) compile against this jar,
+// Plugins that integrate with ArtisanGuilds (ArtisanLands, ArtisanQuests) compile against this jar,
 // published as net.artisanmc:artisan-guilds on repo.artisanmc.net (snapshots from main, releases from
 // a tag v<version>: .github/workflows/release.yml). It is the plugin itself: they use
 // com.github.ibanetchep.artisanguilds.api only.

@@ -5,8 +5,7 @@ sidebar:
   order: 2
 ---
 
-This example requires a separate build of ArtisanGuildQuests and a compatible MSQuests plugin.
-The Guilds download excludes the bridge.
+This example requires Artisan Quests on the same server. It finds Guilds by itself: there is nothing else to install.
 
 With `actor_type: guild`, every member contributes to the same quest. Completing it raises the guild to level 1.
 

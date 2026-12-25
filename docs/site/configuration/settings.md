@@ -5,9 +5,9 @@ sidebar:
   order: 1
 ---
 
-Use **Settings** in the Artisan editor or edit
-`plugins/Artisan/modules/installed/guilds/settings/settings.yml`.
-Run `/g reload` after editing files. Changing `language` requires a restart.
+Open **Guilds → Settings** in the Artisan editor and publish your changes.
+The `guilds` project stores these settings in `settings/settings.yml`.
+Use `/g reload` to read the published version again. Changing `language` requires a restart.
 
 ## Language
 

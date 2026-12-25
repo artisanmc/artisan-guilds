@@ -20,7 +20,6 @@ import net.artisanmc.modules.api.action.ActionRuntime;
 import net.artisanmc.modules.api.datasource.DataSourceRegistry;
 import net.artisanmc.modules.api.playercommand.PlayerCommandDeclaration;
 import net.artisanmc.modules.api.playercommand.PlayerCommandRegistry;
-import net.artisanmc.modules.api.project.ProjectRootRegistry;
 import net.artisanmc.modules.api.template.TemplateDeclaration;
 import net.artisanmc.modules.api.template.TemplateRegistry;
 import net.artisanmc.modules.api.variable.VariableRegistry;
@@ -31,7 +30,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
-import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
@@ -39,16 +37,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -368,15 +362,9 @@ class GuildMenuTest {
 
     // --- module ---
 
-    @TempDir
-    Path modules;
-
     @Test
-    void enablingRegistersFolderCommandsMenusDataSourcesAndActions() throws Exception {
+    void enablingRegistersCommandsMenusDataSourcesAndActions() throws Exception {
         ArtisanAPI api = mock(ArtisanAPI.class);
-        ProjectRootRegistry roots = mock(ProjectRootRegistry.class);
-        File folder = modules.resolve("guilds").toFile();
-        when(roots.moduleFolder(any(), any(), any())).thenReturn(folder);
         DataSourceRegistry sources = new DataSourceRegistry();
         ActionRegistry actionRegistry = new ActionRegistry();
         TemplateRegistry templates = new TemplateRegistry();
@@ -390,7 +378,6 @@ class GuildMenuTest {
         PlayerCommandRegistry commands = new PlayerCommandRegistry();
         commands.bindOwner(GuildsModule.ID);
         when(api.getPlayerCommands()).thenReturn(commands);
-        when(api.getProjectRoots()).thenReturn(roots);
         when(api.getDataSources()).thenReturn(sources);
         when(api.getActionRegistry()).thenReturn(actionRegistry);
         when(api.getTemplates()).thenReturn(templates);
@@ -404,13 +391,12 @@ class GuildMenuTest {
         PlayerCommandDeclaration guild = PlayerCommandDeclaration.builder(GuildCommands.ROOT).name("guild")
                 .opensMenu(GuildCommands.MAIN_MENU).build();
 
-        new GuildsModule(guilds, f.messages, guild, () -> {}, Logger.getLogger("GuildMenuTest"), folder).onEnable(api);
+        new GuildsModule(guilds, f.messages, guild, () -> {}, Logger.getLogger("GuildMenuTest")).onEnable(api);
 
         // Owned by the module: Artisan writes commands/guild.yaml in its folder, the editor lists it.
         assertEquals(List.of(guild), commands.declarations());
         assertEquals(GuildsModule.ID, commands.ownerOf(GuildCommands.ROOT));
 
-        verify(roots).moduleFolder(eq("guilds"), eq(GuildsModule.ID), eq(folder));
         // guilds.has_guild, read by /guild's file: true for a member only.
         var hasGuild = variables.find("guilds.has_guild");
         assertNotNull(hasGuild);
@@ -419,7 +405,6 @@ class GuildMenuTest {
         f.guilds.createGuild(outsider, "Gamma");
         assertEquals(true, hasGuild.getDeclaration().getResolver().resolve(outsider, null));
         // Without it Artisan does not read the folder: guilds:main would be "not found".
-        assertEquals(GuildsModule.MODULE_FILE, Files.readString(folder.toPath().resolve("artisan-module.yml")));
         assertEquals(Set.of(GuildsModule.VIEWER, GuildsModule.GUILD, GuildsModule.RANKS, GuildsModule.RANK_PERMISSIONS,
                         GuildsModule.MEMBERS, GuildsModule.ALLIANCES),
                 sources.refs());
@@ -458,18 +443,5 @@ class GuildMenuTest {
         }
         String disband = new String(system.getFile("menus/disband_confirm.yml"), StandardCharsets.UTF_8);
         assertTrue(disband.contains("module_command: { command: \"guilds:guild.disband.confirm\" }"));
-    }
-
-    @Test
-    void theModuleFileIsWrittenOnceAndAnAdminsOneKept() throws Exception {
-        File folder = modules.resolve("kept").toFile();
-        assertTrue(GuildsModule.writeModuleFile(folder));
-        assertFalse(GuildsModule.writeModuleFile(folder), "already there");
-
-        File legacy = modules.resolve("legacy").toFile();
-        Files.createDirectories(legacy.toPath());
-        Files.writeString(legacy.toPath().resolve("manifest.yml"), "schema: module/v1\ndefault_lang: fr\n");
-        assertFalse(GuildsModule.writeModuleFile(legacy), "a module file under an older name counts");
-        assertFalse(Files.exists(legacy.toPath().resolve("artisan-module.yml")));
     }
 }
