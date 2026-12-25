@@ -18,5 +18,4 @@ bash ./gradlew :artisan-guilds-plugin:build
 The plugin builds to `plugin/build/libs/ArtisanGuilds-<version>.jar`. Gradle downloads the Artisan API
 version in `gradle.properties` from `repo.artisanmc.net/releases`.
 
-The optional `guildquests/` bridge requires [local ArtisanQuests artifacts](guildquests/README.md). The release workflow builds
-only the main plugin.
+Guild quests are in [ArtisanQuests](https://github.com/artisanmc/artisan-quests), which compiles against this plugin's API.

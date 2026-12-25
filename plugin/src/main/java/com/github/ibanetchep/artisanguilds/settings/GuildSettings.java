@@ -221,7 +221,7 @@ public final class GuildSettings {
                 field("chest-pages", "Chest pages", "0: no guild chest at this level.", 0)))))
                 .withLabel("Levels")
                 .withHelp("Keyed by level number, from 0. Set with /guild admin setlevel, or as the reward of "
-                        + "an ArtisanQuests quest (with ArtisanGuildQuests).");
+                        + "an ArtisanQuests quest.");
         ModelField chest = new ModelField("chest", ModelFieldType.object(List.of(
                 new ModelField("enabled", ModelFieldType.bool())
                         .withLabel("Enabled")

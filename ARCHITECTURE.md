@@ -6,8 +6,7 @@ The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 ## The parts
 
 ```
-plugin/       the Paper plugin ArtisanGuilds
-guildquests/  ArtisanGuildQuests: guilds as an ArtisanQuests actor type
+plugin/  the Paper plugin ArtisanGuilds
 ```
 
 ## Patterns, and what enforces them

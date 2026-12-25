@@ -18,4 +18,4 @@ Guilds can form alliances, chat privately and unlock more storage and member slo
 
 - [Unlock storage at a new level](recipes/levels/)
 - [Host the chest on one server](recipes/chest-one-server/)
-- [Award levels through quests with the separate bridge](recipes/guild-quests/)
+- [Award levels through quests](recipes/guild-quests/)

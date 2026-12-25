@@ -4,7 +4,6 @@ name: Publish
 # - push to main: snapshot (the version of build.gradle.kts, ending in -SNAPSHOT) on /snapshots;
 # - tag v<version>: release <version> on /releases, and ArtisanGuilds-<version>.jar on a draft
 #   GitHub Release, published by hand once checked (notes: the tag's annotation, git tag -a).
-# Only the plugin module: ArtisanGuildQuests needs the matching local ArtisanQuests snapshot.
 # Every push also sends the jar to the Artisan site (its /modules/guilds/versions/ page): a build of
 # main as the development build <version>-dev.<run> (notes: the pushed commits), a tag as a release.
 # Needs the secrets ARTISAN_REPO_USERNAME and ARTISAN_REPO_PASSWORD, and RELEASE_TOKEN for the site.
