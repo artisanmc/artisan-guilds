@@ -6,7 +6,9 @@ The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 ## The parts
 
 ```
-plugin/  the Paper plugin ArtisanGuilds
+plugin/                                           the Paper plugin ArtisanGuilds
+plugin/src/main/resources/artisan-system/guilds/   standalone menus and dialogs in GuildsModule.SYSTEM_FILES
+plugin/src/test/resources/legacy/                  Bedrock and textured variants, components and icons for upgrade tests only
 ```
 
 ## Patterns, and what enforces them

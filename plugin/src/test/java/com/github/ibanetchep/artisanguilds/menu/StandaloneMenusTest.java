@@ -4,11 +4,14 @@ import net.artisanmc.modules.api.template.TemplateDeclaration;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -21,6 +24,22 @@ class StandaloneMenusTest {
             GuildsModule.SYSTEM_VERSION, GuildsModule.SYSTEM_FILES).build();
     private static final Map<String, String> BEDROCK = Map.of("client_is", "bedrock");
     private static final Map<String, String> RANK = Map.of("source", "info", "alias", "r");
+
+    @Test
+    void thePluginJarContainsOnlyStandaloneGuildMenusAndDialogsInTheSystemFolder() throws IOException {
+        assertEquals(Set.of("dialogs/rank_create.yml", "dialogs/rank_rename.yml", "dialogs/kick.yml", "dialogs/alliance_offer.yml"),
+                Set.copyOf(FILES.getPaths().stream().filter(path -> path.startsWith("dialogs/")).toList()));
+        String root = GuildsModule.SYSTEM_ROOT + "/";
+        try (JarFile jar = new JarFile(System.getProperty("pluginJar"))) {
+            var files = jar.stream().filter(e -> !e.isDirectory()).map(JarEntry::getName).toList();
+            assertFalse(files.stream().anyMatch(path -> path.startsWith("legacy/")));
+            assertEquals(FILES.getPaths().stream().map(path -> root + path).sorted().toList(),
+                    files.stream().filter(path -> path.startsWith(root)).sorted().toList());
+            assertTrue(files.contains("module/settings/settings.yml"));
+            for (String lang : List.of("de", "en", "es", "fr", "pl", "pt", "ru", "zh"))
+                assertTrue(files.contains("lang/" + lang + ".yml"), lang);
+        }
+    }
 
     @Test
     void everyMenuHasUniqueTargetsAndWorksWithoutImages() {

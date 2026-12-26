@@ -22,5 +22,9 @@ Stop the server and back up the database. When upgrading from Artisan 1.x, also 
 Upgrade Artisan and Guilds together and restart. Artisan adopts the old content into the
 `guilds` project. Make future edits in the Artisan editor. Check the guild count and open `/g` as a member.
 
+New projects use the standard menus for Java and Bedrock. Upgrades keep existing variants and their
+assets. If a player still sees the old layout, check the project's `variants.yml` and the server's
+variant rules.
+
 **Moving from MSGuilds?** This build does not import MSGuilds data, configuration or translations.
 The [placeholders](../placeholders/) retain their `msguilds` prefix.
