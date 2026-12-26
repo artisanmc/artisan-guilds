@@ -93,7 +93,8 @@ elements:
         - module_command: { command: "guilds:guild.chat" }
         - set_arg: { arg: refresh, value: "{g.chat}" }
     states:
-      - if:
+      - id: guild
+        if:
           - expression: 'g.chat == "guild"'
         material: LIME_DYE
         title: "{i18n:guilds.main.chat.states.0.title}"
@@ -102,7 +103,8 @@ elements:
           left:
             - module_command: { command: "guilds:guild.chat" }
             - set_arg: { arg: refresh, value: "{g.chat}" }
-      - if:
+      - id: ally
+        if:
           - expression: 'g.chat == "ally"'
         material: LIGHT_BLUE_DYE
         title: "{i18n:guilds.main.chat.states.1.title}"
@@ -111,6 +113,11 @@ elements:
           left:
             - module_command: { command: "guilds:guild.chat" }
             - set_arg: { arg: refresh, value: "{g.chat}" }
+  - id: member_count
+    optional: true
+    material: PLAYER_HEAD
+    title: "{i18n:guilds.main.member_count.title}"
+    lore: "{i18n:guilds.main.member_count.lore}"
   - id: close
     positions: "49"
     material: BARRIER

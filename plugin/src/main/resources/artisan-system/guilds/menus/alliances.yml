@@ -24,7 +24,8 @@ elements:
     title: "<white>{a.name}"
     lore: "{i18n:guilds.alliances.alliances.lore}"
     states:
-      - if:
+      - id: ally
+        if:
           - expression: 'a.state == "ally"'
         material: LIME_BANNER
         title: "<white>{a.name}"
@@ -35,7 +36,8 @@ elements:
                 - expression: a.can_manage
               do:
                 - open_menu: { menu_id: alliance_end_confirm, context: { ally: "{a.id}" } }
-      - if:
+      - id: offer
+        if:
           - expression: 'a.state == "offer"'
         material: YELLOW_BANNER
         title: "<white>{a.name}"
@@ -55,7 +57,8 @@ elements:
       left:
         - pagination_prev: alliances
     states:
-      - if:
+      - id: first
+        if:
           - pagination_at_first: alliances
         material: CYAN_STAINED_GLASS_PANE
         title: " "
@@ -67,7 +70,8 @@ elements:
       left:
         - pagination_next: alliances
     states:
-      - if:
+      - id: last
+        if:
           - pagination_at_last: alliances
         material: CYAN_STAINED_GLASS_PANE
         title: " "
@@ -86,7 +90,8 @@ elements:
     title: "{i18n:guilds.alliances.offer.title}"
     lore: "{i18n:guilds.common.ask_your_guilds_owner}"
     states:
-      - if:
+      - id: allowed
+        if:
           - expression: 'v.can_manage_alliances == "true"'
         material: EMERALD
         title: "{i18n:guilds.alliances.offer.states.0.title}"
@@ -94,3 +99,10 @@ elements:
         click:
           left:
             - open_dialog: alliance_offer
+  - id: close
+    optional: true
+    material: BARRIER
+    title: "{i18n:guilds.common.close}"
+    click:
+      left:
+        - close_menu
