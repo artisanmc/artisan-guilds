@@ -33,6 +33,16 @@ elements:
       shift_right:
         - guilds:rank_move: { rank: "{r.id}", direction: up }
         - set_arg: { arg: refresh, value: "{r.id}" }
+    states:
+      - id: touch
+        if:
+          - client_is: bedrock
+        material: PAINTING
+        title: "{r.name}"
+        lore: "{i18n:guilds.ranks.ranks.lore_gray}"
+        click:
+          left:
+            - open_menu: { menu_id: rank_permissions, context: { rank: "{r.id}" } }
   - id: previous
     positions: "48"
     material: ARROW
@@ -41,7 +51,8 @@ elements:
       left:
         - pagination_prev: ranks
     states:
-      - if:
+      - id: first
+        if:
           - pagination_at_first: ranks
         material: WHITE_STAINED_GLASS_PANE
         title: " "
@@ -53,7 +64,8 @@ elements:
       left:
         - pagination_next: ranks
     states:
-      - if:
+      - id: last
+        if:
           - pagination_at_last: ranks
         material: WHITE_STAINED_GLASS_PANE
         title: " "
@@ -70,7 +82,8 @@ elements:
     material: WHITE_STAINED_GLASS_PANE
     title: " "
     states:
-      - if:
+      - id: denied
+        if:
           - expression: 'v.can_manage_ranks == "false"'
         material: BARRIER
         title: "{i18n:guilds.ranks.access.states.0.title}"
@@ -84,7 +97,15 @@ elements:
       left:
         - open_dialog: rank_create
     states:
-      - if:
+      - id: denied
+        if:
           - expression: 'v.can_manage_ranks == "false"'
         material: WHITE_STAINED_GLASS_PANE
         title: " "
+  - id: close
+    optional: true
+    material: BARRIER
+    title: "{i18n:guilds.common.close}"
+    click:
+      left:
+        - close_menu

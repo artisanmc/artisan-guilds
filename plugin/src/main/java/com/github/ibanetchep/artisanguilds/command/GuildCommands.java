@@ -227,7 +227,7 @@ public final class GuildCommands {
         if (guilds.registry().member(player.getUniqueId()) != null) {
             if (mainMenu.test(player)) return;
             logger.warning("Menu '" + MAIN_MENU + "' is not loaded by Artisan: /guild shows the commands instead."
-                    + " Check plugins/Artisan/modules/installed/guilds/menus/main.yml, then /artisan reload.");
+                    + " Check menus/main.yml in the guilds project, then publish your changes.");
         }
         help(player, ctx);
     }

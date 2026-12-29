@@ -1,5 +1,9 @@
 package com.github.ibanetchep.artisanguilds.settings;
 
+import com.github.ibanetchep.artisanguilds.menu.GuildsModule;
+import net.artisanmc.modules.api.project.ProjectContentApi;
+import net.artisanmc.modules.api.project.ProjectEdit;
+import net.artisanmc.modules.api.project.SettingsFiles;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -10,6 +14,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -20,47 +26,77 @@ import java.util.logging.Logger;
  */
 public final class ConfigSettingsMove {
 
-    private final JavaPlugin plugin;
+    static final String MODULE_FILE = """
+            schema: module/v1
+            default_lang: en
+            languages:
+              - en
+              - fr
+            """;
+
+    private final File configFile;
+    private final Function<String, @Nullable InputStream> resource;
+    private final Logger logger;
+    private @Nullable YamlConfiguration legacy;
+    private @Nullable String original;
 
     public ConfigSettingsMove(JavaPlugin plugin) {
-        this.plugin = plugin;
+        this(plugin.getDataFolder(), plugin::getResource, plugin.getLogger());
     }
 
-    public void into(File moduleFolder) {
-        move(plugin.getDataFolder(), moduleFolder, plugin::getResource, plugin.getLogger());
+    ConfigSettingsMove(File dataFolder, Function<String, @Nullable InputStream> resource, Logger logger) {
+        this.configFile = new File(dataFolder, "config.yml");
+        this.resource = resource;
+        this.logger = logger;
     }
 
-    static void move(File dataFolder, File moduleFolder,
-                     Function<String, @Nullable InputStream> resource, Logger logger) {
-        File configFile = new File(dataFolder, "config.yml");
-        if (!configFile.isFile()) {
-            GuildSettings.ensure(moduleFolder, null, resource, logger);
-            return;
-        }
+    public String register(ProjectContentApi projects) {
+        File legacyDir = new File(configFile.getParentFile(), GuildsModule.LEGACY_DIR);
+        String id = projects.registerModuleProject(GuildsModule.FOLDER, GuildsModule.ID,
+                Map.of("artisan-module.yml", MODULE_FILE.getBytes(StandardCharsets.UTF_8)), legacyDir, this::migrate);
+        // Never retire the local config until the project transaction has committed.
+        if (legacy != null) retire(SettingsFiles.read(projects, id, GuildSettings.ID), legacy);
+        return id;
+    }
+
+    private List<ProjectEdit> migrate(Map<String, String> files) throws IOException {
+        legacy = null;
+        if (!configFile.isFile()) return GuildSettings.migrate(files, null, resource, logger);
         try {
-            YamlConfiguration legacy = new YamlConfiguration();
-            legacy.loadFromString(Files.readString(configFile.toPath(), StandardCharsets.UTF_8));
-            validate(legacy);
-            GuildSettings.ensureOrThrow(moduleFolder, legacy, resource, logger);
-            if (!GuildSettings.containsLegacy(moduleFolder, legacy)) {
+            original = Files.readString(configFile.toPath(), StandardCharsets.UTF_8);
+            var incoming = new YamlConfiguration();
+            incoming.loadFromString(original);
+            validate(incoming);
+            var edits = GuildSettings.migrate(files, incoming, resource, logger);
+            legacy = incoming;
+            return edits;
+        } catch (IOException | InvalidConfigurationException e) {
+            logger.log(Level.WARNING, "Could not move " + configFile + " to " + GuildSettings.PATH
+                    + ". The original config.yml was kept.", e);
+            // Do not install defaults over a broken config. A later startup can retry after repair.
+            return List.of();
+        }
+    }
+
+    private void retire(@Nullable String saved, YamlConfiguration incoming) {
+        File dataFolder = configFile.getParentFile();
+        try {
+            if (saved == null || !Files.readString(configFile.toPath()).equals(original)) {
+                logger.warning("Cannot verify the guild settings migration. Keeping " + configFile);
+                return;
+            }
+            if (!GuildSettings.containsLegacy(saved, incoming)) {
                 File backup = new File(dataFolder, "config.yml.bak");
                 Files.move(configFile.toPath(), backup.toPath());
                 logger.warning("Existing guild settings took precedence. Review conflicting values in " + backup);
                 return;
             }
             Files.deleteIfExists(configFile.toPath());
-            logger.info("Moved settings from " + configFile.getPath() + " to "
-                    + new File(moduleFolder, GuildSettings.PATH).getPath() + " and removed config.yml.");
-            if (dataFolder.isDirectory()) {
-                String[] remaining = dataFolder.list();
-                if (remaining != null && remaining.length == 0) {
-                    Files.deleteIfExists(dataFolder.toPath());
-                }
-            }
-        } catch (IOException | InvalidConfigurationException e) {
-            logger.log(Level.WARNING, "Could not move " + configFile.getPath() + " to "
-                    + GuildSettings.PATH + "; config.yml was kept untouched.", e);
-            // GuildSettings.load falls back to the jar. Writing defaults would shadow a repaired config.
+            logger.info("Moved " + configFile + " to " + GuildSettings.PATH + " in the guilds project.");
+            String[] remaining = dataFolder.list();
+            if (remaining != null && remaining.length == 0) Files.deleteIfExists(dataFolder.toPath());
+        } catch (IOException e) {
+            logger.log(Level.WARNING, "Could not finish moving " + configFile, e);
         }
     }
 

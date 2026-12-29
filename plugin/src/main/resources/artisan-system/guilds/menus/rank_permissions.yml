@@ -16,7 +16,7 @@ inputs:
     source: { ref: "guilds:rank_permissions", params: { rank: "{rank}" } }
 elements:
   - id: frame
-    positions: "0-9,17-18,26-27,35-36,44-53"
+    positions: "0-9,17-18,26-27,35-36,44,48-53"
     material: WHITE_STAINED_GLASS_PANE
     title: " "
   - id: rank
@@ -36,7 +36,29 @@ elements:
         - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "true" }
         - set_arg: { arg: refresh, value: "{p.key}" }
     states:
-      - if:
+      - id: touch_granted
+        if:
+          - client_is: bedrock
+          - expression: 'p.granted == "true"'
+        material: LIME_DYE
+        title: "<green>✔ <white>{p.name}"
+        lore: "{i18n:guilds.rank_permissions.permissions.states.0.lore_aqua}"
+        click:
+          left:
+            - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "false" }
+            - set_arg: { arg: refresh, value: "{p.key}" }
+      - id: touch_ungranted
+        if:
+          - client_is: bedrock
+        material: GRAY_DYE
+        title: "<red>✘ <gray>{p.name}"
+        lore: "{i18n:guilds.rank_permissions.permissions.lore_aqua}"
+        click:
+          left:
+            - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "true" }
+            - set_arg: { arg: refresh, value: "{p.key}" }
+      - id: granted
+        if:
           - expression: 'p.granted == "true"'
         material: LIME_DYE
         title: "<green>✔ <white>{p.name}"
@@ -45,6 +67,33 @@ elements:
           left:
             - guilds:rank_permission: { rank: "{rank}", permission: "{p.key}", granted: "false" }
             - set_arg: { arg: refresh, value: "{p.key}" }
+  - id: move_up
+    positions: "45"
+    iterates: { source: info, alias: r }
+    material: SPECTRAL_ARROW
+    title: "{i18n:guilds.rank_permissions.move_up.title}"
+    click:
+      left:
+        - guilds:rank_move: { rank: "{r.id}", direction: up }
+        - set_arg: { arg: refresh, value: "up{r.id}" }
+  - id: move_down
+    positions: "46"
+    iterates: { source: info, alias: r }
+    material: ARROW
+    title: "{i18n:guilds.rank_permissions.move_down.title}"
+    click:
+      left:
+        - guilds:rank_move: { rank: "{r.id}", direction: down }
+        - set_arg: { arg: refresh, value: "down{r.id}" }
+  - id: delete
+    positions: "47"
+    iterates: { source: info, alias: r }
+    material: TNT
+    title: "{i18n:guilds.rank_permissions.delete.title}"
+    lore: "{i18n:guilds.rank_permissions.delete.lore}"
+    click:
+      left:
+        - open_menu: { menu_id: rank_delete_confirm, context: { rank: "{r.id}" } }
   - id: back
     positions: "49"
     material: RED_STAINED_GLASS_PANE
@@ -60,3 +109,10 @@ elements:
     click:
       left:
         - open_dialog: { dialog_id: rank_rename, context: { rank: "{r.id}" } }
+  - id: close
+    optional: true
+    material: BARRIER
+    title: "{i18n:guilds.common.close}"
+    click:
+      left:
+        - close_menu

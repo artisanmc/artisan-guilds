@@ -27,8 +27,19 @@ elements:
     title: "{i18n:guilds.rank_delete_confirm.confirm.title}"
     click:
       left:
+        # Returning to ranks collapses one round trip. Leave the permissions screen out of the history too.
+        - if:
+            - expression: 'has_previous_menu && previous_menu.id == "rank_permissions"'
+          do:
+            - open_previous_menu
         - guilds:rank_delete: "{r.id}"
-        - open_previous_menu
+        # A right-click from the list can return directly to its original page.
+        - if:
+            - expression: 'has_previous_menu && previous_menu.id == "ranks"'
+          do:
+            - open_previous_menu
+          else:
+            - open_menu: ranks
   - id: cancel
     positions: "15"
     material: RED_CONCRETE

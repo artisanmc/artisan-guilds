@@ -9,7 +9,7 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * What other plugins (MSLands, ArtisanGuildQuests) use from ArtisanGuilds. Registered in Bukkit's
+ * What other plugins (ArtisanLands, ArtisanQuests) use from ArtisanGuilds. Registered in Bukkit's
  * {@code ServicesManager} once the guilds are loaded, and reachable through {@link #get()}.
  * Lookups read memory and may be called from any thread; changes save asynchronously and reach
  * the other servers of the network.

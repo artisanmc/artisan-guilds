@@ -3,6 +3,8 @@ package com.github.ibanetchep.artisanguilds.settings;
 import com.github.ibanetchep.artisanguilds.api.GuildLevelInfo;
 import com.github.ibanetchep.artisanguilds.service.GuildLeveling;
 import net.artisanmc.modules.api.model.ModelField;
+import net.artisanmc.modules.api.project.ProjectContentApi;
+import net.artisanmc.modules.api.project.ProjectMigration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -17,6 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class GuildSettingsTest {
 
@@ -24,6 +31,10 @@ class GuildSettingsTest {
 
     @TempDir
     Path folder;
+
+    private YamlConfiguration load(Path project) {
+        return GuildSettings.load(new TestProject(project), TestProject.ID, jar(), logger);
+    }
 
     private InputStreamSource jar() {
         return path -> getClass().getClassLoader().getResourceAsStream(path);
@@ -33,10 +44,10 @@ class GuildSettingsTest {
 
     @Test
     void aNewServerGetsTheJarsSettingsAndModel() throws Exception {
-        assertFalse(GuildSettings.ensure(folder.toFile(), null, jar(), logger));
+        new TestProject(folder).apply(files -> GuildSettings.migrate(files, null, jar(), logger));
 
         assertFalse(Files.exists(folder.resolve(GuildSettings.MODEL_PATH)), "the screen names the model");
-        YamlConfiguration settings = GuildSettings.load(folder.toFile(), jar(), logger);
+        YamlConfiguration settings = load(folder);
         assertEquals("en", settings.getString("language"));
         assertTrue(settings.getBoolean("chest.enabled", false));
         NavigableMap<Integer, GuildLevelInfo> levels = GuildLeveling.read(settings.getConfigurationSection("levels"), logger);
@@ -60,11 +71,11 @@ class GuildSettingsTest {
         Path model = folder.resolve(GuildSettings.MODEL_PATH);
         Files.createDirectories(model.getParent());
         Files.writeString(model, "model: guilds:settings\n");
-        GuildSettings.ensure(folder.toFile(), null, jar(), logger);
+        new TestProject(folder).apply(files -> GuildSettings.migrate(files, null, jar(), logger));
         assertFalse(Files.exists(model));
 
         Files.writeString(model, "schema: model/v1\nfields: []\n");
-        GuildSettings.ensure(folder.toFile(), null, jar(), logger);
+        new TestProject(folder).apply(files -> GuildSettings.migrate(files, null, jar(), logger));
         assertTrue(Files.exists(model));
     }
 
@@ -74,9 +85,9 @@ class GuildSettingsTest {
         legacy.loadFromString("language: fr_FR\nchest:\n  enabled: false\nlevels:\n  0: {xp: 0, max-members: 4}\n"
                 + "  1: {xp: 10, max-members: 8, chest-rows: 3, chest-pages: 1}\n  2: {xp: 20, max-members: 9}\n");
 
-        assertTrue(GuildSettings.ensure(folder.toFile(), legacy, jar(), logger));
+        new TestProject(folder).apply(files -> GuildSettings.migrate(files, legacy, jar(), logger));
 
-        YamlConfiguration settings = GuildSettings.load(folder.toFile(), jar(), logger);
+        YamlConfiguration settings = load(folder);
         assertEquals("fr_FR", settings.getString("language"));
         assertFalse(settings.getBoolean("chest.enabled", true));
         assertEquals(3, settings.getInt("levels.2.chest-rows"), "the inherited chest is written out");
@@ -95,12 +106,12 @@ class GuildSettingsTest {
         Files.createDirectories(dataDir);
         Files.writeString(dataDir.resolve("config.yml"), "config-version: 2\nchest:\n  enabled: false\n");
 
-        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+        new ConfigSettingsMove(dataDir.toFile(), jar(), logger).register(new TestProject(moduleDir));
 
         assertFalse(Files.exists(dataDir), "empty plugin folder removed after moving config.yml");
         String written = Files.readString(moduleDir.resolve(GuildSettings.PATH));
         assertTrue(written.contains("# Custom comment"));
-        YamlConfiguration settings = GuildSettings.load(moduleDir.toFile(), jar(), logger);
+        YamlConfiguration settings = load(moduleDir);
         assertEquals("fr", settings.getString("language"));
         assertFalse(settings.getBoolean("chest.enabled", true));
         assertEquals(3, settings.getInt("levels.0.max-members"));
@@ -113,10 +124,10 @@ class GuildSettingsTest {
         Files.createDirectories(dataDir);
         Files.writeString(dataDir.resolve("config.yml"), "config-version: 2\nchest:\n  enabled: false\n");
 
-        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+        new ConfigSettingsMove(dataDir.toFile(), jar(), logger).register(new TestProject(moduleDir));
 
         assertFalse(Files.exists(dataDir));
-        YamlConfiguration settings = GuildSettings.load(moduleDir.toFile(), jar(), logger);
+        YamlConfiguration settings = load(moduleDir);
         assertFalse(settings.getBoolean("chest.enabled", true));
         assertEquals(11, GuildLeveling.read(settings.getConfigurationSection("levels"), logger).size());
     }
@@ -133,11 +144,11 @@ class GuildSettingsTest {
         Files.writeString(dataDir.resolve("config.yml"), "chest:\n  enabled: false\n");
         Files.writeString(dataDir.resolve("notes.txt"), "keep me");
 
-        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+        new ConfigSettingsMove(dataDir.toFile(), jar(), logger).register(new TestProject(moduleDir));
 
         assertFalse(Files.exists(dataDir.resolve("config.yml")));
         assertTrue(Files.exists(dataDir.resolve("notes.txt")), "non-empty plugin folder stays");
-        assertTrue(GuildSettings.load(moduleDir.toFile(), jar(), logger).getBoolean("chest.enabled", false));
+        assertTrue(load(moduleDir).getBoolean("chest.enabled", false));
     }
 
     @Test
@@ -150,18 +161,18 @@ class GuildSettingsTest {
                 + "  1: {xp: 5000000000, max-members: 8}\n";
         Files.writeString(data.resolve("config.yml"), original);
 
-        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
 
         assertFalse(Files.exists(data));
         assertTrue(Files.readString(settings).contains("# Keep my notes"));
-        YamlConfiguration saved = GuildSettings.load(folder.toFile(), jar(), logger);
+        YamlConfiguration saved = load(folder);
         assertEquals("fr", saved.getString("language"));
         assertFalse(saved.getBoolean("chest.enabled", true));
         assertEquals(5000000000L, saved.getLong("levels.1.xp"));
         assertEquals(2, saved.getInt("levels.1.chest-rows"));
         String first = Files.readString(settings);
         Files.writeString(Files.createDirectory(data).resolve("config.yml"), original);
-        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
         assertFalse(Files.exists(data));
         assertEquals(first, Files.readString(settings));
     }
@@ -185,10 +196,10 @@ class GuildSettingsTest {
                   3: {xp: 45}
                 """;
         Files.writeString(data.resolve("config.yml"), original);
-        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
 
         assertEquals(original, Files.readString(data.resolve("config.yml.bak")));
-        YamlConfiguration saved = GuildSettings.load(folder.toFile(), jar(), logger);
+        YamlConfiguration saved = load(folder);
         assertEquals("de", saved.getString("language"));
         assertTrue(saved.getBoolean("chest.enabled"));
         var levels = GuildLeveling.read(saved.getConfigurationSection("levels"), logger);
@@ -205,11 +216,11 @@ class GuildSettingsTest {
         String original = "levels:\n  0: {xp: 1, max-members: 8}\n";
         Files.writeString(data.resolve("config.yml"), original);
         Files.writeString(data.resolve("config.yml.bak"), "older");
-        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
 
         assertEquals(original, Files.readString(data.resolve("config.yml")));
         assertEquals("older", Files.readString(data.resolve("config.yml.bak")));
-        YamlConfiguration saved = GuildSettings.load(folder.toFile(), jar(), logger);
+        YamlConfiguration saved = load(folder);
         assertEquals(0, saved.getInt("levels.0.xp", -1));
         assertEquals(8, saved.getInt("levels.0.max-members"));
     }
@@ -223,10 +234,29 @@ class GuildSettingsTest {
         Files.writeString(data.resolve("config.yml"), original);
         for (String invalid : java.util.List.of("levels: [broken", "levels: 42", "levels:\n  0: false")) {
             Files.writeString(settings, invalid);
-            ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+            new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
             assertEquals(original, Files.readString(data.resolve("config.yml")));
             assertEquals(invalid, Files.readString(settings));
         }
+    }
+
+    @Test
+    void failedPublicationLeavesTheLegacyConfigIntact() throws Exception {
+        Path config = folder.resolve("config.yml");
+        String original = "language: fr\nchest: {enabled: false}\n";
+        Files.writeString(config, original);
+        var projects = mock(ProjectContentApi.class);
+        when(projects.registerModuleProject(eq("guilds"), eq("guilds"), any(), any(), any())).thenAnswer(call -> {
+            ProjectMigration migration = call.getArgument(4);
+            var edits = migration.migrate(java.util.Map.of());
+            assertEquals(GuildSettings.PATH, edits.getFirst().getPath());
+            throw new IllegalStateException("Publication failed");
+        });
+
+        var move = new ConfigSettingsMove(folder.toFile(), jar(), logger);
+        assertThrows(IllegalStateException.class, () -> move.register(projects));
+        assertEquals(original, Files.readString(config));
+        assertFalse(Files.exists(folder.resolve("config.yml.bak")));
     }
 
     @Test
@@ -234,10 +264,20 @@ class GuildSettingsTest {
         Path moduleDir = folder.resolve("module");
         Path dataDir = folder.resolve("ArtisanGuilds");
 
-        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+        new ConfigSettingsMove(dataDir.toFile(), jar(), logger).register(new TestProject(moduleDir));
 
         assertFalse(Files.exists(dataDir));
         assertTrue(Files.isRegularFile(moduleDir.resolve(GuildSettings.PATH)));
+        assertEquals(ConfigSettingsMove.MODULE_FILE, Files.readString(moduleDir.resolve("artisan-module.yml")));
+    }
+
+    @Test
+    void keepsAnExistingManifestUnderItsOldName() throws Exception {
+        Files.writeString(folder.resolve("manifest.yml"), "schema: module/v1\ndefault_lang: fr\n");
+        var move = new ConfigSettingsMove(folder.resolve("plugin").toFile(), jar(), logger);
+        assertEquals(TestProject.ID, move.register(new TestProject(folder)));
+        assertFalse(Files.exists(folder.resolve("artisan-module.yml")));
+        assertTrue(Files.readString(folder.resolve("manifest.yml")).contains("default_lang: fr"));
     }
 
     @Test
@@ -247,10 +287,10 @@ class GuildSettingsTest {
         Files.createDirectories(dataDir);
         Files.writeString(dataDir.resolve("config.yml"), "chest:\n  enabled: [unclosed");
 
-        ConfigSettingsMove.move(dataDir.toFile(), moduleDir.toFile(), jar(), logger);
+        new ConfigSettingsMove(dataDir.toFile(), jar(), logger).register(new TestProject(moduleDir));
 
         assertTrue(Files.isRegularFile(dataDir.resolve("config.yml")), "broken config.yml is not deleted");
-        assertTrue(GuildSettings.load(moduleDir.toFile(), jar(), logger).getBoolean("chest.enabled", false));
+        assertTrue(load(moduleDir).getBoolean("chest.enabled", false));
     }
 
     @Test
@@ -259,14 +299,14 @@ class GuildSettingsTest {
         Path config = data.resolve("config.yml");
         for (String invalid : java.util.List.of("levels: 3", "levels: {oops: {xp: 3}}", "chest: {enabled: 2}")) {
             Files.writeString(config, invalid);
-            ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+            new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
             assertEquals(invalid, Files.readString(config));
             assertFalse(Files.exists(folder.resolve(GuildSettings.PATH)));
         }
         Files.writeString(config, "levels:\n  0: {xp: 0, max-members: 23}\n");
-        ConfigSettingsMove.move(data.toFile(), folder.toFile(), jar(), logger);
+        new ConfigSettingsMove(data.toFile(), jar(), logger).register(new TestProject(folder));
         assertFalse(Files.exists(data));
-        assertEquals(23, GuildSettings.load(folder.toFile(), jar(), logger).getInt("levels.0.max-members"));
+        assertEquals(23, load(folder).getInt("levels.0.max-members"));
     }
 
     @Test
@@ -278,13 +318,13 @@ class GuildSettingsTest {
         legacy.loadFromString("levels:\n  0: {xp: 0, max-members: 9}\n");
 
         // Read where it was before it moves (Artisan below 1.20 never ran ensure).
-        assertEquals(3, GuildSettings.load(folder.toFile(), jar(), logger).getInt("levels.0.max-members"));
-        assertFalse(GuildSettings.ensure(folder.toFile(), legacy, jar(), logger));
+        assertEquals(3, load(folder).getInt("levels.0.max-members"));
+        new TestProject(folder).apply(files -> GuildSettings.migrate(files, legacy, jar(), logger));
         assertFalse(Files.exists(folder.resolve(GuildSettings.PATH)), "the .yaml twin is the file");
         assertTrue(Files.exists(folder.resolve("settings/settings.yaml")), "moved to settings/, its extension kept");
         assertFalse(Files.exists(folder.resolve("data/settings.yaml")));
-        assertEquals(3, GuildSettings.load(folder.toFile(), jar(), logger).getInt("levels.0.max-members"));
-        assertEquals("en", GuildSettings.load(null, jar(), logger).getString("language"));
+        assertEquals(3, load(folder).getInt("levels.0.max-members"));
+        assertEquals("en", load(folder.resolve("missing")).getString("language"));
     }
 
     @Test
@@ -294,9 +334,9 @@ class GuildSettingsTest {
         Files.writeString(folder.resolve(GuildSettings.PATH), "language: fr\nlevels:\n  0: {xp: 0, max-members: 3}\n");
         Files.writeString(folder.resolve(GuildSettings.FORMER_PATH), "language: en\nlevels:\n  0: {xp: 0, max-members: 9}\n");
 
-        assertFalse(GuildSettings.ensure(folder.toFile(), null, jar(), logger));
+        new TestProject(folder).apply(files -> GuildSettings.migrate(files, null, jar(), logger));
         assertTrue(Files.exists(folder.resolve(GuildSettings.FORMER_PATH)), "left as it is");
-        assertEquals("fr", GuildSettings.load(folder.toFile(), jar(), logger).getString("language"));
+        assertEquals("fr", load(folder).getString("language"));
         assertEquals("settings/settings", GuildSettings.TABLE);
     }
 }

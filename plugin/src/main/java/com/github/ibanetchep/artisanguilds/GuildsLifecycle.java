@@ -38,7 +38,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
 
 import javax.sql.DataSource;
-import java.io.File;
 import java.sql.SQLException;
 import java.util.NavigableMap;
 import java.util.UUID;
@@ -66,10 +65,8 @@ final class GuildsLifecycle {
     Guilds start() throws SQLException {
         DataSource dataSource = api.getDatabase().dataSource(plugin);
         GuildTables tables = migratedTables(dataSource);
-        File legacyDir = new File(plugin.getDataFolder(), GuildsModule.LEGACY_DIR);
-        File moduleFolder = api.getProjectRoots().moduleFolder(GuildsModule.FOLDER, GuildsModule.ID, legacyDir);
-        new ConfigSettingsMove(plugin).into(moduleFolder);
-        ConfigurationSection settings = settings(moduleFolder);
+        String projectId = new ConfigSettingsMove(plugin).register(api.getProject());
+        ConfigurationSection settings = settings(projectId);
 
         NetworkApi network = api.getNetwork();
         PaperPlatform platform = new PaperPlatform(api.getScheduler().forPlugin(plugin), network);
@@ -80,7 +77,7 @@ final class GuildsLifecycle {
         GuildRegistry registry = loadedRegistry(repository);
         GuildMessages messages = new GuildMessages(api.getTranslations().register(
                 MessageBundleDeclaration.files(plugin, ArtisanGuildsPlugin.TABLES, "en", "fr", "es", "pt", "de", "ru", "pl", "zh")
-                        .withDefaultLang(settings.getString("language")).inFolder(moduleFolder)),
+                        .withDefaultLang(settings.getString("language")).inProject(projectId)),
                 api.getText(), platform);
         GuildEconomy economy = plugin.getServer().getPluginManager().getPlugin("Vault") != null
                 ? new VaultEconomy(api.getText()) : VaultEconomy.NONE;
@@ -105,7 +102,7 @@ final class GuildsLifecycle {
                 new GuildsApiImpl(registry, store, bank, leveling), plugin, ServicePriority.Normal);
         registerPlaceholders(registry, messages);
         api.getModules().register(new GuildsModule(guilds, messages, commands(guilds, messages),
-                () -> reloadSettings(moduleFolder, messages, leveling, chest), logger, legacyDir));
+                () -> reloadSettings(projectId, messages, leveling, chest), logger));
         return guilds;
     }
 
@@ -163,14 +160,14 @@ final class GuildsLifecycle {
         }
     }
 
-    /** {@code /guild reload}: the module's folder as a Deploy reads it. */
+    /** {@code /guild reload}: the project as a Deploy reads it. */
     private void reload() {
         api.getProject().reload(GuildsModule.ID);
     }
 
-    private void reloadSettings(File moduleFolder, GuildMessages messages, GuildLeveling leveling,
+    private void reloadSettings(String projectId, GuildMessages messages, GuildLeveling leveling,
                                 GuildChestService chest) {
-        ConfigurationSection settings = settings(moduleFolder);
+        ConfigurationSection settings = settings(projectId);
         String language = settings.getString("language");
         if (language != null && !language.equalsIgnoreCase(messages.defaultLang())) {
             logger.warning(GuildSettings.PATH + ": language '" + language + "' applies at the next restart (now '"
@@ -186,7 +183,7 @@ final class GuildsLifecycle {
         leveling.replace(levels);
     }
 
-    private ConfigurationSection settings(File moduleFolder) {
-        return GuildSettings.load(moduleFolder, plugin::getResource, logger);
+    private ConfigurationSection settings(String projectId) {
+        return GuildSettings.load(api.getProject(), projectId, plugin::getResource, logger);
     }
 }
