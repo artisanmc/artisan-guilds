@@ -9,6 +9,12 @@ Requires Java 21+ and Artisan 2.0.0+ (API 2.0.0). The bank also needs Vault and 
 Manage settings and translations in the `guilds` project in the Artisan editor.
 See [upgrading](docs/site/install.md#updates) for migration from Artisan 1.x.
 
+New projects use the same eight menus and four dialogs on Java and Bedrock. The menus include
+tap controls and work even when a player loads a resource pack without a guild theme.
+Install a theme separately to change their appearance. Upgrades leave any existing
+`variants.yml`, Bedrock and textured menus, components and icons in place. Server rules can
+still select those menus.
+
 ## Build and test
 
 ```bash

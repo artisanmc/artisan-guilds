@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The texts of the menus and dialogs the module ships, kept in its lang files under {@code guilds.}. */
+/** The module's translations also serve legacy menus on upgraded servers. */
 class ShippedTextsTest {
 
     private static final List<String> LANGUAGES = List.of("en", "fr", "es", "pt", "de", "ru", "pl", "zh");
@@ -60,12 +60,17 @@ class ShippedTextsTest {
     }
 
     private static Set<String> shippedKeys() {
-        TemplateDeclaration files = TemplateDeclaration.fromResources(ShippedTextsTest.class.getClassLoader(),
+        var loader = ShippedTextsTest.class.getClassLoader();
+        var legacy = TemplateDeclaration.fromResourceFolder(loader, "legacy", "legacy", 1).build();
+        var files = TemplateDeclaration.fromResources(loader,
                 GuildsModule.SYSTEM_ROOT, GuildsModule.SYSTEM, GuildsModule.SYSTEM_VERSION, GuildsModule.SYSTEM_FILES).build();
         Set<String> keys = new TreeSet<>();
-        for (String path : files.getPaths()) {
-            Matcher m = KEY.matcher(new String(files.getFile(path), StandardCharsets.UTF_8));
-            while (m.find()) keys.add(m.group(1).trim());
+        for (var template : List.of(files, legacy)) {
+            for (String path : template.getPaths()) {
+                if (!path.endsWith(".yml")) continue;
+                Matcher m = KEY.matcher(new String(template.getFile(path), StandardCharsets.UTF_8));
+                while (m.find()) keys.add(m.group(1).trim());
+            }
         }
         return keys;
     }

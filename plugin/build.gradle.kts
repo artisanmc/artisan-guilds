@@ -48,6 +48,9 @@ tasks.processResources {
 }
 
 tasks.test {
+    val pluginJar = tasks.jar.flatMap { it.archiveFile }
+    inputs.file(pluginJar)
+    systemProperty("pluginJar", pluginJar.get().asFile)
     useJUnitPlatform()
     testLogging {
         events("failed")

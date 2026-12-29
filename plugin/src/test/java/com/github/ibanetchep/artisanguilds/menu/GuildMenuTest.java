@@ -427,12 +427,9 @@ class GuildMenuTest {
         TemplateDeclaration system = TemplateDeclaration.fromResources(getClass().getClassLoader(),
                 GuildsModule.SYSTEM_ROOT, GuildsModule.SYSTEM, GuildsModule.SYSTEM_VERSION, GuildsModule.SYSTEM_FILES).build();
         for (String path : system.getPaths()) {
-            // The display rules are not a Document.
-            if (path.equals("variants.yml")) continue;
-            // Images of the 'textured' version, their descriptors and components: VariantFilesTest.
-            if (path.startsWith("assets/") || path.startsWith("components/")) continue;
+            assertTrue(path.startsWith("menus/") || path.startsWith("dialogs/"), path);
             Map<String, Object> doc = new Yaml().load(new String(system.getFile(path), StandardCharsets.UTF_8));
-            String kind = path.contains("menus/") ? "menu/v1" : "dialog/v1";
+            String kind = path.startsWith("menus/") ? "menu/v1" : "dialog/v1";
             assertEquals(kind, doc.get("schema"), path);
         }
         for (String ref : List.of(GuildCommands.MAIN_MENU, GuildCommands.MEMBERS_MENU, GuildCommands.RANKS_MENU,

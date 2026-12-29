@@ -33,6 +33,21 @@ Use `/guild` or its alias `/g`. Rename the command in the Artisan editor.
 Use `/g ranks` to choose who can invite, kick, promote or demote members, manage ranks,
 lands, the home and alliances, withdraw money or deposit and withdraw items.
 
+Open a rank to rename it, change permissions, move it up or down, or delete it.
+Only empty ranks can be deleted. Confirm the deletion to return to the rank list.
+
+On Java, right-click a rank to open the deletion prompt. Shift-left-click moves it down
+and Shift-right-click moves it up.
+
+## Members
+
+On Bedrock, open `/g members` and tap the dye to cycle through promote, demote and kick.
+Tap a member to use the selected action. On Java, left-click to promote, right-click to demote
+or Shift-right-click to kick. The menu asks for confirmation before kicking a member.
+
+These controls work in the standard menus without a resource pack. On Artisan 2.0, the optional
+Vanilla Extended theme changes the layout for Java players who load the pack.
+
 ## Server permissions
 
 | Permission | Default | Allows |
