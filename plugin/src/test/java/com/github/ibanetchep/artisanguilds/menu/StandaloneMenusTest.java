@@ -90,7 +90,23 @@ class StandaloneMenusTest {
         var count = element("main", "member_count");
         assertEquals(true, count.get("optional"));
         assertFalse(count.containsKey("click"));
-        assertEquals("49", element("main", "close").get("positions"));
+    }
+
+    @Test
+    void theMainMenuClosesUnlessThereIsAPreviousScreenToReturnTo() {
+        var close = element("main", "close");
+        assertEquals("49", close.get("positions"));
+        assertEquals("BARRIER", close.get("material"));
+        assertEquals("{i18n:guilds.common.close}", close.get("title"));
+        assertEquals(Map.of("left", List.of("close_menu")), close.get("click"));
+
+        var states = rows(close, "states");
+        assertEquals(List.of("back"), ids(states));
+        var back = states.getFirst();
+        assertEquals(List.of(Map.of("expression", "has_previous_menu")), back.get("if"));
+        assertEquals("ARROW", back.get("material"));
+        assertEquals("{i18n:guilds.common.back}", back.get("title"));
+        assertEquals(Map.of("left", List.of("open_previous_menu")), back.get("click"));
     }
 
     @Test
