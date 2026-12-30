@@ -33,6 +33,7 @@ messages:
       
       <gold>/guild leave <gray>→ Покинуть гильдию
       <gold>/guild transfer <player> <gray>→ Передать владение гильдией
+      <gold>/guild rename <название> <gray>→ Переименовать гильдию (только владелец)
       <gold>/guild disband <gray>→ Распустить гильдию
 
   reload: "<green>Плагин гильдий успешно перезагружен"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>Гильдия успешно создана!"
+    renamed: "<green>Гильдия <gold>%oldName%</gold> теперь называется <gold>%newName%</gold>."
     deleted: "<red>Гильдия удалена!"
     disbanded: "<red>Гильдия распущена!"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>Гильдия с таким названием уже существует!"
     name:
       no_space: "<red>Название гильдии не может содержать пробелы"
-      invalid_length: "<red>Название гильдии должно быть от 2 до 30 символов"
+      invalid_length: "<red>Название гильдии должно быть от 3 до 30 символов"
     rank:
       renamed: "<green>Ранг <gold>%oldName%</gold> переименован в <gold>%newName%"
       deleted: "<green>Ранг <gold>%rank%</gold> удалён"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>В журнале этой гильдии нет записей."
     guild_created: "Гильдию создал %player%"
+    guild_renamed: "Игрок %player% изменил название гильдии с %oldName% на %newName%."
     bank_deposit: "%player% внёс %amount%. Новый баланс: %balance%"
     bank_withdraw: "%player% снял %amount%. Новый баланс: %balance%"
     guild_disbanded: "Гильдию распустил %player%"

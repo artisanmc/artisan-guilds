@@ -33,6 +33,7 @@ messages:
 
       <gold>/guild leave <gray>→ 离开你的公会
       <gold>/guild transfer <player> <gray>→ 转让公会所有权
+      <gold>/guild rename <名称> <gray>→ 重命名公会（仅限会长）
       <gold>/guild disband <gray>→ 解散你的公会
 
   reload: "<green>公会插件已成功重载"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>公会创建成功！"
+    renamed: "<green>公会 <gold>%oldName%</gold> 已更名为 <gold>%newName%</gold>。"
     deleted: "<red>公会已被删除！"
     disbanded: "<red>公会已解散！"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>已存在同名公会！"
     name:
       no_space: "<red>公会名称不能包含空格"
-      invalid_length: "<red>公会名称长度必须在 2 到 30 个字符之间"
+      invalid_length: "<red>公会名称长度必须在 3 到 30 个字符之间"
     rank:
       renamed: "<green>职位 <gold>%oldName%</gold> 已重命名为 <gold>%newName%"
       deleted: "<green>职位 <gold>%rank%</gold> 已删除"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>该公会暂无日志。"
     guild_created: "公会由 %player% 创建"
+    guild_renamed: "%player% 将公会名称从 %oldName% 更改为 %newName%。"
     bank_deposit: "%player% 存入了 %amount%。新余额：%balance%"
     bank_withdraw: "%player% 取出了 %amount%。新余额：%balance%"
     guild_disbanded: "公会被 %player% 解散"

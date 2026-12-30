@@ -33,6 +33,7 @@ messages:
       
       <gold>/guild leave <gray>→ Abandonar tu gremio
       <gold>/guild transfer <player> <gray>→ Transferir la propiedad del gremio
+      <gold>/guild rename <nombre> <gray>→ Cambiar el nombre del gremio (solo el propietario)
       <gold>/guild disband <gray>→ Disolver tu gremio
 
   reload: "<green>Plugin de gremios recargado correctamente"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>¡Gremio creado correctamente!"
+    renamed: "<green>El gremio <gold>%oldName%</gold> ahora se llama <gold>%newName%</gold>."
     deleted: "<red>¡El gremio ha sido eliminado!"
     disbanded: "<red>¡El gremio ha sido disuelto!"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>¡Ya existe un gremio con ese nombre!"
     name:
       no_space: "<red>El nombre del gremio no puede contener espacios"
-      invalid_length: "<red>El nombre del gremio debe tener entre 2 y 30 caracteres"
+      invalid_length: "<red>El nombre del gremio debe tener entre 3 y 30 caracteres"
     rank:
       renamed: "<green>El rango <gold>%oldName%</gold> ahora se llama <gold>%newName%"
       deleted: "<green>El rango <gold>%rank%</gold> ha sido eliminado"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>No hay registros para este gremio."
     guild_created: "Gremio creado por %player%"
+    guild_renamed: "%player% cambió el nombre del gremio de %oldName% a %newName%."
     bank_deposit: "%player% depositó %amount%. Nuevo saldo: %balance%"
     bank_withdraw: "%player% retiró %amount%. Nuevo saldo: %balance%"
     guild_disbanded: "Gremio disuelto por %player%"

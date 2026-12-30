@@ -12,6 +12,7 @@ Use `/guild` or its alias `/g`. Rename the command in the Artisan editor.
 | `/guild` | Opens the menu for members or shows help for other players. | `/g` |
 | `/guild help` | Lists the commands. | |
 | `/guild create <name>` | Creates a guild (3–30 characters, no spaces). | `/g create Smiths` |
+| `/guild rename <name>` | Only the owner can rename the guild. Use 3–30 characters without spaces. You can change capitalization, but another guild cannot share the name. | `/g rename Artisans` |
 | `/guild disband [confirm]` | Empty the chest first. `confirm` skips the prompt. | |
 | `/guild invite <player>`, `/guild revoke <player>` | Invite a player or cancel their invitation. | `/g invite Alex` |
 | `/guild join <guild>`, `/guild leave` | Accept an invitation or leave your guild. | `/g join Smiths` |

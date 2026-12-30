@@ -33,6 +33,7 @@ messages:
       
       <gold>/guild leave <gray>→ Deine Gilde verlassen
       <gold>/guild transfer <player> <gray>→ Die Gildenleitung übertragen
+      <gold>/guild rename <Name> <gray>→ Gilde umbenennen (nur Gildenleiter)
       <gold>/guild disband <gray>→ Deine Gilde auflösen
 
   reload: "<green>Gilden-Plugin erfolgreich neu geladen"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>Gilde erfolgreich gegründet!"
+    renamed: "<green>Die Gilde <gold>%oldName%</gold> heißt jetzt <gold>%newName%</gold>."
     deleted: "<red>Die Gilde wurde gelöscht!"
     disbanded: "<red>Die Gilde wurde aufgelöst!"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>Eine Gilde mit diesem Namen existiert bereits!"
     name:
       no_space: "<red>Der Gildenname darf keine Leerzeichen enthalten"
-      invalid_length: "<red>Der Gildenname muss zwischen 2 und 30 Zeichen lang sein"
+      invalid_length: "<red>Der Gildenname muss zwischen 3 und 30 Zeichen lang sein"
     rank:
       renamed: "<green>Der Rang <gold>%oldName%</gold> heißt jetzt <gold>%newName%"
       deleted: "<green>Der Rang <gold>%rank%</gold> wurde gelöscht"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>Keine Einträge für diese Gilde."
     guild_created: "Gilde gegründet von %player%"
+    guild_renamed: "%player% hat die Gilde von %oldName% in %newName% umbenannt."
     bank_deposit: "%player% hat %amount% eingezahlt. Neues Guthaben: %balance%"
     bank_withdraw: "%player% hat %amount% abgehoben. Neues Guthaben: %balance%"
     guild_disbanded: "Gilde aufgelöst von %player%"

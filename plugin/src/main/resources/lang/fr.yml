@@ -33,6 +33,7 @@ messages:
 
       <gold>/guild leave <gray>→ Quitter sa guilde
       <gold>/guild transfer <joueur> <gray>→ Transférer la propriété
+      <gold>/guild rename <nom> <gray>→ Renommer la guilde (propriétaire)
       <gold>/guild disband <gray>→ Dissoudre la guilde
 
   reload: "<green>Plugin Guilds rechargé avec succès"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>Guilde créée avec succès !"
+    renamed: "<green>La guilde <gold>%oldName%</gold> s’appelle désormais <gold>%newName%</gold>."
     deleted: "<red>La guilde a été supprimée !"
     disbanded: "<red>La guilde a été dissoute !"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>Une guilde avec ce nom existe déjà !"
     name:
       no_space: "<red>Le nom de la guilde ne doit pas contenir d'espace"
-      invalid_length: "<red>Le nom de la guilde doit être entre 2 et 30 caractères"
+      invalid_length: "<red>Le nom de la guilde doit comporter entre 3 et 30 caractères."
     rank:
       renamed: "<green>Le rang <gold>%oldName%</gold> a été renommé en <gold>%newName%"
       deleted: "<green>Le rang <gold>%rank%</gold> a été supprimé"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>Aucun log pour cette guilde."
     guild_created: "Création de la guilde par %player%"
+    guild_renamed: "%player% a renommé la guilde %oldName% en %newName%."
     bank_deposit: "%player% a déposé %amount%. Nouveau solde : %balance%"
     bank_withdraw: "%player% a retiré %amount%. Nouveau solde : %balance%"
     guild_disbanded: "Guilde dissoute par %player%"

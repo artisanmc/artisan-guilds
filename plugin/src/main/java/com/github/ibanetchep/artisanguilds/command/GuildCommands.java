@@ -79,13 +79,7 @@ public final class GuildCommands {
         return declaration(false);
     }
 
-    /**
-     * The whole tree, registered once with {@code api.getPlayerCommands()}. {@code decideInFile}:
-     * {@code /guild}'s file, on the module Variable {@code guilds.has_guild}, holds the choice between the menu
-     * and the help, which the admin sees and edits; {@link #root} still answers a
-     * {@code module_command: guilds:guild} (a menu button).
-     */
-    public PlayerCommandDeclaration declaration(boolean decideInFile) {
+    private PlayerCommandDeclaration.Builder membershipCommands(boolean decideInFile) {
         PlayerCommandDeclaration.Builder root = PlayerCommandDeclaration.builder(ROOT);
         if (decideInFile) root.fileActions(rootFileActions());
         return root
@@ -106,6 +100,10 @@ public final class GuildCommands {
                 .child(sub("create", "Create a guild", "Créer une guilde")
                         .argument(CommandArgument.string("name"))
                         .executor(player((p, ctx) -> guilds.guilds().createGuild(p, ctx.get("name", String.class))))
+                        .build())
+                .child(sub("rename", "Rename your guild", "Renommer votre guilde")
+                        .argument(CommandArgument.string("name"))
+                        .executor(player((p, ctx) -> guilds.guilds().renameGuild(p, ctx.get("name", String.class))))
                         .build())
                 .child(sub("disband", "Disband your guild", "Dissoudre votre guilde")
                         .opensMenu(DISBAND_MENU)
@@ -139,7 +137,12 @@ public final class GuildCommands {
                                 guild -> guilds.guilds().joinGuild(p, guild))))
                         .build())
                 .child(sub("leave", "Leave your guild", "Quitter votre guilde")
-                        .executor(player((p, ctx) -> guilds.guilds().quitGuild(p))).build())
+                        .executor(player((p, ctx) -> guilds.guilds().quitGuild(p))).build());
+    }
+
+    /** The editor can route /guild to the menu or help while module buttons still invoke the root executor. */
+    public PlayerCommandDeclaration declaration(boolean decideInFile) {
+        return membershipCommands(decideInFile)
                 .child(sub("bank", "Your guild's bank", "La banque de votre guilde")
                         .executor(player((p, ctx) -> guilds.bank().showBalance(p)))
                         .child(sub("bank.balance", "balance", "Show the bank's balance", "Afficher le solde de la banque")
@@ -204,10 +207,7 @@ public final class GuildCommands {
                 .build();
     }
 
-    /**
-     * {@code /guild} in its file: a member gets the guild's menu, anyone else the commands. The
-     * same choice as {@link #root}, written where the editor shows it.
-     */
+    /** The editable equivalent of {@link #root}. */
     static List<Object> rootFileActions() {
         Map<String, Object> choice = new LinkedHashMap<>();
         choice.put("if", List.of(Map.of("expression", "var.guilds.has_guild")));
@@ -215,8 +215,6 @@ public final class GuildCommands {
         choice.put("else", List.of(Map.of("module_command", ROOT + ".help")));
         return List.of(choice);
     }
-
-    // --- Executors -------------------------------------------------------------------------------
 
     /**
      * {@code /guild}: a member gets the guild's menu, anyone else the commands. A menu Artisan
@@ -403,8 +401,6 @@ public final class GuildCommands {
             return lines.stream().skip((number - 1L) * PAGE_SIZE).limit(PAGE_SIZE).toList();
         }
     }
-
-    // --- Declarations ----------------------------------------------------------------------------
 
     private static PlayerCommandDeclaration.Builder sub(String name, String en, String fr) {
         return sub(name, name, en, fr);

@@ -18,6 +18,7 @@ import com.github.ibanetchep.artisanguilds.sync.GuildSync;
 import net.artisanmc.modules.api.network.NetworkApi;
 import net.artisanmc.modules.api.network.NetworkLocation;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -56,18 +57,7 @@ public final class GuildService {
     }
 
     public void createGuild(Player player, String name) {
-        if (registry.byName(name) != null) {
-            messages.send(player, Msg.GUILD_ALREADY_EXISTS, "name", name);
-            return;
-        }
-        if (name.contains(" ")) {
-            messages.send(player, Msg.GUILD_NAME_NO_SPACE);
-            return;
-        }
-        if (name.length() > 30 || name.length() < 3) {
-            messages.send(player, Msg.GUILD_NAME_INVALID_LENGTH);
-            return;
-        }
+        if (!validGuildName(player, name, null)) return;
         if (registry.member(player.getUniqueId()) != null) {
             messages.send(player, Msg.ERROR_SELF_ALREADY_IN_GUILD);
             return;
@@ -88,6 +78,44 @@ public final class GuildService {
         store.saveMember(owner);
         messages.send(player, Msg.GUILD_CREATED, "name", name);
         store.addLog(guild, messages.plain(Msg.LOG_GUILD_CREATED, "player", player.getName()));
+    }
+
+    public void renameGuild(Player player, String name) {
+        MemberData member = registry.member(player.getUniqueId());
+        if (member == null) {
+            messages.send(player, Msg.ERROR_NOT_GUILD_MEMBER);
+            return;
+        }
+        if (!member.isOwner()) {
+            messages.send(player, Msg.ERROR_NOT_GUILD_OWNER);
+            return;
+        }
+        GuildData guild = member.getGuild();
+        if (!validGuildName(player, name, guild)) return;
+
+        String oldName = guild.getName();
+        guild.setName(name);
+        store.saveGuild(guild);
+        messages.sendToMembers(guild, Msg.GUILD_RENAMED, "oldName", oldName, "newName", name);
+        store.addLog(guild, messages.plain(Msg.LOG_GUILD_RENAMED,
+                "player", player.getName(), "oldName", oldName, "newName", name));
+    }
+
+    private boolean validGuildName(Player player, String name, @Nullable GuildData current) {
+        GuildData taken = registry.byName(name);
+        if (taken != null && (taken != current || taken.getName().equals(name))) {
+            messages.send(player, Msg.GUILD_ALREADY_EXISTS, "name", name);
+            return false;
+        }
+        if (name.contains(" ")) {
+            messages.send(player, Msg.GUILD_NAME_NO_SPACE);
+            return false;
+        }
+        if (name.length() > 30 || name.length() < 3) {
+            messages.send(player, Msg.GUILD_NAME_INVALID_LENGTH);
+            return false;
+        }
+        return true;
     }
 
     /** Public, then guild, then alliance, then public again. */
