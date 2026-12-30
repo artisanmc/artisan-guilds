@@ -125,3 +125,12 @@ elements:
     click:
       left:
         - close_menu
+    states:
+      - id: back
+        if:
+          - expression: has_previous_menu
+        material: ARROW
+        title: "{i18n:guilds.common.back}"
+        click:
+          left:
+            - open_previous_menu
