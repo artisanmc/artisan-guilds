@@ -9,7 +9,7 @@
     "\\.d\\.(ts|mts)$"
   ],
   "files": {
-    "plugin/src/main/java/com/github/ibanetchep/artisanguilds/command/GuildCommands.java": 441
+    "plugin/src/main/java/com/github/ibanetchep/artisanguilds/command/GuildCommands.java": 437
   },
   "folders": {}
 }

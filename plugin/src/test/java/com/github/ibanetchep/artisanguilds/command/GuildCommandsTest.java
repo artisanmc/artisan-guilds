@@ -30,6 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
@@ -92,7 +93,7 @@ class GuildCommandsTest {
     void declaresMsGuildsCommandsUnderTheSameNames() {
         assertEquals("guild", root.getName());
         assertEquals(List.of("g"), root.getAliases());
-        assertEquals(List.of("reload", "help", "create", "disband", "chat", "invite", "revoke", "promote", "demote",
+        assertEquals(List.of("reload", "help", "create", "rename", "disband", "chat", "invite", "revoke", "promote", "demote",
                         "transfer", "kick", "join", "leave", "bank", "chest", "home", "sethome", "delhome", "lands",
                         "info", "list", "logs", "alliance", "ranks", "members", "admin"),
                 root.getChildren().stream().map(PlayerCommandDeclaration::getName).toList());
@@ -105,6 +106,21 @@ class GuildCommandsTest {
         assertEquals("guilds.chat", find(root, "guilds:guild.chat").getPermission());
         assertEquals(List.of("public", "guild", "ally"), find(root, "guilds:guild.chat").getArguments().getFirst().getValues());
         assertTrue(root.getChildren().stream().allMatch(c -> c.getDescription().keySet().containsAll(List.of("en", "fr"))));
+    }
+
+    @Test
+    void theOwnerCanRenameTheirGuildWithOneNameArgument() {
+        var rename = find(root, "guilds:guild.rename");
+        assertFalse(rename.isConsoleAllowed());
+        assertEquals(1, rename.getArguments().size());
+        assertEquals("name", rename.getArguments().getFirst().getName());
+
+        GuildData guild = guild();
+        run(owner, "rename", Map.of("name", "Nova"));
+
+        assertEquals("Nova", guild.getName());
+        assertNull(f.registry.byName("Alpha"));
+        assertSame(guild, f.registry.byName("nova"));
     }
 
     @Test

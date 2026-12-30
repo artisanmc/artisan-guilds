@@ -111,7 +111,7 @@ public final class GuildsModule implements ArtisanModule {
 
     @Override
     public int getCommandTemplateVersion() {
-        return 3;
+        return 4;
     }
 
     @Override

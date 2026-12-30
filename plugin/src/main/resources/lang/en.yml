@@ -33,6 +33,7 @@ messages:
       
       <gold>/guild leave <gray>→ Leave your guild
       <gold>/guild transfer <player> <gray>→ Transfer guild ownership
+      <gold>/guild rename <name> <gray>→ Rename the guild (owner only)
       <gold>/guild disband <gray>→ Dissolve your guild
 
   reload: "<green>Guilds plugin reloaded successfully"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>Guild successfully created!"
+    renamed: "<green>The guild <gold>%oldName%</gold> is now called <gold>%newName%</gold>."
     deleted: "<red>Guild has been deleted!"
     disbanded: "<red>The guild has been disbanded!"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>A guild with this name already exists!"
     name:
       no_space: "<red>Guild name cannot contain spaces"
-      invalid_length: "<red>Guild name must be between 2 and 30 characters"
+      invalid_length: "<red>Guild name must be between 3 and 30 characters"
     rank:
       renamed: "<green>Rank <gold>%oldName%</gold> has been renamed to <gold>%newName%"
       deleted: "<green>Rank <gold>%rank%</gold> has been deleted"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>No logs for this guild."
     guild_created: "Guild created by %player%"
+    guild_renamed: "%player% renamed the guild from %oldName% to %newName%."
     bank_deposit: "%player% deposited %amount%. New balance: %balance%"
     bank_withdraw: "%player% withdrew %amount%. New balance: %balance%"
     guild_disbanded: "Guild disbanded by %player%"

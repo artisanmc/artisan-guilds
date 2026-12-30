@@ -33,6 +33,7 @@ messages:
       
       <gold>/guild leave <gray>→ Opuść gildię
       <gold>/guild transfer <player> <gray>→ Przekaż własność gildii
+      <gold>/guild rename <nazwa> <gray>→ Zmień nazwę gildii (tylko właściciel)
       <gold>/guild disband <gray>→ Rozwiąż gildię
 
   reload: "<green>Plugin gildii został przeładowany"
@@ -49,6 +50,7 @@ messages:
 
   guild:
     created: "<green>Gildia została założona!"
+    renamed: "<green>Gildia <gold>%oldName%</gold> nazywa się teraz <gold>%newName%</gold>."
     deleted: "<red>Gildia została usunięta!"
     disbanded: "<red>Gildia została rozwiązana!"
     disband:
@@ -56,7 +58,7 @@ messages:
     already_exists: "<red>Gildia o tej nazwie już istnieje!"
     name:
       no_space: "<red>Nazwa gildii nie może zawierać spacji"
-      invalid_length: "<red>Nazwa gildii musi mieć od 2 do 30 znaków"
+      invalid_length: "<red>Nazwa gildii musi mieć od 3 do 30 znaków"
     rank:
       renamed: "<green>Ranga <gold>%oldName%</gold> nazywa się teraz <gold>%newName%"
       deleted: "<green>Ranga <gold>%rank%</gold> została usunięta"
@@ -139,6 +141,7 @@ messages:
     footer: "<gold><strikethrough>                                        "
     empty: "<yellow>Brak wpisów dla tej gildii."
     guild_created: "Gildię założył %player%"
+    guild_renamed: "Gracz %player% zmienił nazwę gildii z %oldName% na %newName%."
     bank_deposit: "%player% wpłacił %amount%. Nowe saldo: %balance%"
     bank_withdraw: "%player% wypłacił %amount%. Nowe saldo: %balance%"
     guild_disbanded: "Gildię rozwiązał %player%"

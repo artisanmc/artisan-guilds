@@ -82,6 +82,54 @@ class GuildServiceTest {
     }
 
     @Test
+    void renamingPreservesTheGuildAndSyncsTheNewName() throws Exception {
+        GuildData guild = create();
+        Player member = member(guild, "Alex", 0);
+        f.network.published.clear();
+
+        f.guilds.renameGuild(owner, "ALPHA");
+
+        assertEquals("ALPHA", guild.getName());
+        assertSame(guild, f.registry.byPlayer(member.getUniqueId()));
+        assertEquals("ALPHA", f.repository.load(guild.getId()).name());
+        assertTrue(f.bundle.got(owner, Msg.GUILD_RENAMED));
+        assertTrue(f.bundle.got(member, Msg.GUILD_RENAMED));
+        assertEquals(List.of(new Fixture.Published(GuildSync.GUILD, guild.getId().toString())), f.network.published);
+        assertEquals(1, f.repository.logs(guild.getId()).stream().filter(l -> l.contains(Msg.LOG_GUILD_RENAMED.key())).count());
+    }
+
+    @Test
+    void onlyTheOwnerCanRenameEvenWhenAMemberHasTheHighestRank() {
+        GuildData guild = create();
+        Player stranger = f.player("Other");
+        Player officer = member(guild, "Alex", 3);
+        f.guilds.renameGuild(stranger, "Other");
+        f.guilds.renameGuild(officer, "Nova");
+
+        assertTrue(f.bundle.got(stranger, Msg.ERROR_NOT_GUILD_MEMBER));
+        assertTrue(f.bundle.got(officer, Msg.ERROR_NOT_GUILD_OWNER));
+        assertEquals("Alpha", guild.getName());
+    }
+
+    @Test
+    void renamingRejectsTakenAndInvalidNamesWithoutSaving() throws Exception {
+        GuildData guild = create();
+        f.guilds.createGuild(f.player("Other"), "Beta");
+        f.network.published.clear();
+        var logs = f.repository.logs(guild.getId());
+
+        for (String name : List.of("bETA", "Alpha", "a b", "ab", "x".repeat(31)))
+            f.guilds.renameGuild(owner, name);
+
+        assertEquals(List.of(Msg.GUILD_CREATED.key(), Msg.GUILD_ALREADY_EXISTS.key(), Msg.GUILD_ALREADY_EXISTS.key(),
+                Msg.GUILD_NAME_NO_SPACE.key(), Msg.GUILD_NAME_INVALID_LENGTH.key(), Msg.GUILD_NAME_INVALID_LENGTH.key()),
+                f.bundle.keysSentTo(owner));
+        assertEquals("Alpha", guild.getName());
+        assertTrue(f.network.published.isEmpty());
+        assertEquals(logs, f.repository.logs(guild.getId()));
+    }
+
+    @Test
     void joinsOnlyWhenInvitedThenLeaves() throws Exception {
         GuildData guild = create();
         Player player = f.player("Joiner");
