@@ -17,6 +17,9 @@ import net.artisanmc.modules.api.variable.ModuleVariableDeclaration;
 import net.artisanmc.modules.api.variable.VariableScope;
 import net.artisanmc.modules.api.variable.VariableType;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -50,9 +53,11 @@ public final class GuildsModule implements ArtisanModule {
     /** Former module directory under the plugin's data folder, adopted once by Artisan. */
     public static final String LEGACY_DIR = "artisan_module";
 
-    /** The shipped menus and dialogs: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
+    public static final List<String> LANGUAGES = List.of("en", "fr", "es", "pt", "de", "ru", "pl", "zh");
+
+    /** The shipped menus, dialogs and languages: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "guilds_menus";
-    static final int SYSTEM_VERSION = 20;
+    static final int SYSTEM_VERSION = 21;
     static final String SYSTEM_ROOT = "artisan-system/guilds";
     static final List<String> SYSTEM_FILES = List.of(
             "menus/main.yml",
@@ -150,13 +155,29 @@ public final class GuildsModule implements ArtisanModule {
 
     private void registerSystemFiles(ArtisanAPI api) {
         try {
-            api.getTemplates().register(TemplateDeclaration
-                    .fromResources(getClass().getClassLoader(), SYSTEM_ROOT, SYSTEM, SYSTEM_VERSION, SYSTEM_FILES)
-                    .title("Guild menus")
-                    .system()
-                    .build());
+            api.getTemplates().register(systemFiles());
         } catch (IllegalArgumentException | IllegalStateException e) {
             logger.log(Level.WARNING, "The guild menus are not available", e);
+        }
+    }
+
+    /** The menus name their texts by key: the project needs the language files beside them. */
+    static TemplateDeclaration systemFiles() {
+        ClassLoader jar = GuildsModule.class.getClassLoader();
+        TemplateDeclaration.Builder files = TemplateDeclaration
+                .fromResources(jar, SYSTEM_ROOT, SYSTEM, SYSTEM_VERSION, SYSTEM_FILES)
+                .title("Guild menus")
+                .system();
+        for (String lang : LANGUAGES) files.file("lang/" + lang + ".yml", languageFile(jar, lang));
+        return files.build();
+    }
+
+    private static byte[] languageFile(ClassLoader jar, String lang) {
+        try (InputStream in = jar.getResourceAsStream("lang/" + lang + ".yml")) {
+            if (in == null) throw new IllegalArgumentException("No lang/" + lang + ".yml in the jar");
+            return in.readAllBytes();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 

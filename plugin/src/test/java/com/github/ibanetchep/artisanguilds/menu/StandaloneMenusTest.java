@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -19,9 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class StandaloneMenusTest {
-    private static final TemplateDeclaration FILES = TemplateDeclaration.fromResources(
-            StandaloneMenusTest.class.getClassLoader(), GuildsModule.SYSTEM_ROOT, GuildsModule.SYSTEM,
-            GuildsModule.SYSTEM_VERSION, GuildsModule.SYSTEM_FILES).build();
+    private static final TemplateDeclaration FILES = GuildsModule.systemFiles();
     private static final Map<String, String> BEDROCK = Map.of("client_is", "bedrock");
     private static final Map<String, String> RANK = Map.of("source", "info", "alias", "r");
 
@@ -33,12 +32,32 @@ class StandaloneMenusTest {
         try (JarFile jar = new JarFile(System.getProperty("pluginJar"))) {
             var files = jar.stream().filter(e -> !e.isDirectory()).map(JarEntry::getName).toList();
             assertFalse(files.stream().anyMatch(path -> path.startsWith("legacy/")));
-            assertEquals(FILES.getPaths().stream().map(path -> root + path).sorted().toList(),
+            assertEquals(GuildsModule.SYSTEM_FILES.stream().map(path -> root + path).sorted().toList(),
                     files.stream().filter(path -> path.startsWith(root)).sorted().toList());
             assertTrue(files.contains("module/settings/settings.yml"));
             for (String lang : List.of("de", "en", "es", "fr", "pl", "pt", "ru", "zh"))
                 assertTrue(files.contains("lang/" + lang + ".yml"), lang);
         }
+    }
+
+    @Test
+    void aNewServersProjectReceivesTheTextsItsMenusName() {
+        var key = Pattern.compile("\\{i18n:([^}\"]+)}");
+        for (String lang : GuildsModule.LANGUAGES) {
+            Map<String, Object> texts = read("lang/" + lang + ".yml");
+            for (String menu : GuildsModule.SYSTEM_FILES) {
+                key.matcher(new String(FILES.getFile(menu), StandardCharsets.UTF_8)).results()
+                        .forEach(m -> assertNotNull(text(texts, m.group(1)), lang + " " + menu + " " + m.group(1)));
+            }
+        }
+    }
+
+    private static Object text(Map<String, Object> texts, String key) {
+        Object value = texts;
+        for (String part : key.split("\\.")) {
+            value = value instanceof Map<?, ?> map ? map.get(part) : null;
+        }
+        return value;
     }
 
     @Test

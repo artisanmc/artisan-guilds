@@ -413,7 +413,7 @@ class GuildMenuTest {
         TemplateDeclaration system = templates.find(GuildsModule.ID, GuildsModule.SYSTEM);
         assertNotNull(system);
         assertTrue(system.isSystem());
-        assertEquals(GuildsModule.SYSTEM_FILES, system.getPaths());
+        assertEquals(GuildsModule.systemFiles().getPaths(), system.getPaths());
         assertEquals(1, sources.fetch(GuildsModule.VIEWER, owner, Map.of()).size());
         assertTrue(models.has(GuildSettings.MODEL));
         assertEquals(List.of(GuildSettings.TABLE),
