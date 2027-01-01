@@ -32,6 +32,12 @@ public final class ConfigSettingsMove {
             languages:
               - en
               - fr
+              - es
+              - pt
+              - de
+              - ru
+              - pl
+              - zh
             """;
 
     private final File configFile;

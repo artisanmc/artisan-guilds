@@ -21,6 +21,8 @@ import java.util.UUID;
  */
 public final class GuildMessages {
 
+    private static final MiniMessage CLOSING_TAGS = MiniMessage.builder().strict(true).build();
+
     private final MessageBundle bundle;
     private final TextApi text;
     private final GuildPlatform platform;
@@ -83,6 +85,11 @@ public final class GuildMessages {
     /** The language of a player whose own is not offered: settings/settings.yml's {@code language} at start. */
     public String defaultLang() {
         return bundle.getDefaultLang();
+    }
+
+    /** A rank's name for the middle of a sentence: its colours stop where the name ends. */
+    static String closedTags(String miniMessage) {
+        return CLOSING_TAGS.serialize(MiniMessage.miniMessage().deserialize(miniMessage));
     }
 
     private static String insert(String template, Map<String, String> values) {

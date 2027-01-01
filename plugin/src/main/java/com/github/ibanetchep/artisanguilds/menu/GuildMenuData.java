@@ -61,7 +61,7 @@ public final class GuildMenuData {
             row.put("max_members", 7);
             row.put("online", 2);
             row.put("owner", "Steve");
-            row.put("rank", "<color:#c0392b>Fondateur");
+            row.put("rank", "<color:#c0392b>Founder");
             row.put("chest_pages", 1);
             row.put("chest_rows", 3);
             row.put("has_home", true);

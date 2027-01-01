@@ -1,30 +1,40 @@
 ---
 title: Install
-description: Install Artisan Guilds and test your first guild.
+description: Install Artisan Guilds, create a guild and find the module in the Artisan editor.
 sidebar:
   order: 1
 ---
 
-1. Install [Artisan](../../artisan/getting-started/install-admin/) 2.0.0 or newer (API 2.0.0) on
-   Paper 1.21+ with Java 21 or newer. Guilds does not support Folia.
-2. Stop the server and put `ArtisanGuilds-<version>.jar` in `plugins/`.
-   For the bank, also install Vault and a compatible economy plugin.
-3. Start the server. Look for `[ArtisanGuilds] 0 guilds loaded.` on a fresh database.
-4. Run `/g create Smiths`, then `/g invite Alex`. Alex can join with `/g join Smiths`.
-   Both players can now open the menu with `/g`.
+1. Install [Artisan](../../artisan/getting-started/install-admin/) 2.0.0 or later.
+2. With the server stopped, put the [Guilds JAR](/modules/guilds/versions/) in `plugins/`.
+   For the bank, also install Vault and an economy plugin.
+3. Start the server. The console shows `[ArtisanGuilds] 0 guilds loaded.`
+4. Join and run `/g create Smiths`, then `/g invite Alex`. Alex joins with `/g join Smiths`.
+   Both players open the menu with `/g`.
 
 On a network, [enable the chest on only one server](../recipes/chest-one-server/) before players join.
 
-## Updates
+## Where to make changes
 
-Stop the server and back up the database. When upgrading from Artisan 1.x, also back up
-`plugins/Artisan/modules/installed/guilds/` and any legacy `plugins/ArtisanGuilds/artisan_module/`.
-Upgrade Artisan and Guilds together and restart. Artisan adopts the old content into the
-`guilds` project. Make future edits in the Artisan editor. Check the guild count and open `/g` as a member.
+Run `/artisan editor` and open **Modules → Guilds**. Choose [Settings](../configuration/settings/)
+for the chest and levels, or a menu to edit its layout. Choose **Deploy**, review the changes
+and confirm.
 
-New projects use the standard menus for Java and Bedrock. Upgrades keep existing variants and their
-assets. If a player still sees the old layout, check the project's `variants.yml` and the server's
-variant rules.
+Artisan stores the `guilds` project in its database. Guilds also stores the guilds, members,
+bank balances and chests there. Artisan uses H2 by default. To change the database connection,
+edit [environment.yml](../../artisan/configuration/environment/) on the server.
 
-**Moving from MSGuilds?** This build does not import MSGuilds data, configuration or translations.
-The [placeholders](../placeholders/) retain their `msguilds` prefix.
+To change the look of every menu, open [Themes](../../artisan/editor/themes/) in the editor.
+
+## Coming from an older version
+
+Before upgrading from a build for Artisan 1.x, stop the server and back up the database,
+plugin folders and JARs together. Update Artisan and Guilds in the same shutdown. Artisan
+imports the existing project into the database on startup. Check the number of guilds in the
+console and open `/g` as a member.
+
+Guilds imports missing settings from `plugins/ArtisanGuilds/config.yml` and keeps the old
+file as `config.yml.bak`. A setting that already exists in the editor takes precedence. If the
+backup already exists or the import fails, `config.yml` stays in place.
+
+Guilds does not import MSGuilds data. Its [placeholders](../placeholders/) keep the `msguilds` prefix.

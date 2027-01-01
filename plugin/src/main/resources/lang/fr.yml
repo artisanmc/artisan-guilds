@@ -192,6 +192,13 @@ messages:
     cannot_demote_owner: "<red>Le fondateur ne peut pas être rétrogradé. Utilisez /guild transfer pour changer de fondateur."
     rank_not_found: "<red>Ce rang n'existe plus"
 
+  # Ranks of a new guild, in the server's language
+  default_ranks:
+    member: "Membre"
+    moderator: "Modérateur"
+    administrator: "Administrateur"
+    founder: "Fondateur"
+
   # Noms des permissions des rangs, dans le menu des rangs
   permissions:
     kick_member: "Expulser un membre"

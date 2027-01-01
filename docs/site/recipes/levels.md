@@ -1,19 +1,23 @@
 ---
-title: Levels that grow the guild
-description: Three levels that raise the member cap and open the guild chest.
+title: Set up three guild levels
+description: Raise the member limit and open the guild chest at each level.
+topic: guilds
 sidebar:
-  order: 1
+  hidden: true
 ---
 
-A new guild holds 5 members and no chest; level 1 raises it to 10 with a 3-row chest, level 2 to 20 with
-two full pages.
+Give guilds 5 members and no chest at first, then more of both at levels 1 and 2.
 
-```yaml
-# Guilds project • settings/settings.yml
-levels:
-  0: { xp: 0, max-members: 5,  chest-rows: 0, chest-pages: 0 }
-  1: { xp: 1, max-members: 10, chest-rows: 3, chest-pages: 1 }
-  2: { xp: 2, max-members: 20, chest-rows: 6, chest-pages: 2 }
-```
+1. Open **Modules → Guilds → Settings** and go to **Levels**.
+2. Remove levels 3 to 10 and fill in the first three rows:
 
-Test it: `guild admin setlevel Smiths 2` from the console, then `/g chest 2` as a member.
+   | Level | XP needed | Members at most | Chest rows | Chest pages |
+   |---|---|---|---|---|
+   | 0 | `0` | `5` | `0` | `0` |
+   | 1 | `1` | `10` | `3` | `1` |
+   | 2 | `2` | `20` | `6` | `2` |
+
+3. Select **Deploy**, review the changes and confirm.
+
+To test it, run `guild admin setlevel Smiths 2` from the console. A member of Smiths can then
+open the second page with `/g chest 2`.

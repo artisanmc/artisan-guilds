@@ -192,6 +192,13 @@ messages:
     cannot_demote_owner: "<red>Założyciela nie można zdegradować. Użyj /guild transfer, aby zmienić założyciela."
     rank_not_found: "<red>Ta ranga już nie istnieje"
 
+  # Ranks of a new guild, in the server's language
+  default_ranks:
+    member: "Członek"
+    moderator: "Moderator"
+    administrator: "Administrator"
+    founder: "Założyciel"
+
   # Names of the rank permissions, in the ranks menu
   permissions:
     kick_member: "Wyrzucanie członków"

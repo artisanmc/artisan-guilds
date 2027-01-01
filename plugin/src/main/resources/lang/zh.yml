@@ -192,6 +192,13 @@ messages:
     cannot_demote_owner: "<red>创始人不能被降级。请使用 /guild transfer 更换创始人。"
     rank_not_found: "<red>该职位已不存在"
 
+  # Ranks of a new guild, in the server's language
+  default_ranks:
+    member: "成员"
+    moderator: "管理员"
+    administrator: "副会长"
+    founder: "会长"
+
   # Names of the rank permissions, in the ranks menu
   permissions:
     kick_member: "踢出成员"

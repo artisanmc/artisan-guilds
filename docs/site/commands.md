@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Use `/guild` or its alias `/g`. Rename the command in the Artisan editor.
+Use `/guild` or its alias `/g`. You can rename the command in the Artisan editor.
 
 | Command | Effect | Example |
 |---|---|---|
@@ -26,10 +26,19 @@ Use `/guild` or its alias `/g`. Rename the command in the Artisan editor.
 | `/guild info [guild]`, `list [page]`, `logs [page] [guild]` | Information, online guilds, the guild log. | `/g info Smiths` |
 | `/guild alliance` | View allies and incoming or outgoing offers. | |
 | `/guild alliance invite\|accept\|remove <guild>` | Alliances. | `/g alliance invite Miners` |
-| `/guild reload` | Reloads menus, messages, levels and chest settings. Restart for language changes. | |
+| `/guild reload` | Reloads menus, messages, levels and chest settings. A deployment does it for you. | |
 | `/guild admin setlevel <guild> <level>` | Set a guild’s level in game or from the console. | `guild admin setlevel Smiths 3` |
 
-## Rank permissions
+## Ranks
+
+A new guild starts with four ranks, named in the [server's language](../configuration/settings/):
+
+| Rank | What it can do |
+|---|---|
+| Member | Put items in the chest |
+| Moderator | Also kick members |
+| Administrator | Everything in the permissions list |
+| Founder | The owner's rank, with every permission |
 
 Use `/g ranks` to choose who can invite, kick, promote or demote members, manage ranks,
 lands, the home and alliances, withdraw money or deposit and withdraw items.
@@ -46,8 +55,8 @@ On Bedrock, open `/g members` and tap the dye to cycle through promote, demote a
 Tap a member to use the selected action. On Java, left-click to promote, right-click to demote
 or Shift-right-click to kick. The menu asks for confirmation before kicking a member.
 
-These controls work in the standard menus without a resource pack. On Artisan 2.0, the optional
-Vanilla Extended theme changes the layout for Java players who load the pack.
+These controls work in the base menus without a resource pack. The Artisan theme changes the
+layout for Java players who load the pack.
 
 ## Server permissions
 
