@@ -1,16 +1,20 @@
 ---
-title: A guild level ladder with quests
+title: Raise guild levels with quests
 description: One guild quest per level, shared by all members, whose reward raises the guild's level.
+topic: guilds
 sidebar:
-  order: 2
+  hidden: true
 ---
 
-This example requires Artisan Quests on the same server. It finds Guilds by itself: there is nothing else to install.
+Let a guild reach level 1 by mining together. This example needs Artisan Quests, which is not
+released yet, on the same server.
 
 With `actor_type: guild`, every member contributes to the same quest. Completing it raises the guild to level 1.
 
+The quest group is project content of Artisan Quests:
+
 ```yaml
-# <project>/quest_groups/guild_weekly.yaml
+# quest_groups/guild_weekly.yaml
 schema: quest_group/v1
 title: { en: "Guild ranks" }
 actor_type: guild

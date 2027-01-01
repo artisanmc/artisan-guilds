@@ -5,10 +5,11 @@ sidebar:
   order: 6
 ---
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2027-01-01)
 
-- Artisan Guilds replaces MSGuilds and requires Artisan 2.0.0 or newer.
-- Manage members, ranks and alliances from Artisan menus with eight message languages.
+- First public release. Artisan Guilds replaces MSGuilds and requires Artisan 2.0.0 or later.
+- Manage members, ranks and alliances from Artisan menus in eight languages.
+- New guilds name their ranks in the server's language: Member, Moderator, Administrator and Founder in English.
 - Guild owners can use `/g rename <name>` to change the guild name. Members see the new name and the change appears in the guild log.
 - Tap to manage ranks and members on Bedrock in the standard menus. Themes can restyle all eight menus.
 - Set member limits and chest sizes by level. Host the shared chest on one server per network.

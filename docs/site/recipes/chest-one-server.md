@@ -1,25 +1,21 @@
 ---
-title: The guild chest on one server of a network
-description: Keep the chest on the survival server only, so items are never duplicated.
+title: Keep the guild chest on one server
+description: Choose the server of a network that opens the guild chest, so items are never duplicated.
+topic: guilds
 sidebar:
-  order: 3
+  hidden: true
 ---
 
-Only one server can host a guild chest. Multiple servers writing to the same chest
+Open the guild chest on one server of your network. Two servers writing to the same chest
 can lose or duplicate items.
 
-Use a separate `guilds` project for the chest host. Servers sharing a project also share
-`settings/settings.yml`, including `chest.enabled`. Keep it disabled in any project used by
-multiple servers. In the Artisan editor, open **Guilds → Settings** for each project.
+Servers that share a `guilds` project share its settings. Use a separate `guilds` project for
+the server that hosts the chest.
 
-1. Set `chest.enabled` to `false` on all other servers, including the previous host.
-2. Deploy or run `/guild reload` on those servers **before** enabling the new host.
-3. Enable the chest on the survival server and reload it.
+1. In the project of the other servers, open **Modules → Guilds → Settings** and turn
+   **Guild chest → Enabled** off. Include the server that hosted the chest before.
+2. Select **Deploy** and confirm. Do this **before** you enable the new host.
+3. In the project of the host, turn **Enabled** on and deploy.
 
-```yaml
-# Survival server only
-chest:
-  enabled: true
-```
-
-Test with `/g chest` in a guild with storage unlocked (level 2 by default). Only the survival server should open the chest.
+To test it, run `/g chest` on each server as a member of a guild with a chest (level 2 by default).
+Only the host opens it.

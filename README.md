@@ -1,13 +1,13 @@
 # Artisan Guilds
 
 Free guilds for Paper 1.21+ with ranks, alliances, shared homes, chat and level-based storage.
-Requires Java 21+ and Artisan 2.0.0+ (API 2.0.0). The bank also needs Vault and an economy provider.
+Requires Java 21+ and the free [Artisan](https://artisanmc.net/modules/artisan/) 2.0.0+ (API 2.0.0). The bank also needs Vault and an economy provider.
 
 [Install](docs/site/install.md) · [Settings](docs/site/configuration/settings.md) ·
 [Commands](docs/site/commands.md) · [Placeholders](docs/site/placeholders.md)
 
 Manage settings and translations in the `guilds` project in the Artisan editor.
-See [upgrading](docs/site/install.md#updates) for migration from Artisan 1.x.
+See [upgrading](docs/site/install.md#coming-from-an-older-version) for migration from Artisan 1.x.
 
 New projects use the same eight menus and four dialogs on Java and Bedrock. The menus include
 tap controls and work even when a player loads a resource pack without a guild theme.
