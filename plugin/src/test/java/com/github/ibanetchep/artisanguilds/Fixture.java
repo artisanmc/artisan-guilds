@@ -1,6 +1,7 @@
 package com.github.ibanetchep.artisanguilds;
 
 import com.github.ibanetchep.artisanguilds.api.GuildLevelInfo;
+import com.github.ibanetchep.artisanguilds.api.event.GuildDisbandEvent;
 import com.github.ibanetchep.artisanguilds.chest.GuildChestService;
 import com.github.ibanetchep.artisanguilds.model.GuildRegistry;
 import com.github.ibanetchep.artisanguilds.model.MemberData;
@@ -29,6 +30,7 @@ import net.artisanmc.modules.api.text.TextApi;
 import net.artisanmc.modules.api.translation.MessageBundle;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.plugin.Plugin;
@@ -124,12 +126,21 @@ public final class Fixture {
         public final Map<UUID, Player> players = new HashMap<>();
         public final List<Event> events = new ArrayList<>();
         public final List<Runnable> later = new ArrayList<>();
+        /** The next {@code GuildDisbandEvent} is cancelled. */
+        public boolean cancelDisband;
+        /** False as on Folia. */
+        public boolean sharesInventories = true;
 
         @Override public Player player(UUID id) { return players.get(id); }
         @Override public boolean isOnline(UUID id) { return players.containsKey(id); }
         @Override public void sendRemote(UUID id, String miniMessage) { }
-        @Override public void callEvent(Event event) { events.add(event); }
+        @Override public void callEvent(Event event) {
+            events.add(event);
+            if (cancelDisband && event instanceof GuildDisbandEvent disband) disband.setCancelled(true);
+        }
         @Override public void global(Runnable task) { task.run(); }
+        @Override public void onThreadOf(HumanEntity player, Runnable task) { task.run(); }
+        @Override public boolean sharesInventories() { return sharesInventories; }
         @Override public void later(long ticks, Runnable task) { later.add(task); }
     }
 

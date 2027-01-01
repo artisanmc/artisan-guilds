@@ -46,6 +46,7 @@ messages:
     locked: "<red>公会仓库在 %level% 级解锁。"
     disabled: "<red>本服务器未开放公会仓库。"
     page_unavailable: "<red>仓库第 %page% 页不可用（共 %pages% 页）。"
+    in_use: "<red>%player% 正在使用仓库的这一页，请稍后再试。"
     not_empty_disband: "<red>解散公会前请先清空公会仓库。"
 
   guild:

@@ -46,6 +46,7 @@ messages:
     locked: "<red>Die Gildentruhe wird auf Stufe %level% freigeschaltet."
     disabled: "<red>Die Gildentruhe ist auf diesem Server nicht verfügbar."
     page_unavailable: "<red>Truhenseite %page% ist nicht verfügbar (Seiten: %pages%)."
+    in_use: "<red>%player% hat diese Truhenseite geöffnet. Versuche es gleich noch einmal."
     not_empty_disband: "<red>Leere die Gildentruhe, bevor du die Gilde auflöst."
 
   guild:

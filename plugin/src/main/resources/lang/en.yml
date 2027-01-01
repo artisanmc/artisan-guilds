@@ -46,6 +46,7 @@ messages:
     locked: "<red>The guild chest unlocks at level %level%."
     disabled: "<red>The guild chest is not available on this server."
     page_unavailable: "<red>Chest page %page% is not available (pages: %pages%)."
+    in_use: "<red>%player% has this chest page open. Try again in a moment."
     not_empty_disband: "<red>Empty the guild chest before disbanding the guild."
 
   guild:

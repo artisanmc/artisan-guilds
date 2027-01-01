@@ -86,7 +86,7 @@ public final class GuildCommands {
                 .name("guild")
                 .aliases("g")
                 .description(Map.of("en", "Guilds", "fr", "Guildes"))
-                .executor(player(this::root))
+                .executor(ctx -> root(ctx.getPlayer(), ctx))
                 .child(sub("reload", "Reload the configuration and messages", "Recharger la configuration et les messages")
                         .permission("guilds.reload")
                         .consoleAllowed(true)
@@ -96,33 +96,33 @@ public final class GuildCommands {
                         })
                         .build())
                 .child(sub("help", "List the guild commands", "Lister les commandes de guilde")
-                        .executor(player(this::help)).build())
+                        .executor(ctx -> help(ctx.getPlayer(), ctx)).build())
                 .child(sub("create", "Create a guild", "Créer une guilde")
                         .argument(CommandArgument.string("name"))
-                        .executor(player((p, ctx) -> guilds.guilds().createGuild(p, ctx.get("name", String.class))))
+                        .executor(change((p, ctx) -> guilds.guilds().createGuild(p, ctx.get("name", String.class))))
                         .build())
                 .child(sub("rename", "Rename your guild", "Renommer votre guilde")
                         .argument(CommandArgument.string("name"))
-                        .executor(player((p, ctx) -> guilds.guilds().renameGuild(p, ctx.get("name", String.class))))
+                        .executor(change((p, ctx) -> guilds.guilds().renameGuild(p, ctx.get("name", String.class))))
                         .build())
                 .child(sub("disband", "Disband your guild", "Dissoudre votre guilde")
                         .opensMenu(DISBAND_MENU)
                         .child(sub("disband.confirm", "confirm", "Disband your guild, without confirmation",
                                 "Dissoudre votre guilde, sans confirmation")
-                                .executor(player((p, ctx) -> guilds.guilds().disbandGuild(p))).build())
+                                .executor(change((p, ctx) -> guilds.guilds().disbandGuild(p))).build())
                         .build())
                 .child(sub("chat", "Switch between public, guild and alliance chat",
                         "Passer du chat public au chat de guilde ou d'alliance")
                         .permission("guilds.chat")
                         .argument(CommandArgument.choice("mode", List.of("public", "guild", "ally")).optional())
-                        .executor(player(this::chat))
+                        .executor(change(this::chat))
                         .build())
                 .child(sub("invite", "Invite a player into your guild", "Inviter un joueur dans votre guilde")
                         .argument(CommandArgument.string("player").suggestions(suggest.invitable()))
-                        .executor(player(this::invite)).build())
+                        .executor(change(this::invite)).build())
                 .child(sub("revoke", "Withdraw an invitation", "Annuler une invitation")
                         .argument(CommandArgument.string("player").suggestions(suggest.invited()))
-                        .executor(player(this::revoke)).build())
+                        .executor(change(this::revoke)).build())
                 .child(memberCommand("promote", "Promote a member", "Promouvoir un membre",
                         (p, member) -> guilds.guilds().promote(p, member.getPlayerId())))
                 .child(memberCommand("demote", "Demote a member", "Rétrograder un membre",
@@ -133,41 +133,41 @@ public final class GuildCommands {
                         (p, member) -> guilds.guilds().kick(p, member.getPlayerId())))
                 .child(sub("join", "Join a guild that invited you", "Rejoindre une guilde qui vous a invité")
                         .argument(CommandArgument.string("guild").suggestions(suggest.guilds()))
-                        .executor(player((p, ctx) -> withGuild(p, ctx.get("guild", String.class),
+                        .executor(change((p, ctx) -> withGuild(p, ctx.get("guild", String.class),
                                 guild -> guilds.guilds().joinGuild(p, guild))))
                         .build())
                 .child(sub("leave", "Leave your guild", "Quitter votre guilde")
-                        .executor(player((p, ctx) -> guilds.guilds().quitGuild(p))).build());
+                        .executor(change((p, ctx) -> guilds.guilds().quitGuild(p))).build());
     }
 
     /** The editor can route /guild to the menu or help while module buttons still invoke the root executor. */
     public PlayerCommandDeclaration declaration(boolean decideInFile) {
         return membershipCommands(decideInFile)
                 .child(sub("bank", "Your guild's bank", "La banque de votre guilde")
-                        .executor(player((p, ctx) -> guilds.bank().showBalance(p)))
+                        .executor(ctx -> guilds.bank().showBalance(ctx.getPlayer()))
                         .child(sub("bank.balance", "balance", "Show the bank's balance", "Afficher le solde de la banque")
-                                .executor(player((p, ctx) -> guilds.bank().showBalance(p))).build())
+                                .executor(ctx -> guilds.bank().showBalance(ctx.getPlayer())).build())
                         .child(sub("bank.deposit", "deposit", "Deposit money in the bank", "Déposer de l'argent dans la banque")
                                 .argument(CommandArgument.string("amount"))
-                                .executor(player((p, ctx) -> withAmount(p, ctx, amount -> guilds.bank().deposit(p, amount))))
+                                .executor(change((p, ctx) -> withAmount(p, ctx, amount -> guilds.bank().deposit(p, amount))))
                                 .build())
                         .child(sub("bank.withdraw", "withdraw", "Withdraw money from the bank", "Retirer de l'argent de la banque")
                                 .argument(CommandArgument.string("amount"))
-                                .executor(player((p, ctx) -> withAmount(p, ctx, amount -> guilds.bank().withdraw(p, amount))))
+                                .executor(change((p, ctx) -> withAmount(p, ctx, amount -> guilds.bank().withdraw(p, amount))))
                                 .build())
                         .build())
                 .child(sub("chest", "Open your guild's chest", "Ouvrir le coffre de la guilde")
                         .argument(CommandArgument.integer("page").optional())
-                        .executor(player((p, ctx) -> guilds.chest().open(p, ctx.get("page", Integer.class))))
+                        .executor(change((p, ctx) -> guilds.chest().open(p, ctx.get("page", Integer.class))))
                         .build())
                 .child(sub("home", "Teleport to your guild's home", "Se téléporter au home de la guilde")
-                        .executor(player((p, ctx) -> guilds.guilds().teleportHome(p))).build())
+                        .executor(ctx -> guilds.guilds().teleportHome(ctx.getPlayer())).build())
                 .child(sub("sethome", "Set your guild's home here", "Placer le home de la guilde ici")
-                        .executor(player((p, ctx) -> guilds.guilds().setHome(p))).build())
+                        .executor(change((p, ctx) -> guilds.guilds().setHome(p))).build())
                 .child(sub("delhome", "Delete your guild's home", "Supprimer le home de la guilde")
-                        .executor(player((p, ctx) -> guilds.guilds().delHome(p))).build())
+                        .executor(change((p, ctx) -> guilds.guilds().delHome(p))).build())
                 .child(sub("lands", "Your guild's lands", "Les territoires de la guilde")
-                        .executor(player((p, ctx) -> lands.accept(p))).build())
+                        .executor(ctx -> lands.accept(ctx.getPlayer())).build())
                 .child(sub("info", "Show a guild", "Afficher une guilde")
                         .argument(CommandArgument.string("guild").suggestions(suggest.guilds()).optional())
                         .consoleAllowed(true)
@@ -202,7 +202,7 @@ public final class GuildCommands {
                                 .argument(CommandArgument.string("guild").suggestions(suggest.guilds()))
                                 .argument(CommandArgument.integer("level"))
                                 .consoleAllowed(true)
-                                .executor(this::setLevel).build())
+                                .executor(ctx -> guilds.registry().change(() -> setLevel(ctx))).build())
                         .build())
                 .build();
     }
@@ -415,7 +415,7 @@ public final class GuildCommands {
                                                    java.util.function.BiConsumer<Player, MemberData> then) {
         return sub(name, en, fr)
                 .argument(CommandArgument.string("member").suggestions(suggest.members()))
-                .executor(player((p, ctx) -> {
+                .executor(change((p, ctx) -> {
                     MemberData member = member(p, ctx.get("member", String.class));
                     if (member != null) then.accept(p, member);
                 }))
@@ -426,12 +426,12 @@ public final class GuildCommands {
                                                      java.util.function.BiConsumer<Player, GuildData> then) {
         return sub("alliance." + name, name, en, fr)
                 .argument(CommandArgument.string("guild").suggestions(guilds))
-                .executor(player((p, ctx) -> withGuild(p, ctx.get("guild", String.class), guild -> then.accept(p, guild))))
+                .executor(change((p, ctx) -> withGuild(p, ctx.get("guild", String.class), guild -> then.accept(p, guild))))
                 .build();
     }
 
-    /** Artisan runs a command without {@code consoleAllowed} for players only. */
-    private static PlayerCommandExecutor player(java.util.function.BiConsumer<Player, PlayerCommandContext> run) {
-        return ctx -> run.accept(ctx.getPlayer(), ctx);
+    /** For the commands that change guilds. Without {@code consoleAllowed}, Artisan runs them for players only. */
+    private PlayerCommandExecutor change(java.util.function.BiConsumer<Player, PlayerCommandContext> run) {
+        return ctx -> guilds.registry().change(() -> run.accept(ctx.getPlayer(), ctx));
     }
 }

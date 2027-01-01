@@ -3,6 +3,7 @@ package com.github.ibanetchep.artisanguilds;
 import net.artisanmc.modules.api.network.NetworkApi;
 import net.artisanmc.modules.api.scheduler.TaskScheduler;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.Nullable;
@@ -11,6 +12,8 @@ import java.util.UUID;
 
 /** {@link GuildPlatform} on Paper and Folia, through Artisan's scheduler and network. */
 final class PaperPlatform implements GuildPlatform {
+
+    private static final boolean FOLIA = isFolia();
 
     private final TaskScheduler scheduler;
     private final NetworkApi network;
@@ -37,13 +40,33 @@ final class PaperPlatform implements GuildPlatform {
 
     @Override
     public void callEvent(Event event) {
-        if (scheduler.isGlobalThread()) Bukkit.getPluginManager().callEvent(event);
-        else scheduler.runGlobal(() -> Bukkit.getPluginManager().callEvent(event));
+        global(() -> Bukkit.getPluginManager().callEvent(event));
     }
 
     @Override
     public void global(Runnable task) {
-        scheduler.runGlobal(task);
+        if (scheduler.isGlobalThread()) task.run();
+        else scheduler.runGlobal(task);
+    }
+
+    @Override
+    public void onThreadOf(HumanEntity player, Runnable task) {
+        if (scheduler.isOwnedByCurrentThread(player)) task.run();
+        else scheduler.runFor(player, task);
+    }
+
+    @Override
+    public boolean sharesInventories() {
+        return !FOLIA;
+    }
+
+    private static boolean isFolia() {
+        try {
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
     }
 
     @Override

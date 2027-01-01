@@ -5,6 +5,11 @@ sidebar:
   order: 6
 ---
 
+## 2.1.0 (2027-01-01)
+
+- Artisan Guilds runs on Folia 1.21 or newer. There, a chest page opens for one member at a time, and the guild bank needs versions of Vault and of the economy plugin that support Folia.
+- Opening the guild chest again while it is already open no longer duplicates items. Update if you run 2.0.0.
+
 ## 2.0.0 (2027-01-01)
 
 - First public release. Artisan Guilds replaces MSGuilds and requires Artisan 2.0.0 or later.

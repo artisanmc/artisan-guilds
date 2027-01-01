@@ -46,6 +46,7 @@ messages:
     locked: "<red>El cofre del gremio se desbloquea en el nivel %level%."
     disabled: "<red>El cofre del gremio no está disponible en este servidor."
     page_unavailable: "<red>La página %page% del cofre no está disponible (páginas: %pages%)."
+    in_use: "<red>%player% tiene abierta esta página del cofre. Inténtalo de nuevo en un momento."
     not_empty_disband: "<red>Vacía el cofre del gremio antes de disolverlo."
 
   guild:

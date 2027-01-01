@@ -47,12 +47,13 @@ import java.util.stream.Collectors;
  *
  * <p>A page someone has open is one Bukkit inventory shared by all its viewers, so two members
  * never hold diverging copies. It is written when its last viewer closes it, and on shutdown.
+ * On Folia, where each viewer may be on a thread of their own, a page opens for one member at a time.
  * Pages beyond what the level allows (an admin lowered it) stay readable: items come out, none
  * go in.
  *
  * <p>One server holds the chest: {@code chest.enabled: false} in {@code settings/settings.yml} on
  * every other server sharing the database. There it is neither loaded nor written, and the disband
- * check asks the database. Runs on the main thread (Paper).
+ * check asks the database. Every method that touches the pages or the sessions holds this monitor.
  */
 public final class GuildChestService implements Listener {
 
@@ -67,7 +68,7 @@ public final class GuildChestService implements Listener {
     private final Function<byte[], ItemStack[]> deserializer;
     private final Logger logger;
     private final AtomicInteger pendingSaves = new AtomicInteger();
-    private boolean enabled;
+    private volatile boolean enabled;
     /** Target state requested by startup or the latest reload (guards async enable). */
     private boolean desired;
     private long generation;
@@ -106,7 +107,7 @@ public final class GuildChestService implements Listener {
     }
 
     /** Switches the chest on or off at reload: closes open pages immediately, loads from DB asynchronously. */
-    public void setEnabled(boolean want) {
+    public synchronized void setEnabled(boolean want) {
         if (want == desired) return;
         desired = want;
         long gen = ++generation;
@@ -124,22 +125,26 @@ public final class GuildChestService implements Listener {
                 raw = repository.loadAll();
             } catch (SQLException | RuntimeException e) {
                 logger.log(Level.SEVERE, "Could not load guild chests from the database; chest stays disabled.", e);
-                platform.global(() -> {
-                    if (gen == generation) desired = false;
-                });
+                platform.global(() -> loadFailed(gen));
                 return;
             }
-            platform.global(() -> {
-                if (gen != generation) return;
-                pages.clear();
-                loadRaw(raw, true);
-                enabled = true;
-                logger.info("Guild chest enabled (" + pages.size() + " guild(s) loaded).");
-            });
+            platform.global(() -> applyLoaded(raw, gen));
         });
     }
 
-    public void open(Player player, @Nullable Integer requestedPage) {
+    private synchronized void applyLoaded(Map<UUID, Map<Integer, byte[]>> raw, long gen) {
+        if (gen != generation) return;
+        pages.clear();
+        loadRaw(raw, true);
+        enabled = true;
+        logger.info("Guild chest enabled (" + pages.size() + " guild(s) loaded).");
+    }
+
+    private synchronized void loadFailed(long gen) {
+        if (gen == generation) desired = false;
+    }
+
+    public synchronized void open(Player player, @Nullable Integer requestedPage) {
         if (!enabled) {
             messages.send(player, Msg.CHEST_DISABLED);
             return;
@@ -167,13 +172,23 @@ public final class GuildChestService implements Listener {
             return;
         }
 
+        // Opening again the page they have open would end its session under them: what they then move is lost.
+        if (player.getOpenInventory().getTopInventory().getHolder() instanceof GuildChestHolder) player.closeInventory();
+
         Inventory inventory = liveInventory(player, guild, page, info);
+        if (!platform.sharesInventories() && !inventory.getViewers().isEmpty()) {
+            messages.send(player, Msg.CHEST_IN_USE, "player", inventory.getViewers().getFirst().getName());
+            return;
+        }
         sessions.get((GuildChestHolder) inventory.getHolder()).viewers().add(player.getName());
         player.openInventory(inventory);
     }
 
     /** Nothing is stored in the guild's chest: disbanding is refused otherwise. */
-    public boolean isEmpty(UUID guildId) {
+    public synchronized boolean isEmpty(UUID guildId) {
+        for (GuildChestHolder holder : sessions.keySet()) {
+            if (holder.guildId.equals(guildId) && holdsItems(holder)) return false;
+        }
         if (!enabled) {
             if (pendingSaves.get() > 0) return false;
             try {
@@ -183,26 +198,38 @@ public final class GuildChestService implements Listener {
                 return false; // unknown: refuse the disband rather than lose items
             }
         }
-        for (GuildChestHolder holder : sessions.keySet()) {
-            if (holder.guildId.equals(guildId) && !isEmpty(holder.inventory.getContents())) return false;
-        }
         return pages.getOrDefault(guildId, Map.of()).values().stream().allMatch(GuildChestService::isEmpty);
     }
 
-    /** Closes every open page and clears in-memory state, before the writer stops. */
-    public void shutdown() {
+    /** On Folia an open page counts as holding items: its viewer may be putting some in right now. */
+    private boolean holdsItems(GuildChestHolder holder) {
+        return !isEmpty(holder.inventory.getContents())
+                || !platform.sharesInventories() && !holder.inventory.getViewers().isEmpty();
+    }
+
+    /** Saves every open page and clears in-memory state, before the writer stops. No player moves items any more. */
+    public synchronized void shutdown() {
         desired = false;
         generation++;
         enabled = false;
-        closeAllSessions();
+        for (GuildChestHolder holder : List.copyOf(sessions.keySet())) {
+            close(holder);
+            closeViewers(holder);
+        }
         pages.clear();
     }
 
+    /** {@link #onClose} saves a page once its viewers are out, on Folia a little later. */
     private void closeAllSessions() {
         for (GuildChestHolder holder : List.copyOf(sessions.keySet())) {
-            List.copyOf(holder.inventory.getViewers()).forEach(HumanEntity::closeInventory);
-            if (sessions.containsKey(holder)) close(holder);
+            if (holder.inventory.getViewers().isEmpty()) close(holder);
+            else closeViewers(holder);
         }
+    }
+
+    private void closeViewers(GuildChestHolder holder) {
+        List.copyOf(holder.inventory.getViewers())
+                .forEach(viewer -> platform.onThreadOf(viewer, viewer::closeInventory));
     }
 
     private void loadRaw(Map<UUID, Map<Integer, byte[]>> raw, boolean skipDisbanded) {
@@ -231,7 +258,7 @@ public final class GuildChestService implements Listener {
     }
 
     @EventHandler
-    public void onClose(InventoryCloseEvent event) {
+    public synchronized void onClose(InventoryCloseEvent event) {
         if (!(event.getInventory().getHolder() instanceof GuildChestHolder holder)) return;
         // The closing player is still counted among the viewers.
         if (event.getInventory().getViewers().size() <= 1 && sessions.containsKey(holder)) close(holder);
@@ -239,12 +266,12 @@ public final class GuildChestService implements Listener {
 
     /** Here or on another server: the rows went with the guild (ON DELETE CASCADE). */
     @EventHandler
-    public void onDisband(GuildPostDisbandEvent event) {
+    public synchronized void onDisband(GuildPostDisbandEvent event) {
         UUID guildId = event.getGuild().getId();
         for (GuildChestHolder holder : List.copyOf(sessions.keySet())) {
             if (!holder.guildId.equals(guildId)) continue;
             sessions.remove(holder);
-            List.copyOf(holder.inventory.getViewers()).forEach(HumanEntity::closeInventory);
+            closeViewers(holder);
         }
         pages.remove(guildId);
     }

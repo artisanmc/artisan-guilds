@@ -58,12 +58,12 @@ final class GuildsApiImpl implements ArtisanGuildsApi {
 
     @Override
     public boolean deposit(Guild guild, double amount) {
-        return bank.deposit(data(guild), amount);
+        return registry.changeAndGet(() -> bank.deposit(data(guild), amount));
     }
 
     @Override
     public boolean withdraw(Guild guild, double amount, String reason) {
-        return bank.withdraw(data(guild), amount, reason);
+        return registry.changeAndGet(() -> bank.withdraw(data(guild), amount, reason));
     }
 
     @Override
@@ -78,12 +78,12 @@ final class GuildsApiImpl implements ArtisanGuildsApi {
 
     @Override
     public void addExp(Guild guild, long exp) {
-        leveling.addExp(data(guild), exp);
+        registry.change(() -> leveling.addExp(data(guild), exp));
     }
 
     @Override
     public void setLevel(Guild guild, int level) {
-        leveling.setLevel(data(guild), level);
+        registry.change(() -> leveling.setLevel(data(guild), level));
     }
 
     @Override

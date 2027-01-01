@@ -1,5 +1,6 @@
 package com.github.ibanetchep.artisanguilds;
 
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.Nullable;
@@ -21,7 +22,14 @@ public interface GuildPlatform {
     /** On the global thread. */
     void callEvent(Event event);
 
+    /** At once when already on the global thread. */
     void global(Runnable task);
+
+    /** On the thread that owns {@code player}, at once when already there. */
+    void onThreadOf(HumanEntity player, Runnable task);
+
+    /** Whether several players may have one inventory open: on Folia each may be on their own thread. */
+    boolean sharesInventories();
 
     void later(long ticks, Runnable task);
 }

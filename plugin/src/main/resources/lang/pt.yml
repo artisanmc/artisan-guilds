@@ -46,6 +46,7 @@ messages:
     locked: "<red>O baú da guilda é liberado no nível %level%."
     disabled: "<red>O baú da guilda não está disponível neste servidor."
     page_unavailable: "<red>A página %page% do baú não está disponível (páginas: %pages%)."
+    in_use: "<red>%player% está com esta página do baú aberta. Tente de novo em instantes."
     not_empty_disband: "<red>Esvazie o baú da guilda antes de dissolvê-la."
 
   guild:

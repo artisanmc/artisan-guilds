@@ -46,6 +46,7 @@ messages:
     locked: "<red>Skrzynia gildii odblokowuje się na poziomie %level%."
     disabled: "<red>Skrzynia gildii nie jest dostępna na tym serwerze."
     page_unavailable: "<red>Strona skrzyni %page% jest niedostępna (strony: %pages%)."
+    in_use: "<red>%player% ma otwartą tę stronę skrzyni. Spróbuj ponownie za chwilę."
     not_empty_disband: "<red>Opróżnij skrzynię gildii przed jej rozwiązaniem."
 
   guild:

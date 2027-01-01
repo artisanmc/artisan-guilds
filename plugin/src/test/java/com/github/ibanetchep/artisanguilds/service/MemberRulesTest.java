@@ -99,6 +99,13 @@ class MemberRulesTest {
     }
 
     @Test
+    void aCancelledDisbandKeepsTheGuild() {
+        f.platform.cancelDisband = true;
+        f.guilds.disbandGuild(owner);
+        assertEquals(guild, f.registry.byName("Alpha"));
+    }
+
+    @Test
     void theChestOfALevelCarriesOnUntilALevelChangesIt() throws Exception {
         YamlConfiguration config = new YamlConfiguration();
         config.loadFromString("""
