@@ -4,21 +4,21 @@ package com.github.ibanetchep.artisanguilds.api;
 public enum GuildPermission {
 
     // Moderator
-    KICK_MEMBER("Expulser un membre"),
-    INVITE_MEMBER("Inviter un membre"),
+    KICK_MEMBER("Kick a member"),
+    INVITE_MEMBER("Invite a member"),
 
     // Administrator
-    MANAGE_LANDS("Gérer les territoires"),
-    PROMOTE_MEMBER("Promouvoir un membre"),
-    DEMOTE_MEMBER("Rétrograder un membre"),
-    MANAGE_HOME("Gérer le home"),
-    BANK_WITHDRAW("Retirer de l'argent de la banque"),
-    MANAGE_ALLIANCES("Gérer les alliances"),
-    MANAGE_RANKS("Gérer les grades"),
+    MANAGE_LANDS("Manage lands"),
+    PROMOTE_MEMBER("Promote a member"),
+    DEMOTE_MEMBER("Demote a member"),
+    MANAGE_HOME("Manage the home"),
+    BANK_WITHDRAW("Withdraw money from the bank"),
+    MANAGE_ALLIANCES("Manage alliances"),
+    MANAGE_RANKS("Manage ranks"),
 
     // Guild chest
-    CHEST_DEPOSIT("Déposer dans le coffre de guilde"),
-    CHEST_WITHDRAW("Retirer du coffre de guilde");
+    CHEST_DEPOSIT("Deposit in the guild chest"),
+    CHEST_WITHDRAW("Withdraw from the guild chest");
 
     private final String name;
 

@@ -192,6 +192,13 @@ messages:
     cannot_demote_owner: "<red>Основателя нельзя понизить. Используйте /guild transfer, чтобы сменить основателя."
     rank_not_found: "<red>Этого ранга больше не существует"
 
+  # Ranks of a new guild, in the server's language
+  default_ranks:
+    member: "Участник"
+    moderator: "Модератор"
+    administrator: "Администратор"
+    founder: "Основатель"
+
   # Names of the rank permissions, in the ranks menu
   permissions:
     kick_member: "Исключать участников"

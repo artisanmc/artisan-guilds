@@ -91,7 +91,7 @@ public final class Fixture {
         levels.put(2, new GuildLevelInfo(2, 100, 5));
         levels.put(3, new GuildLevelInfo(3, 300, 10));
         leveling = new GuildLeveling(levels, store);
-        messages = new GuildMessages(bundle, TextApi.NOOP, platform);
+        messages = new GuildMessages(bundle, new RecordingText(bundle), platform);
         guilds = new GuildService(registry, store, leveling, messages, platform, network, sync, id -> chestEmpty);
         bank = new BankService(registry, store, economy, messages);
         // Disabled: it reads the database only, Paper's items being out of reach here.
@@ -138,6 +138,8 @@ public final class Fixture {
     /** Keeps what was sent; a message's text is its key. */
     public static final class RecordingBundle implements MessageBundle {
         public final List<Sent> sent = new ArrayList<>();
+        /** The texts that are not their key. */
+        public final Map<String, String> texts = new HashMap<>();
 
         public List<String> keysSentTo(CommandSender to) {
             return sent.stream().filter(s -> s.to() == to).map(Sent::key).toList();
@@ -152,12 +154,20 @@ public final class Fixture {
         @Override public String getDefaultLang() { return "en"; }
         @Override public String langOf(CommandSender viewer) { return "en"; }
         @Override public String find(String lang, String key) { return key; }
-        @Override public String raw(String lang, String key) { return key; }
+        @Override public String raw(String lang, String key) { return texts.getOrDefault(key, key); }
         @Override public String format(String template, Map<String, ?> placeholders) { return template; }
         @Override public void send(CommandSender viewer, String key, Map<String, ?> placeholders) { sent.add(new Sent(viewer, key)); }
         @Override public String legacy(String lang, String key, Map<String, ?> placeholders) { return key; }
         @Override public Component get(String lang, String key, Map<String, ?> placeholders) { return Component.text(key); }
         @Override public void reload() { }
+    }
+
+    /** A line sent as MiniMessage is recorded with the bundle's own. */
+    private record RecordingText(RecordingBundle bundle) implements TextApi {
+        @Override public void send(CommandSender to, String miniMessage) { bundle.sent.add(new Sent(to, miniMessage)); }
+        @Override public String legacy(String miniMessage) { return TextApi.NOOP.legacy(miniMessage); }
+        @Override public String plain(String miniMessage) { return TextApi.NOOP.plain(miniMessage); }
+        @Override public String fromLegacy(String legacy) { return TextApi.NOOP.fromLegacy(legacy); }
     }
 
     public record Published(String channel, String payload) {}

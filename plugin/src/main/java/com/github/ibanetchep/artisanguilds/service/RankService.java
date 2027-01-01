@@ -8,6 +8,7 @@ import com.github.ibanetchep.artisanguilds.storage.GuildStore;
 import net.artisanmc.modules.api.text.TextApi;
 import org.bukkit.entity.Player;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -34,7 +35,7 @@ public final class RankService {
             return;
         }
         store.saveGuild(guild);
-        messages.send(player, Msg.RANK_MOVED_UP, "rank", rank.getName());
+        messages.sendRich(player, Msg.RANK_MOVED_UP, Map.of("rank", GuildMessages.closedTags(rank.getName())));
     }
 
     public void moveDown(Player player, RankData rank) {
@@ -45,7 +46,7 @@ public final class RankService {
             return;
         }
         store.saveGuild(guild);
-        messages.send(player, Msg.RANK_MOVED_DOWN, "rank", rank.getName());
+        messages.sendRich(player, Msg.RANK_MOVED_DOWN, Map.of("rank", GuildMessages.closedTags(rank.getName())));
     }
 
     /** Only a rank no member holds. */
@@ -58,13 +59,14 @@ public final class RankService {
         }
         guild.removeRank(rank);
         store.saveGuild(guild);
-        messages.send(player, Msg.RANK_DELETED, "rank", rank.getName());
+        messages.sendRich(player, Msg.RANK_DELETED, Map.of("rank", GuildMessages.closedTags(rank.getName())));
     }
 
     public void rename(Player player, RankData rank, String miniMessage) {
         GuildData guild = managed(player);
         if (guild == null || !validName(player, guild, miniMessage)) return;
-        messages.send(player, Msg.RANK_RENAMED, "oldName", rank.getName(), "newName", miniMessage);
+        messages.sendRich(player, Msg.RANK_RENAMED, Map.of(
+                "oldName", GuildMessages.closedTags(rank.getName()), "newName", GuildMessages.closedTags(miniMessage)));
         rank.setName(miniMessage);
         store.saveGuild(guild);
     }
@@ -75,7 +77,7 @@ public final class RankService {
         RankData rank = new RankData(UUID.randomUUID(), miniMessage, 0, Set.of());
         guild.addLowestRank(rank);
         store.saveGuild(guild);
-        messages.send(player, Msg.RANK_CREATED, "rank", rank.getName());
+        messages.sendRich(player, Msg.RANK_CREATED, Map.of("rank", GuildMessages.closedTags(rank.getName())));
     }
 
     /** From above only ({@link MemberRules#rankRefusal}): nobody grants permissions to their own rank. */

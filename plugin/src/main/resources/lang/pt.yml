@@ -192,6 +192,13 @@ messages:
     cannot_demote_owner: "<red>O fundador não pode ser rebaixado. Use /guild transfer para trocar de fundador."
     rank_not_found: "<red>Este cargo não existe mais"
 
+  # Ranks of a new guild, in the server's language
+  default_ranks:
+    member: "Membro"
+    moderator: "Moderador"
+    administrator: "Administrador"
+    founder: "Fundador"
+
   # Names of the rank permissions, in the ranks menu
   permissions:
     kick_member: "Expulsar um membro"

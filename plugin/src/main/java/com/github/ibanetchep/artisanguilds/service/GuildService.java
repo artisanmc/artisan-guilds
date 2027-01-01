@@ -21,6 +21,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.Instant;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -65,9 +66,7 @@ public final class GuildService {
 
         GuildData guild = new GuildData(UUID.randomUUID(), name, player.getUniqueId(), 0, 0, leveling.levelFor(0),
                 null, Instant.now(), registry::get);
-        for (DefaultRank rank : DefaultRank.values()) {
-            guild.addRank(new RankData(UUID.randomUUID(), rank.label(), 0, rank.permissions()));
-        }
+        DefaultRank.create(messages).forEach(guild::addRank);
         MemberData owner = new MemberData(player.getUniqueId(), guild, guild.getRanks().getLast(), ChatMode.PUBLIC);
         owner.setName(player.getName());
         guild.putMember(owner);
@@ -361,7 +360,8 @@ public final class GuildService {
         store.saveMember(target);
         Msg msg = up ? Msg.PROMOTE_SUCCESS : Msg.DEMOTE_SUCCESS;
         Object[] placeholders = {"player", target.getName(), "rank", next.getName(), "by", player.getName()};
-        messages.sendToMembers(guild, msg, placeholders);
+        Map<String, String> rank = Map.of("rank", GuildMessages.closedTags(next.getName()));
+        guild.members().forEach(m -> messages.sendRich(m.getPlayerId(), msg, rank, "player", target.getName(), "by", player.getName()));
         store.addLog(guild, messages.plain(msg, placeholders));
     }
 

@@ -192,6 +192,13 @@ messages:
     cannot_demote_owner: "<red>The founder cannot be demoted. Use /guild transfer to change founder."
     rank_not_found: "<red>This rank no longer exists"
 
+  # Ranks of a new guild, in the server's language
+  default_ranks:
+    member: "Member"
+    moderator: "Moderator"
+    administrator: "Administrator"
+    founder: "Founder"
+
   # Names of the rank permissions, in the ranks menu
   permissions:
     kick_member: "Kick a member"
