@@ -1,6 +1,6 @@
 # Architecture — the map
 
-ArtisanGuilds: Guilds for Paper servers: ranks, bank, home, chest, alliances, chat, levels. One page: the parts, the patterns, where new code goes.
+ArtisanGuilds: Guilds for Paper and Folia servers: ranks, bank, home, chest, alliances, chat, levels. One page: the parts, the patterns, where new code goes.
 The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 
 ## The parts
@@ -18,6 +18,7 @@ plugin/src/test/resources/legacy/                  Bedrock and textured variants
 | Add-on of Artisan | From Artisan, the plugin imports `net.artisanmc.modules.api.*` only. Artisan provides the database, the menus, the translations and the editor. | The `compileOnly` dependency on `artisan-core-api` |
 | Composition root | `ArtisanGuildsPlugin` only finds a compatible Artisan. `GuildsLifecycle` builds every object at start, hands each its dependencies, and stops them. No global state elsewhere. | Review |
 | Public API | Other plugins use `api/` (`ArtisanGuildsApi`, `Guild`, events) and nothing else. | Review |
+| One change at a time | On Folia, players act from different threads. Whatever changes a guild (a command, a menu action, the API, another server) runs inside `GuildRegistry.change`, its checks included. Inside the chest, never call it: the registry locks first. | Review |
 | Services over a store | Rules live in `service/`, SQL in `storage/`. A service never writes SQL. | Review |
 
 ## Packages

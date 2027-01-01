@@ -20,7 +20,7 @@ Use `/guild` or its alias `/g`. You can rename the command in the Artisan editor
 | `/guild ranks`, `/guild members` | The ranks and members menus. | |
 | `/guild chat [public\|guild\|ally]` | Switches your chat. Needs `guilds.chat`. | `/g chat guild` |
 | `/guild bank balance\|deposit <amount>\|withdraw <amount>` | Check the balance or move money (Vault and an economy provider required). | `/g bank deposit 500` |
-| `/guild chest [page]` | Opens the chest (level 2 by default). | `/g chest 2` |
+| `/guild chest [page]` | Opens the chest (level 2 by default). On Folia, one member at a time per page. | `/g chest 2` |
 | `/guild home`, `sethome`, `delhome` | The guild home. | |
 | `/guild lands` | Runs `/lands guild` if another plugin provides it. | |
 | `/guild info [guild]`, `list [page]`, `logs [page] [guild]` | Information, online guilds, the guild log. | `/g info Smiths` |

@@ -14,6 +14,7 @@ import com.github.ibanetchep.artisanguilds.storage.GuildStore;
 import com.github.ibanetchep.artisanguilds.sync.GuildSync;
 import net.artisanmc.modules.api.database.DatabaseDialect;
 import net.artisanmc.modules.api.text.TextApi;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.inventory.ItemStack;
@@ -65,6 +66,8 @@ class GuildChestServiceTest {
                 @Override public void sendRemote(UUID id, String miniMessage) { }
                 @Override public void callEvent(Event event) { }
                 @Override public void global(Runnable task) { globalQueue.add(task); }
+                @Override public void onThreadOf(HumanEntity player, Runnable task) { task.run(); }
+                @Override public boolean sharesInventories() { return true; }
                 @Override public void later(long ticks, Runnable task) { }
             };
             repository = new GuildRepository(h2, Fixture.TABLES);

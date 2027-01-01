@@ -7,6 +7,7 @@ import com.github.ibanetchep.artisanguilds.service.GuildMessages;
 import net.artisanmc.modules.api.ArtisanAPI;
 import net.artisanmc.modules.api.ArtisanModule;
 import net.artisanmc.modules.api.action.ActionDeclaration;
+import net.artisanmc.modules.api.action.ActionHandler;
 import net.artisanmc.modules.api.datasource.DataSourceDeclaration;
 import net.artisanmc.modules.api.datasource.DataSourceField;
 import net.artisanmc.modules.api.model.ModelField;
@@ -57,7 +58,7 @@ public final class GuildsModule implements ArtisanModule {
 
     /** The shipped menus, dialogs and languages: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "guilds_menus";
-    static final int SYSTEM_VERSION = 21;
+    static final int SYSTEM_VERSION = 22;
     static final String SYSTEM_ROOT = "artisan-system/guilds";
     static final List<String> SYSTEM_FILES = List.of(
             "menus/main.yml",
@@ -264,16 +265,20 @@ public final class GuildsModule implements ArtisanModule {
                 .withHelp("2 to 64 characters. In the shipped dialogs: {name}.");
 
         api.getActionRegistry().register(new ActionDeclaration(RANK_MOVE, List.of(rank,
-                new ModelField("direction", ModelFieldType.enumOf(List.of("up", "down")), true)), null, actions::move));
+                new ModelField("direction", ModelFieldType.enumOf(List.of("up", "down")), true)), null, change(actions::move)));
         api.getActionRegistry().register(new ActionDeclaration(RANK_DELETE,
-                List.of(rank), actions::delete));
+                List.of(rank), change(actions::delete)));
         api.getActionRegistry().register(new ActionDeclaration(RANK_RENAME,
-                List.of(rank, name), null, actions::rename));
+                List.of(rank, name), null, change(actions::rename)));
         api.getActionRegistry().register(new ActionDeclaration(RANK_CREATE,
-                List.of(name), actions::create));
+                List.of(name), change(actions::create)));
         api.getActionRegistry().register(new ActionDeclaration(RANK_PERMISSION, List.of(rank,
                 new ModelField("permission", ModelFieldType.enumOf(GuildMenuData.permissionKeys()), true),
                 new ModelField("granted", ModelFieldType.string())
-                        .withHelp("true, false, or empty to toggle")), null, actions::permission));
+                        .withHelp("true, false, or empty to toggle")), null, change(actions::permission)));
+    }
+
+    private ActionHandler change(ActionHandler action) {
+        return (ctx, args, runtime) -> registry.changeAndGet(() -> action.execute(ctx, args, runtime));
     }
 }

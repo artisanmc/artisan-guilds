@@ -58,14 +58,14 @@ public final class GuildSync {
         network.subscribe(owner, GUILD, m -> read(m, () -> {
             UUID id = UUID.fromString(m.getPayload());
             GuildRow row = repository.load(id);
-            platform.global(() -> applyGuild(id, row));
+            platform.global(() -> registry.change(() -> applyGuild(id, row)));
         }));
         network.subscribe(owner, PLAYER, m -> read(m, () -> {
             String[] parts = m.getPayload().split(";", 2);
             UUID playerId = UUID.fromString(parts[0]);
             MemberRow row = repository.loadMember(playerId);
             GuildMemberLeaveEvent.Reason reason = parts.length > 1 ? reason(parts[1]) : GuildMemberLeaveEvent.Reason.UNKNOWN;
-            platform.global(() -> applyMember(playerId, row, reason));
+            platform.global(() -> registry.change(() -> applyMember(playerId, row, reason)));
         }));
         network.subscribe(owner, INVITE, m -> pair(m, (guild, target) -> expiring(guild.invites(), target)));
         network.subscribe(owner, INVITE_REVOKE, m -> pair(m, (guild, target) -> guild.invites().remove(target)));
@@ -162,10 +162,10 @@ public final class GuildSync {
         try {
             UUID guildId = UUID.fromString(parts[0]);
             UUID target = UUID.fromString(parts[1]);
-            platform.global(() -> {
+            platform.global(() -> registry.change(() -> {
                 GuildData guild = registry.get(guildId);
                 if (guild != null) apply.accept(guild, target);
-            });
+            }));
         } catch (IllegalArgumentException e) {
             logger.warning("[ArtisanGuilds] Malformed " + message.getChannel() + " from " + message.getSourceServer());
         }

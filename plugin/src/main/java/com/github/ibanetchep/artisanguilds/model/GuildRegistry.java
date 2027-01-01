@@ -15,11 +15,30 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 
-/** The guilds this server holds, by id. Read from any thread. */
+/** The guilds this server holds, by id. Read from any thread, changed through {@link #change}. */
 public final class GuildRegistry {
 
     private final Map<UUID, GuildData> guilds = new ConcurrentHashMap<>();
+    private final Object changes = new Object();
+
+    /**
+     * Checks and changes of one player at a time: on Folia players act from different threads, and
+     * what one of them checked (a balance, a free name, a member limit) must still hold once applied.
+     */
+    public void change(Runnable change) {
+        synchronized (changes) {
+            change.run();
+        }
+    }
+
+    /** {@link #change} with an answer. */
+    public <T> T changeAndGet(Supplier<T> change) {
+        synchronized (changes) {
+            return change.get();
+        }
+    }
 
     public Collection<GuildData> all() {
         return Collections.unmodifiableCollection(guilds.values());

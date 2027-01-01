@@ -1,6 +1,6 @@
 # Artisan Guilds
 
-Free guilds for Paper 1.21+ with ranks, alliances, shared homes, chat and level-based storage.
+Free guilds for Paper and Folia 1.21+ with ranks, alliances, shared homes, chat and level-based storage.
 Requires Java 21+ and the free [Artisan](https://artisanmc.net/modules/artisan/) 2.0.0+ (API 2.0.0). The bank also needs Vault and an economy provider.
 
 [Install](docs/site/install.md) · [Settings](docs/site/configuration/settings.md) ·

@@ -18,10 +18,10 @@ resource pack on Java Edition. The base menus work on Java and Bedrock without a
 
 | Requirement | Details |
 |---|---|
-| Server | Paper 1.21 or newer. Folia is not supported. |
+| Server | Paper or Folia 1.21 or newer |
 | Java | 21 |
 | Artisan | 2.0.0 or later, free edition or Artisan+ |
-| Vault and an economy plugin | For the guild bank only |
+| Vault and an economy plugin | For the guild bank only. On Folia, use versions of both that support Folia. |
 
 ## Set up the module
 

@@ -46,6 +46,7 @@ messages:
     locked: "<red>Le coffre de guilde se débloque au niveau %level%."
     disabled: "<red>Le coffre de guilde n'est pas disponible sur ce serveur."
     page_unavailable: "<red>La page %page% du coffre n'est pas disponible (pages : %pages%)."
+    in_use: "<red>%player% a déjà ouvert cette page du coffre. Réessayez dans un instant."
     not_empty_disband: "<red>Videz le coffre de guilde avant de dissoudre la guilde."
 
   guild:

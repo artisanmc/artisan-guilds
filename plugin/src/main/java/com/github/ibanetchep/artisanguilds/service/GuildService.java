@@ -28,7 +28,7 @@ import java.util.function.Predicate;
 /**
  * A player's actions on their guild, as MSGuilds' {@code GuildServiceImpl}: each checks, tells
  * the player why when it refuses, changes memory, then saves and logs. Called on the player's
- * thread.
+ * thread, inside {@link GuildRegistry#change}.
  */
 public final class GuildService {
 
@@ -152,14 +152,23 @@ public final class GuildService {
             messages.send(player, Msg.ERROR_NOT_GUILD_OWNER);
             return;
         }
-        if (!chestEmpty.test(guild.getId())) {
-            messages.send(player, Msg.CHEST_NOT_EMPTY_DISBAND);
-            return;
-        }
-        GuildDisbandEvent event = new GuildDisbandEvent(guild);
-        platform.callEvent(event);
-        if (event.isCancelled()) return;
+        if (chestHoldsItems(player, guild)) return;
+        // On Folia the event waits for the global thread, and the answer with it.
+        platform.global(() -> {
+            GuildDisbandEvent event = new GuildDisbandEvent(guild);
+            platform.callEvent(event);
+            if (!event.isCancelled()) registry.change(() -> disband(player, guild));
+        });
+    }
 
+    private boolean chestHoldsItems(Player player, GuildData guild) {
+        if (chestEmpty.test(guild.getId())) return false;
+        messages.send(player, Msg.CHEST_NOT_EMPTY_DISBAND);
+        return true;
+    }
+
+    private void disband(Player player, GuildData guild) {
+        if (registry.get(guild.getId()) == null || chestHoldsItems(player, guild)) return;
         messages.sendToMembers(guild, Msg.GUILD_DISBANDED);
         registry.remove(guild.getId());
         // Its members, ranks, logs and alliance rows go with it; the allies here forget it.

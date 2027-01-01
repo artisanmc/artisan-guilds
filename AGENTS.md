@@ -1,6 +1,6 @@
 # ArtisanGuilds — Agent instructions
 
-Guilds for Paper servers: ranks, bank, home, chest, alliances, chat, levels. An add-on of Artisan: from Artisan it imports `net.artisanmc.modules.api.*` only.
+Guilds for Paper and Folia servers: ranks, bank, home, chest, alliances, chat, levels. An add-on of Artisan: from Artisan it imports `net.artisanmc.modules.api.*` only.
 
 ```bash
 ./gradlew build   # compile + tests

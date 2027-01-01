@@ -24,7 +24,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.logging.Logger;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -72,6 +76,30 @@ class GuildCommandsTest {
         guild.invites().add(player.getUniqueId());
         f.guilds.joinGuild(player, guild);
         return player;
+    }
+
+    /** On Folia players far apart run commands at the same time. */
+    @Test
+    void playersJoiningAtTheSameTimeDoNotExceedTheMemberLimit() throws Exception {
+        GuildData guild = guild(); // room for 2
+        List<Player> invited = IntStream.range(0, 32).mapToObj(i -> f.player("P" + i)).toList();
+        invited.forEach(player -> guild.invites().add(player.getUniqueId()));
+        CountDownLatch start = new CountDownLatch(1);
+
+        try (var threads = Executors.newFixedThreadPool(invited.size())) {
+            List<Future<?>> joins = new ArrayList<>();
+            for (Player player : invited) {
+                joins.add(threads.submit(() -> {
+                    start.await();
+                    run(player, "join", Map.of("guild", "Alpha"));
+                    return null;
+                }));
+            }
+            start.countDown();
+            for (Future<?> join : joins) join.get();
+        }
+
+        assertEquals(2, guild.getMembers().size());
     }
 
     private void run(CommandSender sender, String path, Map<String, Object> args) {

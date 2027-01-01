@@ -61,6 +61,7 @@ public enum Msg {
     CHEST_LOCKED("messages.chest.locked"),
     CHEST_DISABLED("messages.chest.disabled"),
     CHEST_PAGE_UNAVAILABLE("messages.chest.page_unavailable"),
+    CHEST_IN_USE("messages.chest.in_use"),
     CHEST_NOT_EMPTY_DISBAND("messages.chest.not_empty_disband"),
     ALLIANCE_ACCEPTED("messages.alliance.accept"),
     ALLIANCE_REMOVED("messages.alliance.remove"),
